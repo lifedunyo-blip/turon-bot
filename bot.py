@@ -1,4 +1,5 @@
 from core import *
+import random
 
 SIGNATURE = "👆 @turon_new  Dunyoda va yurtimizda sodir bo‘layotgan eng muhim voqealar — bir manzilda!"
 _base_format_post = format_post
@@ -27,10 +28,14 @@ def main():
   try:
    items = parse_feed(fetch(feed['url']), feed)
    new = [i for i in items if i['id'] not in seen]
+   if not any(s.startswith(feed['name'] + '::') for s in seen):
+    seen_list.extend(i['id'] for i in new[1:])
+    new = new[:1]
    log(f"{feed['name']}: {len(items)} ta xabar, {len(new)} ta yangi")
    per_feed.append(new)
   except Exception as e:
    log(f"{feed['name']}: o'qib bo'lmadi ({e})")
+ random.shuffle(per_feed)
  queue = []
  while any(per_feed):
   for lst in per_feed:
