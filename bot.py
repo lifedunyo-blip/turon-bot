@@ -2,9 +2,119 @@ from core import *
 import random
 
 SIGNATURE = "👆 @turon_new  Dunyoda va yurtimizda sodir bo‘layotgan eng muhim voqealar — bir manzilda!"
+import re as _re
+COUNTRIES = [
+ ('Shimoliy Koreya|North Korea|КНДР', '🇰🇵', 0),
+ ('(?<!Shimoliy )(?<!North )\\b(Janubiy Koreya|South Korea|Koreya|Korea)', '🇰🇷', 0),
+ ("\\bO[‘'ʻ’`]?zbek|\\bUzbek|Узбек", '🇺🇿', 0),
+ ("\\bQozog[‘'ʻ’`]?iston|\\bKazakh|Казах", '🇰🇿', 0),
+ ("\\bQirg[‘'ʻ’`]?iz|\\bKyrgyz|Кыргыз|Киргиз", '🇰🇬', 0),
+ ('\\bTojik|\\bTajik|Таджик', '🇹🇯', 0),
+ ('\\bTurkman|\\bTurkmen|Туркмен', '🇹🇲', 0),
+ ("\\bAfg[‘'ʻ’`]?on|\\bAfghan|Афган", '🇦🇫', 0),
+ ('\\bRossiya|\\bRussia|\\bKreml|\\bKremlin|Росси', '🇷🇺', 0),
+ ('\\bUkrain|Украин', '🇺🇦', 0),
+ ('\\bAQSh\\b|\\bAQSH\\b|\\bU\\.S\\.|\\bUS\\b|\\bUSA\\b|США', '🇺🇸', 1),
+ ('\\bAmerika|\\bUnited States|\\bWashington|\\bVashington|\\bOq uy|\\bWhite House', '🇺🇸', 0),
+ ('\\bXitoy|\\bChina|\\bChinese|\\bBeijing|\\bPekin|Китай', '🇨🇳', 0),
+ ('\\bHindiston|\\bIndia\\b|\\bIndian\\b|Инди', '🇮🇳', 0),
+ ('\\bPokiston|\\bPakistan|Пакистан', '🇵🇰', 0),
+ ('\\bEron|\\bIran|\\bTehron|\\bTehran|Иран', '🇮🇷', 0),
+ ('\\bIroq|\\bIraq|Ирак', '🇮🇶', 0),
+ ('\\bIsroil|\\bIsrael|Израил', '🇮🇱', 0),
+ ("\\bFalastin|\\bPalestin|\\bG[‘'ʻ’`]?azo|\\bGaza\\b|\\bHamas|\\bXamas|Палестин|Газ[аеу]\\b", '🇵🇸', 0),
+ ('\\bSuriya|\\bSyria|Сири', '🇸🇾', 0),
+ ('\\bLivan|\\bLebanon|\\bHizbulloh|\\bHezbollah|Ливан', '🇱🇧', 0),
+ ('\\bSaudiya|\\bSaudi|Саудов', '🇸🇦', 0),
+ ('\\bYaman|\\bYemen|\\bHusiy|\\bHouthi|Йемен', '🇾🇪', 0),
+ ('\\bTurkiya|\\bTurkey|\\bTürkiye|\\bTurkish|\\bAnqara|\\bAnkara|Турци', '🇹🇷', 0),
+ ('\\bMisr|\\bEgypt|Египет', '🇪🇬', 0),
+ ('\\bBAA\\b', '🇦🇪', 1),
+ ('\\bBirlashgan Arab|\\bUAE\\b|\\bEmirates|\\bAmirlik|ОАЭ', '🇦🇪', 0),
+ ('\\bQatar|\\bКатар', '🇶🇦', 0),
+ ('\\bQuvayt|\\bKuwait|Кувейт', '🇰🇼', 0),
+ ('\\bOzarbayjon|\\bAzerbaijan|Азербайджан', '🇦🇿', 0),
+ ('\\bArmaniston|\\bArmenia|Армени', '🇦🇲', 0),
+ ('\\bGruziya|Грузи', '🇬🇪', 0),
+ ('\\bGermaniya|\\bGermany|\\bGerman\\b|\\bBerlin|Германи', '🇩🇪', 0),
+ ('\\bFransiya|\\bFrance|\\bFrench|\\bParij|\\bParis\\b|Франци', '🇫🇷', 0),
+ ('\\bBuyuk Britaniya|\\bBritaniya|\\bBritain|\\bBritish|\\bLondon|Британи', '🇬🇧', 0),
+ ('\\bUK\\b', '🇬🇧', 1),
+ ('\\bItaliya|\\bItaly|\\bItalian|Итали', '🇮🇹', 0),
+ ('\\bIspaniya|\\bSpain|\\bSpanish|Испани', '🇪🇸', 0),
+ ('\\bPolsha|\\bPoland|\\bPolish|Польш', '🇵🇱', 0),
+ ('\\bYaponiya|\\bJapan|Япони', '🇯🇵', 0),
+ ('\\bBelarus|Беларус', '🇧🇾', 0),
+ ('\\bVenesuela|\\bVenezuela|Венесуэл', '🇻🇪', 0),
+ ('\\bBraziliya|\\bBrazil|Бразили', '🇧🇷', 0),
+ ('\\bMeksika|\\bMexico|\\bMexican|Мексик', '🇲🇽', 0),
+ ('\\bKanada|\\bCanada|\\bCanadian|Канад', '🇨🇦', 0),
+ ('\\bAvstraliya|\\bAustralia|Австрали', '🇦🇺', 0),
+ ('\\bSudan|Судан', '🇸🇩', 0),
+ ('\\bLiviya|\\bLibya|Ливи', '🇱🇾', 0),
+ ('\\bSomali|Сомали', '🇸🇴', 0),
+ ('\\bEfiopiya|\\bEthiopia|Эфиопи', '🇪🇹', 0),
+ ('\\bNigeriya|\\bNigeria|Нигери', '🇳🇬', 0),
+ ('\\bKuba\\b|\\bCuba|Куба', '🇨🇺', 0),
+ ('\\bMoldova|Молдов', '🇲🇩', 0),
+ ('\\bVengriya|\\bHungary|Венгри', '🇭🇺', 0),
+ ('\\bRuminiya|\\bRomania|Румыни', '🇷🇴', 0),
+ ('\\bSerbiya|\\bSerbia|Серби', '🇷🇸', 0),
+ ('\\bGretsiya|\\bGreece|\\bGreek|Греци', '🇬🇷', 0),
+ ('\\bNiderland|\\bNetherlands|\\bDutch|Нидерланд', '🇳🇱', 0),
+ ('\\bBelgiya|\\bBelgium|Бельги', '🇧🇪', 0),
+ ('\\bShveytsariya|\\bSwitzerland|\\bSwiss|Швейцари', '🇨🇭', 0),
+ ('\\bShvetsiya|\\bSweden|Швеци', '🇸🇪', 0),
+ ('\\bNorvegiya|\\bNorway|Норвеги', '🇳🇴', 0),
+ ('\\bFinlyandiya|\\bFinland|Финлянди', '🇫🇮', 0),
+ ('\\bDaniya\\b|\\bDenmark|\\bGrenlandiya|\\bGreenland|Дани[яи]', '🇩🇰', 0),
+ ("\\bMo[‘'ʻ’`]?g[‘'ʻ’`]?uliston|\\bMongolia|Монголи", '🇲🇳', 0),
+ ('\\bIndoneziya|\\bIndonesia|Индонези', '🇮🇩', 0),
+ ('\\bVyetnam|\\bVietnam|Вьетнам', '🇻🇳', 0),
+ ('\\bTayvan|\\bTaiwan|Тайван', '🇹🇼', 0),
+ ('\\bMyanma|Мьянм', '🇲🇲', 0),
+ ('\\bBangladesh|Бангладеш', '🇧🇩', 0),
+ ('\\bYevropa Ittifoqi|\\bYevroittifoq|\\bEuropean Union|Евросоюз', '🇪🇺', 0),
+ ('\\bEU\\b|\\bYI\\b', '🇪🇺', 1),
+ ('\\bBMT\\b|\\bUN\\b|ООН', '🇺🇳', 1),
+ ('\\bBirlashgan Millatlar|\\bUnited Nations', '🇺🇳', 0),
+ ('\\bPutin|\\bMoskva|\\bMoscow|Путин|Москв', '🇷🇺', 0),
+ ('\\bTramp|\\bTrump|\\bVens\\b|\\bVance\\b|\\bRubio|Трамп', '🇺🇸', 0),
+ ('\\bZelensk|\\bKiyev|\\bKyiv|\\bKiev|Зеленск|Киев', '🇺🇦', 0),
+ ('\\bMirziyoyev|Мирзиёев', '🇺🇿', 0),
+ ('\\bSi Szinpin|\\bXi Jinping|\\bXi\\b', '🇨🇳', 0),
+ ("\\bErdo[‘'ʻ’`]?g[‘'ʻ’`]?an|\\bErdogan|\\bErdoğan|Эрдоган", '🇹🇷', 0),
+ ('\\bNetanyax|\\bNetanyah|Нетаньях', '🇮🇱', 0),
+ ("\\bTo[‘'ʻ’`]?qayev|\\bTokayev|\\bTokaev|\\bAstana|Токаев", '🇰🇿', 0),
+ ('\\bMakron|\\bMacron|Макрон', '🇫🇷', 0),
+ ('\\bModi\\b', '🇮🇳', 0),
+ ('\\bStarmer|Стармер', '🇬🇧', 0),
+ ('\\bMerts\\b|\\bMerz\\b|Мерц', '🇩🇪', 0),
+ ('\\bToshkent|\\bTashkent|Ташкент', '🇺🇿', 0),
+]
+_CP = [(_re.compile(p, 0 if cs else _re.I), f) for p, f, cs in COUNTRIES]
+
+def flags_for(text):
+ hits = {}
+ for rx, f in _CP:
+  m = rx.search(text or '')
+  if m and (f not in hits or m.start() < hits[f]):
+   hits[f] = m.start()
+ return [f for f, _ in sorted(hits.items(), key=lambda x: x[1])][:2]
+
+def add_flags(item):
+ fl = flags_for(item['title']) or flags_for(item['summary'][:300])
+ if not fl and item.get('tag') == 'ozbekiston':
+  fl = ['🇺🇿']
+ if fl:
+  item = dict(item)
+  item['title'] = ''.join(fl) + ' ' + item['title']
+ return item
+
 _base_format_post = format_post
 
 def format_post(item):
+ item = add_flags(item)
  text = _base_format_post(item) + "\n\n" + SIGNATURE
  for _ in range(10):
   if len(text) <= CAPTION_LIMIT or not item['summary']:
