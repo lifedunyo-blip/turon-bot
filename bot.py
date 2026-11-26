@@ -2,8 +2,9 @@ from core import *
 
 SIGNATURE = (
  "━━━━━━━━━━━━━━━\n"
- "📰 <b>TURON NEWS</b> — Dunyo va O'zbekiston yangiliklari\n"
- "✅ Xolis va ishonchli  |  👉 <a href=\"https://t.me/turon_new\">@turon_new</a>"
+ "👉 <a href=\"https://t.me/turon_new\">@turon_new</a> — <b>TURON NEWS</b>\n"
+ "📰 Dunyo va O'zbekiston yangiliklari\n"
+ "✅ Xolis va ishonchli"
 )
 _base_format_post = format_post
 
