@@ -14,7 +14,7 @@ BASE = Path(__file__).resolve().parent
 FEEDS_FILE = BASE / 'feeds.json'
 STATE_FILE = BASE / 'posted.json'
 MAX_POSTS_PER_RUN = int(os.environ.get('MAX_POSTS_PER_RUN', '5'))
-SUMMARY_LEN = 220
+SUMMARY_LEN = 600
 STATE_LIMIT = 3000
 DELAY_BETWEEN_POSTS = 3
 DRY_RUN = os.environ.get('DRY_RUN') == '1'
@@ -76,6 +76,10 @@ def localize(item):
   item['title'] = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', item['title'])
  if item['summary'] and item['title'][:50].lower() in item['summary'].lower():
   item['summary'] = ''
+ if len(item['summary']) < 300 and 'news.google.com' not in item['link']:
+  desc = clean(page_meta(item['link']).get('desc', ''))
+  if len(desc) > len(item['summary']) and item['title'][:50].lower() not in desc.lower()[:60]:
+   item['summary'] = desc
  needs = item.get('tag') != 'ozbekiston' or re.search('[\u0400-\u04ff]', item['title'] + item['summary'])
  if needs:
   item['title'] = translate(item['title'])
@@ -119,18 +123,35 @@ def find_media(el, raw_html):
  image = max(imgs, key=lambda x: x[0])[1] if imgs else None
  return image, video
 
-def og_image(url):
+_META = {}
+
+def page_meta(url):
+ """Maqola sahifasidan rasm va qisqa tavsif (og:image, og:description)."""
+ if url in _META:
+  return _META[url]
+ meta = {}
  try:
   req = urllib.request.Request(url, headers={'User-Agent': UA})
   with urllib.request.urlopen(req, timeout=20) as r:
    page = r.read(400000).decode('utf-8', 'ignore')
-  for pat in ('<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', '<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']'):
-   m = re.search(pat, page, re.I)
-   if m:
-    return html.unescape(m.group(1))
+  for key, names in (('image', 'og:image'), ('desc', 'og:description|description|twitter:description')):
+   for pat in ('<meta[^>]+(?:property|name)=["\'](?:%s)["\'][^>]+content=["\']([^"\']+)' % names, '<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:%s)["\']' % names):
+    m = re.search(pat, page, re.I)
+    if m:
+     meta[key] = html.unescape(m.group(1)).strip()
+     break
  except Exception as e:
-  log(f'  Rasm topilmadi ({e})')
- return None
+  log(f'  Sahifa o\'qilmadi ({e})')
+ _META[url] = meta
+ return meta
+
+def og_image(url):
+ return page_meta(url).get('image')
+
+POLITICS = re.compile(r"\b(president|prime minister|minister|government|parliament|senate|congress|election|vote|referendum|war|ceasefire|sanction|diplomat|embassy|ambassador|talks|treaty|summit|nato|united nations|security council|military|troops|army|missile|nuclear|kremlin|white house|putin|trump|zelensky|xi jinping|erdogan|opposition|coup|protest|policy|tariff|geopolit|foreign|border|conflict|regime|leader|cabinet|eu|un|prezident|mirziyoyev|vazir|hukumat|parlament|oliy majlis|senat|deputat|saylov|urush|sanksiya|muzokara|tashqi ishlar|elchi|bmt|harbiy|mudofaa|farmon|qaror|qonun|siyos|mojaro|xalqaro|davlat rahbari|tashrif|hamkorlik|президент|министр|правительств|парламент|сенат|депутат|выбор|войн|санкц|переговор|посол|мид|указ|закон|политик|саммит|визит)", re.I)
+
+def is_political(item):
+ return bool(POLITICS.search(item['title'] + ' ' + item['summary']))
 
 def parse_feed(data, feed):
  root = ET.fromstring(data)
