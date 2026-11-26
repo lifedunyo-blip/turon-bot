@@ -1,10 +1,9 @@
 [
-{"name": "Kun.uz", "url": "https://kun.uz/news/rss", "tag": "ozbekiston", "enabled": true},
-{"name": "Gazeta.uz", "url": "https://www.gazeta.uz/oz/rss/", "tag": "ozbekiston", "enabled": true},
-{"name": "Daryo.uz", "url": "https://daryo.uz/feed/", "tag": "ozbekiston", "enabled": true},
-{"name": "Qalampir.uz", "url": "https://qalampir.uz/uz/rss", "tag": "ozbekiston", "enabled": true},
-{"name": "UzA", "url": "https://uza.uz/oz/rss", "tag": "ozbekiston", "enabled": true},
-{"name": "UzNews", "url": "https://uznews.uz/oz/rss", "tag": "ozbekiston", "enabled": true},
+{"name": "The Diplomat", "url": "https://thediplomat.com/feed/", "tag": "siyosat", "enabled": true, "all": true},
+{"name": "Foreign Affairs", "url": "https://www.foreignaffairs.com/rss.xml", "tag": "siyosat", "enabled": true, "all": true},
+{"name": "Eurasianet", "url": "https://eurasianet.org/rss.xml", "tag": "siyosat", "enabled": true, "all": true},
+{"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "tag": "dunyo", "enabled": true},
+{"name": "Crisis Group", "url": "https://news.google.com/rss/search?q=site:crisisgroup.org+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "siyosat", "enabled": true, "all": true},
 {"name": "Reuters", "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
 {"name": "AP News", "url": "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
 {"name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "tag": "dunyo", "enabled": true},
@@ -13,10 +12,7 @@
 {"name": "DW", "url": "https://rss.dw.com/xml/rss-en-world", "tag": "dunyo", "enabled": true},
 {"name": "CNN", "url": "http://rss.cnn.com/rss/edition_world.rss", "tag": "dunyo", "enabled": true},
 {"name": "RFE/RL", "url": "https://news.google.com/rss/search?q=site:rferl.org+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
-{"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "tag": "dunyo", "enabled": true},
-{"name": "New York Times", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "tag": "dunyo", "enabled": true},
-{"name": "Politico", "url": "https://www.politico.eu/feed/", "tag": "siyosat", "enabled": true},
-{"name": "Euronews", "url": "https://www.euronews.com/rss?level=theme&name=news", "tag": "dunyo", "enabled": true},
-{"name": "TechCrunch", "url": "https://techcrunch.com/feed/", "tag": "texnologiya", "enabled": true},
-{"name": "NASA", "url": "https://www.nasa.gov/news-release/feed/", "tag": "fan", "enabled": true}
+{"name": "Kun.uz", "url": "https://kun.uz/news/rss", "tag": "ozbekiston", "enabled": true},
+{"name": "Gazeta.uz", "url": "https://news.google.com/rss/search?q=site:gazeta.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true},
+{"name": "Qalampir.uz", "url": "https://news.google.com/rss/search?q=site:qalampir.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true}
 ]
