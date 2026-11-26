@@ -41,10 +41,10 @@ def main():
  for item in to_post:
   text = format_post(localize(item))
   if DRY_RUN:
-   log('\n----- POST -----\n' + text)
+   log('\n----- POST -----\n[media] ' + str(item.get('video') or item.get('image')) + '\n' + text)
   else:
    try:
-    send(token, chat, text)
+    send_post(token, chat, item, text)
     log(f"Joylandi: {item['title']}")
     time.sleep(DELAY_BETWEEN_POSTS)
    except Exception as e:
