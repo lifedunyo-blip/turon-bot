@@ -1,0 +1,40 @@
+name: Telegram avto-post
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # har 30 daqiqada (UTC)
+  workflow_dispatch:          # qo'lda ishga tushirish tugmasi
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Yangiliklarni joylash
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: "@turon_new"
+          MAX_POSTS_PER_RUN: "5"
+          TRANSLATE_TO: "uz"
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+        run: python bot.py
+
+      - name: Joylanganlar ro'yxatini saqlash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted.json
+          git diff --cached --quiet || git commit -m "posted.json yangilandi"
+          git push
