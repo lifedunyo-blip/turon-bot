@@ -22,6 +22,9 @@ TRANSLATE_TO = os.environ.get('TRANSLATE_TO', 'uz').strip()
 GOOGLE_KEY = os.environ.get('GOOGLE_TRANSLATE_API_KEY', '').strip()
 UA = 'Mozilla/5.0 (compatible; TelegramNewsBot/1.0)'
 ATOM = '{http://www.w3.org/2005/Atom}'
+MEDIA = '{http://search.yahoo.com/mrss/}'
+CONTENT = '{http://purl.org/rss/1.0/modules/content/}encoded'
+CAPTION_LIMIT = 1024
 
 def log(*a):
  print(*a, flush=True)
@@ -71,12 +74,56 @@ def localize(item):
   item['summary'] = translate(shorten(item['summary']))
  return item
 
+
+def _is_img(url, typ='', medium=''):
+ return typ.startswith('image') or medium == 'image' or re.search('\\.(jpe?g|png|webp|gif)(\\?|$)', url or '', re.I)
+
+def find_media(el, raw_html):
+ imgs, video = [], None
+ for tag in ('content', 'thumbnail'):
+  for m in el.iter(MEDIA + tag):
+   url = m.get('url')
+   if not url:
+    continue
+   typ, medium = m.get('type', ''), m.get('medium', '')
+   if typ.startswith('video') or medium == 'video':
+    video = video or url
+   elif tag == 'thumbnail' or _is_img(url, typ, medium):
+    imgs.append((int(m.get('width') or 0), url))
+ for enc in list(el.iter('enclosure')) + [l for l in el.iter(ATOM + 'link') if l.get('rel') == 'enclosure']:
+  url, typ = enc.get('url') or enc.get('href'), enc.get('type', '')
+  if url and typ.startswith('video'):
+   video = video or url
+  elif url and _is_img(url, typ):
+   imgs.append((0, url))
+ if not imgs:
+  m = re.search('<img[^>]+src=["\']([^"\']+)', raw_html or '')
+  if m:
+   imgs.append((0, html.unescape(m.group(1))))
+ image = max(imgs, key=lambda x: x[0])[1] if imgs else None
+ return image, video
+
+def og_image(url):
+ try:
+  req = urllib.request.Request(url, headers={'User-Agent': UA})
+  with urllib.request.urlopen(req, timeout=20) as r:
+   page = r.read(400000).decode('utf-8', 'ignore')
+  for pat in ('<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', '<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']'):
+   m = re.search(pat, page, re.I)
+   if m:
+    return html.unescape(m.group(1))
+ except Exception as e:
+  log(f'  Rasm topilmadi ({e})')
+ return None
+
 def parse_feed(data, feed):
  root = ET.fromstring(data)
  items = []
  for it in root.iter('item'):
   link = (it.findtext('link') or '').strip()
-  items.append({'id': (it.findtext('guid') or link).strip(), 'title': clean_title(it.findtext('title')), 'summary': clean(it.findtext('description')), 'link': link})
+  raw = (it.findtext('description') or '') + (it.findtext(CONTENT) or '')
+  image, video = find_media(it, raw)
+  items.append({'id': (it.findtext('guid') or link).strip(), 'title': clean_title(it.findtext('title')), 'summary': clean(it.findtext('description')), 'link': link, 'image': image, 'video': video})
  for e in root.iter(ATOM + 'entry'):
   link = ''
   for l in e.findall(ATOM + 'link'):
@@ -84,7 +131,8 @@ def parse_feed(data, feed):
     link = l.get('href', '')
     break
   summary = e.findtext(ATOM + 'summary') or e.findtext(ATOM + 'content') or ''
-  items.append({'id': (e.findtext(ATOM + 'id') or link).strip(), 'title': clean_title(e.findtext(ATOM + 'title')), 'summary': clean(summary), 'link': link.strip()})
+  image, video = find_media(e, (e.findtext(ATOM + 'content') or '') + summary)
+  items.append({'id': (e.findtext(ATOM + 'id') or link).strip(), 'title': clean_title(e.findtext(ATOM + 'title')), 'summary': clean(summary), 'link': link.strip(), 'image': image, 'video': video})
  for i in items:
   i['source'] = feed['name']
   i['tag'] = feed.get('tag', '')
@@ -101,12 +149,12 @@ def format_post(item):
   parts.append('#' + item['tag'])
  return '\n\n'.join(parts)
 
-def send(token, chat, text):
- url = f'https://api.telegram.org/bot{token}/sendMessage'
- body = urllib.parse.urlencode({'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'false'}).encode()
+def api(token, method, params):
+ url = f'https://api.telegram.org/bot{token}/{method}'
+ body = urllib.parse.urlencode(params).encode()
  for attempt in range(3):
   try:
-   with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=25) as r:
+   with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=60) as r:
     return json.loads(r.read())
   except urllib.error.HTTPError as e:
    info = json.loads(e.read() or b'{}')
@@ -117,4 +165,23 @@ def send(token, chat, text):
     continue
    raise RuntimeError(f"Telegram xatosi {e.code}: {info.get('description')}")
  raise RuntimeError("Telegramga yuborib bo'lmadi")
+
+def send(token, chat, text):
+ return api(token, 'sendMessage', {'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'false'})
+
+def send_post(token, chat, item, text):
+ """Avval video yoki rasm, uning tagida matn. Bo'lmasa oddiy matn."""
+ if len(text) <= CAPTION_LIMIT:
+  if item.get('video'):
+   try:
+    return api(token, 'sendVideo', {'chat_id': chat, 'video': item['video'], 'caption': text, 'parse_mode': 'HTML'})
+   except Exception as e:
+    log(f'  Video yuborilmadi, rasm bilan urinib ko\'ramiz ({e})')
+  image = item.get('image') or og_image(item['link'])
+  if image:
+   try:
+    return api(token, 'sendPhoto', {'chat_id': chat, 'photo': image, 'caption': text, 'parse_mode': 'HTML'})
+   except Exception as e:
+    log(f'  Rasm yuborilmadi, matn yuboriladi ({e})')
+ return send(token, chat, text)
 
