@@ -69,6 +69,12 @@ def translate(text):
 
 def localize(item):
  item = dict(item)
+ if 'news.google.com' in item['link']:
+  item['title'] = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', item['title'])
+ if item['summary'] and item['title'][:50].lower() in item['summary'].lower():
+  item['summary'] = ''
+ if item.get('tag') == 'ozbekiston':
+  return item
  item['title'] = translate(item['title'])
  if item['summary'] and item['summary'] != item['title']:
   item['summary'] = translate(shorten(item['summary']))
@@ -143,10 +149,6 @@ def format_post(item):
  parts = [f"<b>{html.escape(item['title'])}</b>"]
  if item['summary'] and item['summary'] != item['title']:
   parts.append(html.escape(shorten(item['summary'])))
- link = html.escape(item['link'], quote=True)
- parts.append(f'''🔗 Batafsil: <a href="{link}">{html.escape(item['source'])}</a>''')
- if item['tag']:
-  parts.append('#' + item['tag'])
  return '\n\n'.join(parts)
 
 def api(token, method, params):
