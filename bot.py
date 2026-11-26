@@ -1,5 +1,15 @@
 from core import *
 
+SIGNATURE = (
+ "━━━━━━━━━━━━━━━\n"
+ "📰 <b>TURON NEWS</b> — Dunyo va O'zbekiston yangiliklari\n"
+ "✅ Xolis va ishonchli  |  👉 <a href=\"https://t.me/turon_new\">@turon_new</a>"
+)
+_base_format_post = format_post
+
+def format_post(item):
+ return _base_format_post(item) + "\n\n" + SIGNATURE
+
 def load_state():
  if STATE_FILE.exists():
   return (json.loads(STATE_FILE.read_text(encoding='utf-8')), False)
