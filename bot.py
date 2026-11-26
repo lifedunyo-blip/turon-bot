@@ -5,7 +5,14 @@ SIGNATURE = "👆 @turon_new  Dunyoda va yurtimizda sodir bo‘layotgan eng muhi
 _base_format_post = format_post
 
 def format_post(item):
- return _base_format_post(item) + "\n\n" + SIGNATURE
+ text = _base_format_post(item) + "\n\n" + SIGNATURE
+ for _ in range(10):
+  if len(text) <= CAPTION_LIMIT or not item['summary']:
+   break
+  item = dict(item)
+  item['summary'] = shorten(item['summary'], max(40, len(item['summary']) - (len(text) - CAPTION_LIMIT) - 10))
+  text = _base_format_post(item) + "\n\n" + SIGNATURE
+ return text
 
 def load_state():
  if STATE_FILE.exists():
@@ -27,6 +34,8 @@ def main():
  for feed in feeds:
   try:
    items = parse_feed(fetch(feed['url']), feed)
+   if not feed.get('all'):
+    items = [i for i in items if is_political(i)]
    new = [i for i in items if i['id'] not in seen]
    if not any(s.startswith(feed['name'] + '::') for s in seen):
     seen_list.extend(i['id'] for i in new[1:])
