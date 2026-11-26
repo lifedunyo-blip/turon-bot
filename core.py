@@ -51,7 +51,7 @@ def shorten(text, limit=SUMMARY_LEN):
 def _parse_gtx(data):
  return ''.join((part[0] for part in data[0] if part and part[0]))
 
-def translate(text):
+def translate(text, tries=3):
  if not TRANSLATE_TO or not text:
   return text
  try:
@@ -64,6 +64,9 @@ def translate(text):
   out = _parse_gtx(json.loads(fetch('https://translate.googleapis.com/translate_a/single?' + q)))
   return out.strip() or text
  except Exception as e:
+  if tries > 1:
+   time.sleep(2)
+   return translate(text, tries - 1)
   log(f'  Tarjima ishlamadi, asl matn qoldirildi ({e})')
   return text
 
@@ -73,12 +76,19 @@ def localize(item):
   item['title'] = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', item['title'])
  if item['summary'] and item['title'][:50].lower() in item['summary'].lower():
   item['summary'] = ''
- if item.get('tag') == 'ozbekiston':
-  return item
- item['title'] = translate(item['title'])
- if item['summary'] and item['summary'] != item['title']:
-  item['summary'] = translate(shorten(item['summary']))
+ needs = item.get('tag') != 'ozbekiston' or re.search('[\u0400-\u04ff]', item['title'] + item['summary'])
+ if needs:
+  item['title'] = translate(item['title'])
+  if item['summary'] and item['summary'] != item['title']:
+   item['summary'] = translate(shorten(item['summary']))
+ item['title'] = uz_fix(item['title'])
+ item['summary'] = uz_fix(item['summary'])
  return item
+
+UZ_MAP = {'ş': 'sh', 'Ş': 'Sh', 'ç': 'ch', 'Ç': 'Ch', 'ö': 'o‘', 'Ö': 'O‘', 'ğ': 'g‘', 'Ğ': 'G‘', 'ñ': 'ng', 'Ñ': 'Ng'}
+
+def uz_fix(text):
+ return ''.join(UZ_MAP.get(ch, ch) for ch in text or '')
 
 
 def _is_img(url, typ='', medium=''):
