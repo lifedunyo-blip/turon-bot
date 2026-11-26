@@ -1,10 +1,6 @@
 from core import *
 
-SIGNATURE = (
- "➖➖➖➖➖➖➖➖➖➖\n"
- "👆 <a href=\"https://t.me/turon_new\">@turon_new</a> — <b>Dunyo va O'zbekiston yangiliklari</b>\n"
- "✅ <i>Xolis va ishonchli</i>"
-)
+SIGNATURE = "👆 @turon_new  Dunyoda va yurtimizda sodir bo‘layotgan eng muhim voqealar — bir manzilda!"
 _base_format_post = format_post
 
 def format_post(item):
