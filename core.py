@@ -183,10 +183,18 @@ def page_meta(url):
 def og_image(url):
  return page_meta(url).get('image')
 
-POLITICS = re.compile(r"\b(president|prime minister|minister|government|parliament|senate|congress|election|vote|referendum|war|ceasefire|sanction|diplomat|embassy|ambassador|talks|treaty|summit|nato|united nations|security council|military|troops|army|missile|nuclear|kremlin|white house|putin|trump|zelensky|xi jinping|erdogan|opposition|coup|protest|policy|tariff|geopolit|foreign|border|conflict|regime|leader|cabinet|eu|un|prezident|mirziyoyev|vazir|hukumat|parlament|oliy majlis|senat|deputat|saylov|urush|sanksiya|muzokara|tashqi ishlar|elchi|bmt|harbiy|mudofaa|farmon|qaror|qonun|siyos|mojaro|xalqaro|davlat rahbari|tashrif|hamkorlik|президент|министр|правительств|парламент|сенат|депутат|выбор|войн|санкц|переговор|посол|мид|указ|закон|политик|саммит|визит)", re.I)
+POLITICS = re.compile(r"\b(president|prime minister|minister|government|parliament|senate|congress|election|referendum|ceasefire|sanction|diplomat|embassy|ambassador|peace talks|treaty|summit|nato|united nations|security council|kremlin|white house|putin|trump|zelensky|xi jinping|erdogan|netanyahu|khamenei|opposition|coup|protest|tariff|geopolit|cabinet|prezident|mirziyoyev|vazir|hukumat|parlament|oliy majlis|senat|deputat|saylov|sanksiya|muzokara|tashqi ishlar|elchi|bmt|farmon|siyos|davlat rahbari|tashrif|президент|министр|правительств|парламент|сенат|выбор|санкц|переговор|посол|мид|указ|политик|саммит|визит)", re.I)
+
+WAR = re.compile(r"\b(war|wars|ceasefire|truce|strike|strikes|airstrike|missile|drone|troops|army|military|invasion|offensive|frontline|front line|shelling|bombing|bombard|attack|killed|casualt|hostage|nuclear|weapon|arms|militant|rebel|insurgen|terror|navy|warship|urush|hujum|zarba|raketa|dron|qo.shin|harbiy|armiya|bosqin|o.t ochish|sulh|garov|yadro|qurol|jangari|terror|halok|война|войн|удар|ракет|дрон|войск|армия|обстрел|атак|погиб|ядерн|оруж)", re.I)
 
 def is_political(item):
- return bool(POLITICS.search(item['title'] + ' ' + item['summary']))
+ head = item['title'] + ' ' + item['summary'][:200]
+ return bool(POLITICS.search(head) or WAR.search(head))
+
+def score(item):
+ """Urush va siyosatga oid xabarlar yuqoriroq ball oladi."""
+ t, s = item['title'], item['summary'][:300]
+ return 4 * len(WAR.findall(t)) + 2 * len(POLITICS.findall(t)) + len(WAR.findall(s)) + 0.5 * len(POLITICS.findall(s))
 
 def parse_feed(data, feed):
  root = ET.fromstring(data)
