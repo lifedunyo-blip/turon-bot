@@ -1,7 +1,7 @@
 from core import *
 import random
 
-SIGNATURE = "👆 @turon_new  Dunyoda va yurtimizda sodir bo‘layotgan eng muhim voqealar — bir manzilda!"
+SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
 import re as _re
 COUNTRIES = [
  ('Shimoliy Koreya|North Korea|КНДР', '🇰🇵', 0),
@@ -155,7 +155,10 @@ def cyrillize(item):
  item['summary'] = to_cyrillic(item['summary'])
  return item
 
-_base_format_post = format_post
+_core_format_post = format_post
+
+def _base_format_post(item):
+ return _core_format_post(item).replace('Bu haqda ', 'Бу ҳақда ').replace(' xabar berdi.', ' хабар берди.')
 
 def format_post(item):
  item = cyrillize(add_flags(item))
