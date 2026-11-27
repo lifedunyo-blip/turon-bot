@@ -156,12 +156,15 @@ def main():
    per_feed.append(new)
   except Exception as e:
    log(f"{feed['name']}: o'qib bo'lmadi ({e})")
+ # Eng muhim (urush/siyosat) xabarlar birinchi; bir ishga tushishda har saytdan bittadan
  random.shuffle(per_feed)
- queue = []
- while any(per_feed):
-  for lst in per_feed:
-   if lst:
-    queue.append(lst.pop(0))
+ cands = sorted((it for lst in per_feed for it in lst[:10]), key=score, reverse=True)
+ queue, used = [], set()
+ for it in cands:
+  if it['source'] not in used:
+   queue.append(it)
+   used.add(it['source'])
+ queue += [it for it in cands if it not in queue]
  posted = 0
  for item in queue[:MAX_POSTS_PER_RUN * 3]:
   if posted >= MAX_POSTS_PER_RUN:
