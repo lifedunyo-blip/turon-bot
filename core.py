@@ -211,10 +211,43 @@ def parse_feed(data, feed):
   i['id'] = f"{feed['name']}::{i['id']}"
  return [i for i in items if i['title'] and i['link']]
 
+SOURCE_NAMES = {'AP News': 'AP', 'BBC News': 'BBC', 'France 24 (AFP)': 'AFP', 'RFE/RL': 'Ozodlik radiosi'}
+
+TOPICS = [
+ (r"hujum|zarba|portla|otishma|o.q uz|halok|qurbon|dron|attack|strike|explosion|shooting|killed|drone", '⚡️'),
+ (r"urush|qo.shin|harbiy|armiya|front|bosqin|war\b|troops|military|invasion", '⚔️'),
+ (r"saylov|ovoz ber|referendum|election|vote", '🗳'),
+ (r"muzokara|uchrash|tashrif|kelishuv|shartnoma|sammit|talks|summit|agreement|deal\b|visit", '🤝'),
+ (r"sud\b|sudi|hibs|qamoq|jinoyat|korrupsiya|court|arrest|sentenced|prison|corruption", '⚖️'),
+ (r"iqtisod|narx|dollar|bozor|savdo|tarif|soliq|neft|gaz\b|byudjet|budjet|inflyatsiya|economy|trade|oil|market|tariff|inflation", '💰'),
+ (r"kosmos|kosmik|sun.iy yo.ldosh|nasa|space|satellite", '🚀'),
+ (r"zilzila|yong.in|toshqin|bo.ron|favqulodda|earthquake|wildfire|flood|storm", '🚨'),
+]
+_TOPICS = [(re.compile(p, re.I), e) for p, e in TOPICS]
+
+def topic_emoji(text):
+ for rx, e in _TOPICS:
+  if rx.search(text or ''):
+   return e
+ return ''
+
+def paragraphs(text, per=2):
+ sents = [s for s in re.split(r'(?<=[.!?…])\s+', (text or '').strip()) if s]
+ return '\n\n'.join(' '.join(sents[i:i + per]) for i in range(0, len(sents), per))
+
+def is_valid(item):
+ title = item['title']
+ if 'news.google.com' in item['link']:
+  title = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', title)
+ return len(title.strip(' -\u2013\u2014')) >= 15
+
 def format_post(item):
- parts = [f"<b>{html.escape(item['title'])}</b>"]
+ parts = [f"<b>{html.escape(item['title'], quote=False)}</b>"]
  if item['summary'] and item['summary'] != item['title']:
-  parts.append(html.escape(shorten(item['summary'])))
+  parts.append(html.escape(paragraphs(shorten(item['summary'])), quote=False))
+ src = SOURCE_NAMES.get(item.get('source', ''), item.get('source', ''))
+ if src:
+  parts.append(f"Bu haqda {html.escape(src, quote=False)} xabar berdi.")
  return '\n\n'.join(parts)
 
 def api(token, method, params):
