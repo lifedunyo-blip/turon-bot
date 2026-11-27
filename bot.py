@@ -102,7 +102,22 @@ def flags_for(text):
    hits[f] = m.start()
  return [f for f, _ in sorted(hits.items(), key=lambda x: x[1])][:2]
 
+TOPIC_EMOJI = {'attack': '⚡️', 'war': '⚔️', 'diplomacy': '🤝', 'election': '🗳', 'court': '⚖️', 'economy': '💰', 'space': '🚀', 'disaster': '🚨'}
+
+def iso_flag(code):
+ code = (code or '').strip().upper()
+ return ''.join(chr(0x1F1E6 + ord(ch) - 65) for ch in code) if len(code) == 2 and code.isalpha() else ''
+
 def add_flags(item):
+ if item.get('cyr'):
+  fl = [f for f in (iso_flag(c) for c in item.get('countries', [])[:2]) if f]
+  if not fl and item.get('tag') == 'ozbekiston':
+   fl = ['🇺🇿']
+  pre = ''.join(fl) + TOPIC_EMOJI.get(item.get('topic', ''), '')
+  if pre:
+   item = dict(item)
+   item['title'] = pre + ' ' + item['title']
+  return item
  fl = flags_for(item['title']) or flags_for(item['summary'][:300])
  if not fl and item.get('tag') == 'ozbekiston':
   fl = ['🇺🇿']
@@ -150,6 +165,8 @@ def to_cyrillic(text):
 
 def cyrillize(item):
  item = dict(item)
+ if item.get('cyr'):
+  return item
  item['summary'] = re.sub(r'\s*\|\s*[^|]{2,40}$', '', item['summary'] or '')
  item['title'] = to_cyrillic(item['title'])
  item['summary'] = to_cyrillic(item['summary'])
