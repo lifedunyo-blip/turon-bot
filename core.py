@@ -51,24 +51,61 @@ def shorten(text, limit=SUMMARY_LEN):
 def _parse_gtx(data):
  return ''.join((part[0] for part in data[0] if part and part[0]))
 
-def translate(text, tries=3):
+class TranslateError(Exception):
+ pass
+
+def _src(text):
+ return 'ru' if re.search('[\u0400-\u04ff]', text) else 'en'
+
+def _tr_gtx(text):
+ q = urllib.parse.urlencode({'client': 'gtx', 'sl': 'auto', 'tl': TRANSLATE_TO, 'dt': 't', 'q': text})
+ return _parse_gtx(json.loads(fetch('https://translate.googleapis.com/translate_a/single?' + q)))
+
+def _tr_dict(text):
+ q = urllib.parse.urlencode({'client': 'dict-chrome-ex', 'sl': 'auto', 'tl': TRANSLATE_TO, 'q': text})
+ data = json.loads(fetch('https://clients5.google.com/translate_a/t?' + q))
+ x = data[0]
+ return x[0] if isinstance(x, list) else x
+
+def _tr_mymemory(text):
+ q = urllib.parse.urlencode({'q': text[:480], 'langpair': _src(text) + '|' + TRANSLATE_TO})
+ data = json.loads(fetch('https://api.mymemory.translated.net/get?' + q))
+ if int(data.get('responseStatus', 0)) != 200:
+  raise TranslateError(data.get('responseDetails'))
+ return html.unescape(data['responseData']['translatedText'])
+
+def _tr_cloud(text):
+ url = 'https://translation.googleapis.com/language/translate/v2?key=' + urllib.parse.quote(GOOGLE_KEY)
+ body = urllib.parse.urlencode({'q': text, 'target': TRANSLATE_TO, 'format': 'text'}).encode()
+ with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=25) as r:
+  return html.unescape(json.loads(r.read())['data']['translations'][0]['translatedText'])
+
+def translate(text):
+ """Bir nechta tarjima xizmatini navbat bilan sinaydi. Hech biri ishlamasa TranslateError."""
  if not TRANSLATE_TO or not text:
   return text
- try:
-  if GOOGLE_KEY:
-   url = 'https://translation.googleapis.com/language/translate/v2?key=' + urllib.parse.quote(GOOGLE_KEY)
-   body = urllib.parse.urlencode({'q': text, 'target': TRANSLATE_TO, 'format': 'text'}).encode()
-   with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=25) as r:
-    return html.unescape(json.loads(r.read())['data']['translations'][0]['translatedText'])
-  q = urllib.parse.urlencode({'client': 'gtx', 'sl': 'auto', 'tl': TRANSLATE_TO, 'dt': 't', 'q': text})
-  out = _parse_gtx(json.loads(fetch('https://translate.googleapis.com/translate_a/single?' + q)))
-  return out.strip() or text
- except Exception as e:
-  if tries > 1:
-   time.sleep(2)
-   return translate(text, tries - 1)
-  log(f'  Tarjima ishlamadi, asl matn qoldirildi ({e})')
-  return text
+ backends = ([_tr_cloud] if GOOGLE_KEY else []) + [_tr_gtx, _tr_dict, _tr_mymemory]
+ last = None
+ for rnd in range(3):
+  for fn in backends:
+   try:
+    out = (fn(text) or '').strip()
+    if out:
+     time.sleep(1)
+     return out
+   except Exception as e:
+    last = f'{fn.__name__}: {e}'
+  time.sleep(5 * (rnd + 1))
+ raise TranslateError(last)
+
+def translate_pair(title, summary):
+ if not summary:
+  return translate(title), ''
+ out = translate(title + '\n\n' + summary)
+ parts = [p.strip() for p in out.split('\n\n', 1)]
+ if len(parts) == 2 and parts[0] and parts[1]:
+  return parts[0], parts[1]
+ return translate(title), translate(summary)
 
 def localize(item):
  item = dict(item)
@@ -82,9 +119,7 @@ def localize(item):
    item['summary'] = desc
  needs = item.get('tag') != 'ozbekiston' or re.search('[\u0400-\u04ff]', item['title'] + item['summary'])
  if needs:
-  item['title'] = translate(item['title'])
-  if item['summary'] and item['summary'] != item['title']:
-   item['summary'] = translate(shorten(item['summary']))
+  item['title'], item['summary'] = translate_pair(item['title'], shorten(item['summary']) if item['summary'] != item['title'] else '')
  item['title'] = uz_fix(item['title'])
  item['summary'] = uz_fix(item['summary'])
  return item
