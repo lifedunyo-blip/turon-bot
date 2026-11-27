@@ -160,10 +160,15 @@ def main():
   for lst in per_feed:
    if lst:
     queue.append(lst.pop(0))
- to_post = queue[:MAX_POSTS_PER_RUN]
  posted = 0
- for item in to_post:
-  text = format_post(localize(item))
+ for item in queue[:MAX_POSTS_PER_RUN * 3]:
+  if posted >= MAX_POSTS_PER_RUN:
+   break
+  try:
+   text = format_post(localize(item))
+  except Exception as e:
+   log(f"Keyinroq: tarjima bo'lmadi, post o'tkazib yuborildi ({e})")
+   continue
   if DRY_RUN:
    log('\n----- POST -----\n[media] ' + str(item.get('video') or item.get('image')) + '\n' + text)
   else:
