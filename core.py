@@ -55,7 +55,11 @@ class TranslateError(Exception):
  pass
 
 def _src(text):
- return 'ru' if re.search('[\u0400-\u04ff]', text) else 'en'
+ if re.search('[\u0400-\u04ff]', text):
+  return 'ru'
+ if re.search('[ğıİşŞĞ]', text):
+  return 'tr'
+ return 'en'
 
 def _tr_gtx(text):
  q = urllib.parse.urlencode({'client': 'gtx', 'sl': 'auto', 'tl': TRANSLATE_TO, 'dt': 't', 'q': text})
@@ -110,6 +114,9 @@ def translate_pair(title, summary):
 def localize(item):
  item = dict(item)
  if 'news.google.com' in item['link']:
+  m = re.search('\\s+[-\u2013\u2014]\\s+([^-\u2013\u2014]{2,40})$', item['title'])
+  if m and item.get('tag') == 'urush':
+   item['source'] = m.group(1).strip()
   item['title'] = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', item['title'])
  if item['summary'] and item['title'][:50].lower() in item['summary'].lower():
   item['summary'] = ''
@@ -183,9 +190,9 @@ def page_meta(url):
 def og_image(url):
  return page_meta(url).get('image')
 
-POLITICS = re.compile(r"\b(president|prime minister|minister|government|parliament|senate|congress|election|referendum|ceasefire|sanction|diplomat|embassy|ambassador|peace talks|treaty|summit|nato|united nations|security council|kremlin|white house|putin|trump|zelensky|xi jinping|erdogan|netanyahu|khamenei|opposition|coup|protest|tariff|geopolit|cabinet|prezident|mirziyoyev|vazir|hukumat|parlament|oliy majlis|senat|deputat|saylov|sanksiya|muzokara|tashqi ishlar|elchi|bmt|farmon|siyos|davlat rahbari|tashrif|президент|министр|правительств|парламент|сенат|выбор|санкц|переговор|посол|мид|указ|политик|саммит|визит)", re.I)
+POLITICS = re.compile(r"\b(president|prime minister|minister|government|parliament|senate|congress|election|referendum|ceasefire|sanction|diplomat|embassy|ambassador|peace talks|treaty|summit|nato|united nations|security council|kremlin|white house|putin|trump|zelensky|xi jinping|erdogan|netanyahu|khamenei|opposition|coup|protest|tariff|geopolit|cabinet|prezident|mirziyoyev|vazir|hukumat|parlament|oliy majlis|senat|deputat|saylov|sanksiya|muzokara|tashqi ishlar|elchi|bmt|farmon|siyos|davlat rahbari|tashrif|cumhurbaşkan|bakan|hükümet|meclis|seçim|yaptırım|müzakere|zirve|büyükelçi|dışişleri|diplomasi|президент|министр|правительств|парламент|сенат|выбор|санкц|переговор|посол|мид|указ|политик|саммит|визит)", re.I)
 
-WAR = re.compile(r"\b(war|wars|ceasefire|truce|strike|strikes|airstrike|missile|drone|troops|army|military|invasion|offensive|frontline|front line|shelling|bombing|bombard|attack|killed|casualt|hostage|nuclear|weapon|arms|militant|rebel|insurgen|terror|navy|warship|urush|hujum|zarba|raketa|dron|qo.shin|harbiy|armiya|bosqin|o.t ochish|sulh|garov|yadro|qurol|jangari|terror|halok|война|войн|удар|ракет|дрон|войск|армия|обстрел|атак|погиб|ядерн|оруж)", re.I)
+WAR = re.compile(r"\b(war|wars|ceasefire|truce|strike|strikes|airstrike|missile|drone|troops|army|military|invasion|offensive|frontline|front line|shelling|bombing|bombard|attack|killed|casualt|hostage|nuclear|weapon|arms|militant|rebel|insurgen|terror|navy|warship|urush|hujum|zarba|raketa|dron|qo.shin|harbiy|armiya|bosqin|o.t ochish|sulh|garov|yadro|qurol|jangari|terror|halok|savaş|saldırı|füze|asker|ordu|ateşkes|terör|insansız hava|SİHA|İHA|bombalı|çatışma|война|войн|удар|ракет|дрон|войск|армия|обстрел|атак|погиб|ядерн|оруж)", re.I)
 
 def is_political(item):
  head = item['title'] + ' ' + item['summary'][:200]
