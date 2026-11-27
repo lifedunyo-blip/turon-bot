@@ -285,19 +285,87 @@ def api(token, method, params):
 def send(token, chat, text):
  return api(token, 'sendMessage', {'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'false'})
 
+import io, textwrap
+
+FONT_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+FONT_REG = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+
+def _font(path, size):
+ from PIL import ImageFont
+ try:
+  return ImageFont.truetype(path, size)
+ except Exception:
+  return ImageFont.load_default(size)
+
+def make_card(title):
+ """Rasmi yo'q xabar uchun 1280x720 yangilik kartochkasi (JPEG bytes)."""
+ from PIL import Image, ImageDraw
+ W, H = 1280, 720
+ title = re.sub('[^\u0000-\uffff]', '', title or '')
+ title = re.sub('[\u2600-\u27bf\ufe0f]', '', title).strip()
+ img = Image.new('RGB', (W, H))
+ d = ImageDraw.Draw(img)
+ for y in range(H):
+  t = y / H
+  d.line([(0, y), (W, y)], fill=(int(12 + 18 * t), int(24 + 20 * t), int(54 + 40 * t)))
+ for x in range(0, W + 300, 48):
+  d.line([(x, 0), (x - 300, H)], fill=(22, 36, 74), width=1)
+ d.rectangle([0, 0, W, 10], fill=(200, 30, 45))
+ lf = _font(FONT_BOLD, 36)
+ lw = d.textbbox((0, 0), 'TURON NEWS', font=lf)[2]
+ d.rectangle([70, 70, 110 + lw, 128], fill=(200, 30, 45))
+ d.text((90, 78), 'TURON NEWS', font=lf, fill='white')
+ size = 64
+ while size > 34:
+  f = _font(FONT_BOLD, size)
+  width = max(10, int(1120 / (size * 0.58)))
+  lines = textwrap.wrap(title, width=width)
+  if len(lines) * size * 1.25 <= 400:
+   break
+  size -= 4
+ lines = lines[:6]
+ y = 190 + (400 - len(lines) * size * 1.25) / 2
+ for ln in lines:
+  d.text((70, y), ln, font=f, fill='white')
+  y += size * 1.25
+ d.rectangle([70, 630, 1210, 632], fill=(200, 30, 45))
+ d.text((70, 648), '@turon_new', font=_font(FONT_BOLD, 30), fill=(230, 230, 240))
+ d.text((W - 70, 652), 'Дунё ва Ўзбекистон янгиликлари', font=_font(FONT_REG, 26), fill=(170, 180, 205), anchor='ra')
+ buf = io.BytesIO()
+ img.save(buf, 'JPEG', quality=88)
+ return buf.getvalue()
+
+def api_upload(token, method, fields, fname, data):
+ boundary = '----turon' + str(int(time.time() * 1000))
+ body = b''
+ for k, v in fields.items():
+  body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+ body += f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="{fname}"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + data + f'\r\n--{boundary}--\r\n'.encode()
+ req = urllib.request.Request(f'https://api.telegram.org/bot{token}/{method}', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary})
+ try:
+  with urllib.request.urlopen(req, timeout=60) as r:
+   return json.loads(r.read())
+ except urllib.error.HTTPError as e:
+  raise RuntimeError(f"Telegram xatosi {e.code}: {e.read()[:200]}")
+
 def send_post(token, chat, item, text):
- """Avval video yoki rasm, uning tagida matn. Bo'lmasa oddiy matn."""
+ """Avval video yoki rasm, uning tagida matn. Rasm bo'lmasa — yangilik kartochkasi."""
  if len(text) <= CAPTION_LIMIT:
   if item.get('video'):
    try:
     return api(token, 'sendVideo', {'chat_id': chat, 'video': item['video'], 'caption': text, 'parse_mode': 'HTML'})
    except Exception as e:
     log(f'  Video yuborilmadi, rasm bilan urinib ko\'ramiz ({e})')
-  image = item.get('image') or og_image(item['link'])
+  image = item.get('image') or (None if 'news.google.com' in item['link'] else og_image(item['link']))
   if image:
    try:
     return api(token, 'sendPhoto', {'chat_id': chat, 'photo': image, 'caption': text, 'parse_mode': 'HTML'})
    except Exception as e:
-    log(f'  Rasm yuborilmadi, matn yuboriladi ({e})')
+    log(f'  Rasm yuborilmadi, kartochka yasaladi ({e})')
+  try:
+   m = re.search('<b>(.*?)</b>', text, re.S)
+   title = html.unescape(m.group(1)) if m else item['title']
+   return api_upload(token, 'sendPhoto', {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}, 'turon.jpg', make_card(title))
+  except Exception as e:
+   log(f'  Kartochka yuborilmadi, matn yuboriladi ({e})')
  return send(token, chat, text)
-
