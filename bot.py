@@ -106,9 +106,10 @@ def add_flags(item):
  fl = flags_for(item['title']) or flags_for(item['summary'][:300])
  if not fl and item.get('tag') == 'ozbekiston':
   fl = ['🇺🇿']
- if fl:
+ pre = ''.join(fl) + topic_emoji(item['title'] + ' ' + item['summary'][:200])
+ if pre:
   item = dict(item)
-  item['title'] = ''.join(fl) + ' ' + item['title']
+  item['title'] = pre + ' ' + item['title']
  return item
 
 _base_format_post = format_post
@@ -144,6 +145,7 @@ def main():
  for feed in feeds:
   try:
    items = parse_feed(fetch(feed['url']), feed)
+   items = [i for i in items if is_valid(i)]
    if not feed.get('all'):
     items = [i for i in items if is_political(i)]
    new = [i for i in items if i['id'] not in seen]
