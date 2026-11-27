@@ -20,6 +20,8 @@ DELAY_BETWEEN_POSTS = 3
 DRY_RUN = os.environ.get('DRY_RUN') == '1'
 TRANSLATE_TO = os.environ.get('TRANSLATE_TO', 'uz').strip()
 GOOGLE_KEY = os.environ.get('GOOGLE_TRANSLATE_API_KEY', '').strip()
+ANTHROPIC_KEY = os.environ.get('ANTHROPIC_API_KEY', '').strip()
+AI_MODEL = os.environ.get('AI_MODEL', 'claude-haiku-5-5').strip()
 UA = 'Mozilla/5.0 (compatible; TelegramNewsBot/1.0)'
 ATOM = '{http://www.w3.org/2005/Atom}'
 MEDIA = '{http://search.yahoo.com/mrss/}'
@@ -111,6 +113,28 @@ def translate_pair(title, summary):
   return parts[0], parts[1]
  return translate(title), translate(summary)
 
+AI_PROMPT = """You are an editor of an Uzbek Telegram news channel about world politics and wars.
+Rewrite the news item below in the Uzbek language using CYRILLIC script (use ў, қ, ғ, ҳ).
+Style: concise news-channel style. A short headline (max 14 words). Then 2-4 short paragraphs, 1-2 sentences each, body under 500 characters.
+Use ONLY facts present in the source text. Do not add facts, numbers, opinions or speculation. Neutral tone.
+Do not mention the outlet that published it (it is added separately).
+Also give the ISO 3166 alpha-2 codes of the 1-2 main countries involved (use EU or UN if relevant), and one topic from: attack, war, diplomacy, election, court, economy, space, disaster, other.
+Return ONLY JSON: {"title": "...", "body": "paragraph1\\n\\nparagraph2", "countries": ["XX"], "topic": "..."}
+
+Headline: %s
+Text: %s"""
+
+def ai_rewrite(item):
+ body = json.dumps({'model': AI_MODEL, 'max_tokens': 900, 'messages': [{'role': 'user', 'content': AI_PROMPT % (item['title'], shorten(item['summary'], 1500))}]}).encode()
+ req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+ with urllib.request.urlopen(req, timeout=60) as r:
+  out = json.loads(r.read())
+ text = ''.join(p.get('text', '') for p in out.get('content', []))
+ data = json.loads(text[text.index('{'):text.rindex('}') + 1])
+ if not data.get('title'):
+  raise ValueError('bo\'sh javob')
+ return data
+
 def localize(item):
  item = dict(item)
  if 'news.google.com' in item['link']:
@@ -124,6 +148,13 @@ def localize(item):
   desc = clean(page_meta(item['link']).get('desc', ''))
   if len(desc) > len(item['summary']) and item['title'][:50].lower() not in desc.lower()[:60]:
    item['summary'] = desc
+ if ANTHROPIC_KEY:
+  try:
+   d = ai_rewrite(item)
+   item.update(title=d['title'].strip(), summary=(d.get('body') or '').strip(), countries=d.get('countries') or [], topic=d.get('topic', ''), cyr=True)
+   return item
+  except Exception as e:
+   log(f'  AI ishlamadi, oddiy tarjima ishlatiladi ({e})')
  needs = item.get('tag') != 'ozbekiston' or re.search('[\u0400-\u04ff]', item['title'] + item['summary'])
  if needs:
   item['title'], item['summary'] = translate_pair(item['title'], shorten(item['summary']) if item['summary'] != item['title'] else '')
@@ -247,6 +278,8 @@ def topic_emoji(text):
  return ''
 
 def paragraphs(text, per=2):
+ if '\n\n' in (text or ''):
+  return text.strip()
  sents = [s for s in re.split(r'(?<=[.!?…])\s+', (text or '').strip()) if s]
  return '\n\n'.join(' '.join(sents[i:i + per]) for i in range(0, len(sents), per))
 
