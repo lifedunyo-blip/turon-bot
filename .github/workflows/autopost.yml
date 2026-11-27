@@ -22,6 +22,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Kutubxonalar (rasm uchun)
+        run: |
+          pip install --quiet pillow
+          sudo apt-get install -y -qq fonts-dejavu-core || true
+
       - name: Yangiliklarni joylash
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
