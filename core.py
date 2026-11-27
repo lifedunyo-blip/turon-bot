@@ -312,9 +312,9 @@ def make_card(title):
   d.line([(x, 0), (x - 300, H)], fill=(22, 36, 74), width=1)
  d.rectangle([0, 0, W, 10], fill=(200, 30, 45))
  lf = _font(FONT_BOLD, 36)
- lw = d.textbbox((0, 0), 'TURON NEWS', font=lf)[2]
+ lw = d.textbbox((0, 0), 'TURON NEW', font=lf)[2]
  d.rectangle([70, 70, 110 + lw, 128], fill=(200, 30, 45))
- d.text((90, 78), 'TURON NEWS', font=lf, fill='white')
+ d.text((90, 78), 'TURON NEW', font=lf, fill='white')
  size = 64
  while size > 34:
   f = _font(FONT_BOLD, size)
