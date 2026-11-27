@@ -112,10 +112,53 @@ def add_flags(item):
   item['title'] = pre + ' ' + item['title']
  return item
 
+APOS = "'‘’ʻʼ`"
+_DI = [('o', 'ў'), ('g', 'ғ')]
+_MAP = {'a': 'а', 'b': 'б', 'd': 'д', 'f': 'ф', 'g': 'г', 'h': 'ҳ', 'i': 'и', 'j': 'ж', 'k': 'к', 'l': 'л', 'm': 'м', 'n': 'н', 'o': 'о', 'p': 'п', 'q': 'қ', 'r': 'р', 's': 'с', 't': 'т', 'u': 'у', 'v': 'в', 'x': 'х', 'y': 'й', 'z': 'з'}
+_PAIRS = {'sh': 'ш', 'ch': 'ч', 'yo': 'ё', 'yu': 'ю', 'ya': 'я', 'ye': 'е'}
+VOW = 'aeiouAEIOU'
+
+def _cap(s, upper):
+ return s.upper() if upper else s
+
+def _word_cyr(w):
+ low = w.lower()
+ if re.search('w|c(?!h)|th|ph|@|#|http', low) or not re.search('[a-z]', low):
+  return w
+ out, i = [], 0
+ while i < len(w):
+  ch = w[i]
+  nxt = w[i + 1] if i + 1 < len(w) else ''
+  lc = ch.lower()
+  if lc in 'og' and nxt and nxt in APOS:
+   out.append(_cap(dict(_DI)[lc], ch.isupper())); i += 2; continue
+  pair = (ch + nxt).lower()
+  if pair in _PAIRS:
+   out.append(_cap(_PAIRS[pair], ch.isupper())); i += 2; continue
+  if lc == 'e':
+   prev = w[i - 1] if i > 0 else ''
+   out.append(_cap('э' if (not prev.isalpha() or prev in VOW) else 'е', ch.isupper())); i += 1; continue
+  if ch in APOS:
+   out.append('ъ' if i > 0 and w[i - 1].isalpha() else ch); i += 1; continue
+  if lc in _MAP:
+   out.append(_cap(_MAP[lc], ch.isupper())); i += 1; continue
+  out.append(ch); i += 1
+ return ''.join(out)
+
+def to_cyrillic(text):
+ return re.sub("[A-Za-z" + APOS + "]+", lambda m: _word_cyr(m.group(0)), text or '')
+
+def cyrillize(item):
+ item = dict(item)
+ item['summary'] = re.sub(r'\s*\|\s*[^|]{2,40}$', '', item['summary'] or '')
+ item['title'] = to_cyrillic(item['title'])
+ item['summary'] = to_cyrillic(item['summary'])
+ return item
+
 _base_format_post = format_post
 
 def format_post(item):
- item = add_flags(item)
+ item = cyrillize(add_flags(item))
  text = _base_format_post(item) + "\n\n" + SIGNATURE
  for _ in range(10):
   if len(text) <= CAPTION_LIMIT or not item['summary']:
