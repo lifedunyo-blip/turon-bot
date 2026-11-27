@@ -1,7 +1,7 @@
 [
 {"name": "The Diplomat", "url": "https://thediplomat.com/feed/", "tag": "siyosat", "enabled": true, "all": true},
 {"name": "Foreign Affairs", "url": "https://www.foreignaffairs.com/rss.xml", "tag": "siyosat", "enabled": true, "all": true},
-{"name": "Eurasianet", "url": "https://eurasianet.org/rss.xml", "tag": "siyosat", "enabled": true, "all": true},
+{"name": "Eurasianet", "url": "https://news.google.com/rss/search?q=site:eurasianet.org+when:2d&hl=en-US&gl=US&ceid=US:en", "tag": "siyosat", "enabled": true, "all": true},
 {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "tag": "dunyo", "enabled": true},
 {"name": "Crisis Group", "url": "https://news.google.com/rss/search?q=site:crisisgroup.org+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "siyosat", "enabled": true, "all": true},
 {"name": "Reuters", "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
