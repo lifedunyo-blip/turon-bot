@@ -283,6 +283,63 @@ def ai_rank(items):
   log(f'  Baholash ishlamadi ({e})')
   return None
 
+# Ertalab 8:00 va kechqurun 20:00 (Toshkent) — kunning 5 ta eng muhim yangiligi
+DIGEST_SLOTS = {8: ('am', '☀️ Тонгги дайжест: тун давомидаги 5 та энг муҳим янгилик'), 20: ('pm', '🌙 Куннинг 5 та энг муҳим янгилиги')}
+NUMS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
+
+DIGEST_PROMPT = """Below are headlines (in Uzbek Cyrillic) that our Telegram news channel posted in the last 12 hours.
+Choose the 5 most important world political, war and military stories. Skip duplicates (the same event told twice) and minor news.
+For each, write ONE line in Uzbek Cyrillic: the flag emoji(s) of the 1-2 main countries, a space, then one clear sentence of at most 18 words. Use only facts from the headlines.
+Order from most to least important. Return ONLY JSON: {"items": ["🇺🇦🇷🇺 ...", "..."]}
+
+Headlines:
+%s"""
+
+def ai_digest(titles):
+ lines = '\n'.join('- ' + x[:200] for x in titles[-60:])
+ body = json.dumps({'model': AI_MODEL, 'max_tokens': 2000, 'messages': [{'role': 'user', 'content': DIGEST_PROMPT % lines}]}).encode()
+ req = _ur.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+ with _ur.urlopen(req, timeout=60) as r:
+  out = json.loads(r.read())
+ text = ''.join(p.get('text', '') for p in out.get('content', []))
+ items = [str(x).strip() for x in json.loads(text[text.index('{'):text.rindex('}') + 1])['items'] if str(x).strip()]
+ return items[:5]
+
+def maybe_digest(token, chat, seen_list):
+ now = time.time()
+ tl = time.gmtime(now + 5 * 3600)
+ for hour, (key, head) in DIGEST_SLOTS.items():
+  if not (hour <= tl.tm_hour < hour + 2):
+   continue
+  tag = 'DIGEST::' + time.strftime('%Y-%m-%d', tl) + '-' + key
+  if tag in seen_list or not ANTHROPIC_KEY:
+   return
+  titles = [s.split('::', 2)[2] for s in seen_list if s.startswith('D::') and now - int(s.split('::')[1]) < 13 * 3600]
+  if len(titles) < 5:
+   log(f'Dayjest: yangiliklar yetarli emas ({len(titles)})')
+   return
+  try:
+   items = ai_digest(titles)
+   if len(items) < 3:
+    raise ValueError('kam band')
+   text = '<b>' + _html.escape(head) + '</b>\n\n' + '\n\n'.join(NUMS[i] + ' ' + _html.escape(x) for i, x in enumerate(items)) + '\n\n' + SIGNATURE
+   if DRY_RUN:
+    log('\n----- DAYJEST -----\n' + text)
+   elif len(text) <= CAPTION_LIMIT:
+    try:
+     api_upload(token, 'sendPhoto', {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}, 'turon.jpg', make_card(head.split(' ', 1)[1]))
+    except Exception as e:
+     log(f'  Dayjest kartochkasi ketmadi ({e})')
+     send(token, chat, text)
+   else:
+    send(token, chat, text)
+   seen_list.append(tag)
+   save_state(seen_list)
+   log('Dayjest joylandi: ' + head)
+  except Exception as e:
+   log(f'Dayjest ishlamadi ({e})')
+  return
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def main():
@@ -292,6 +349,7 @@ def main():
   sys.exit('TELEGRAM_BOT_TOKEN va TELEGRAM_CHANNEL berilmagan.')
  feeds = [f for f in json.loads(FEEDS_FILE.read_text(encoding='utf-8')) if f.get('enabled', True)]
  seen_list, first_run = load_state()
+ maybe_digest(token, chat, seen_list)
  # Har 10 daqiqada ishga tushadi, lekin oxirgi postdan MIN_GAP daqiqa o'tmagan bo'lsa kutadi
  gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
  last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
@@ -373,6 +431,7 @@ def main():
     continue
   seen_list.append(item['id'])
   seen_list.append('T::' + loc['title'])
+  seen_list.append(f"D::{int(time.time())}::{loc['title']}")
   recent.append(st)
   posted += 1
  if posted:
