@@ -266,6 +266,12 @@ def main():
   sys.exit('TELEGRAM_BOT_TOKEN va TELEGRAM_CHANNEL berilmagan.')
  feeds = [f for f in json.loads(FEEDS_FILE.read_text(encoding='utf-8')) if f.get('enabled', True)]
  seen_list, first_run = load_state()
+ # Har 10 daqiqada ishga tushadi, lekin oxirgi postdan MIN_GAP daqiqa o'tmagan bo'lsa kutadi
+ gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
+ last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
+ if time.time() - last < gap * 60:
+  log(f"Oxirgi postdan {int((time.time() - last) / 60)} daqiqa o'tdi, {gap} daqiqa kutiladi.")
+  return
  seen = set(seen_list)
  per_feed = []
  for feed in feeds:
@@ -334,6 +340,8 @@ def main():
   seen_list.append('T::' + loc['title'])
   recent.append(st)
   posted += 1
+ if posted:
+  seen_list.append('LAST::' + str(int(time.time())))
  if first_run:
   for item in queue[MAX_POSTS_PER_RUN:]:
    seen_list.append(item['id'])
