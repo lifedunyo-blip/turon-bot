@@ -258,7 +258,7 @@ def _stems(title):
 RANK_PROMPT = """You are the chief editor of a Telegram channel about world politics, wars and military affairs.
 Rate each headline from 0 to 10 by how important and attention-grabbing it is for a world-news audience:
 10 = major world event (war escalation, big attack, leaders' summit, coup, major sanctions, nuclear threats);
-6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics; 0-2 = not politics/war/military (sports, culture, business, crime, weather, celebrity) or opinion pieces and analysis.
+6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis; 0-2 = not politics/war/military (sports, culture, business, crime, weather, celebrity, travel, history).
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
 Headlines:
@@ -362,6 +362,8 @@ def main():
   try:
    items = (parse_tg if feed.get('type') == 'tg' else parse_feed)(fetch(feed['url']), feed)
    items = [i for i in items if is_valid(i) and not BLOCKED.search(i['title'] + ' ' + i['link'] + ' ' + i['source'])]
+   for i in items:
+    i['featured'] = feed.get('featured', False)
    if not feed.get('all'):
     items = [i for i in items if is_political(i)]
    new = [i for i in items if i['id'] not in seen]
@@ -382,7 +384,7 @@ def main():
  def hot(it):
   # Shov-shuvli: mashhur yetakchi/davlatlar va ko'p saytlar yozayotgan mavzu
   trend = sum(len(words.get(w, ())) - 1 for w in set(_re.findall(r'\b[A-Z\u0410-\u042f][a-z\u0430-\u044f]{3,}', it['title'])))
-  return score(it) + 3 * len(HOT.findall(it['title'])) + min(trend, 8) + (5 if it.get('video') else 0)
+  return score(it) + 3 * len(HOT.findall(it['title'])) + min(trend, 8) + (5 if it.get('video') else 0) + (6 if it.get('featured') else 0)
  cands.sort(key=lambda it: ('news.google.com' not in it['link'] or len(it['summary']) >= 150, hot(it)), reverse=True)
  queue, used = [], set()
  for it in cands:
@@ -395,7 +397,8 @@ def main():
  scores = ai_rank(top)
  if scores:
   for it, s in zip(top, scores):
-   it['imp'] = s
+   # Tanlangan manbalar (masalan FikratOnline tahlillari) qo'shimcha ball oladi
+   it['imp'] = s + (3 if it.get('featured') else 0)
   best = sorted([it for it in top if it['imp'] >= 6], key=lambda it: it['imp'], reverse=True)
   if best:
    queue = best
