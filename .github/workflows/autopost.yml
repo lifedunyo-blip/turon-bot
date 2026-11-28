@@ -2,7 +2,7 @@ name: Telegram avto-post
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # har 30 daqiqada (UTC)
+    - cron: "*/10 * * * *"   # har 10 daqiqada tekshiradi; post oralig'i 28+ daqiqa (bot.py)
   workflow_dispatch:          # qo'lda ishga tushirish tugmasi
 
 permissions:
