@@ -199,6 +199,55 @@ def load_state():
 def save_state(ids):
  STATE_FILE.write_text(json.dumps(ids[-STATE_LIMIT:], ensure_ascii=False, indent=0), encoding='utf-8')
 
+import html as _html, time as _time, urllib.request as _ur
+
+SOURCE_NAMES.update({'RIA Novosti (video)': 'RIA Novosti', 'TASS (video)': 'TASS', 'RBK (video)': 'RBK', 'BBC Russian (video)': 'BBC', 'UNIAN (video)': 'UNIAN', 'TRT World (video)': 'TRT World', 'Anadolu Ajansi (video)': 'Anadolu Ajansi', 'France 24 (video)': 'France 24'})
+
+def parse_tg(data, feed):
+ """Ochiq Telegram kanal sahifasidan (t.me/s/...) videoli xabarlar."""
+ page = data.decode('utf-8', 'ignore')
+ items = []
+ for block in page.split('class="tgme_widget_message_wrap')[1:]:
+  m = _re.search(r'data-post="([^"]+)"', block)
+  v = _re.search(r'<video src="([^"]+)"', block)
+  t = _re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, _re.S)
+  if not (m and v and t):
+   continue
+  text = _html.unescape(_re.sub(r'<[^>]+>', '', _re.sub(r'<br\s*/?>', '\n', t.group(1))))
+  lines = [l.strip() for l in text.split('\n') if l.strip() and not _re.search(r'подпис|subscribe|abone|t\.me/|^@\w+$', l, _re.I)]
+  if not lines:
+   continue
+  thumb = _re.search(r"tgme_widget_message_video_thumb\" style=\"background-image:url\('([^']+)'", block)
+  items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': thumb.group(1) if thumb else None, 'video': _html.unescape(v.group(1)), 'source': feed['name'], 'tag': feed.get('tag', '')})
+ return items
+
+def upload_video(token, chat, text, data):
+ boundary = '----turonv' + str(int(_time.time() * 1000))
+ body = b''
+ for k, v in {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML', 'supports_streaming': 'true'}.items():
+  body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+ body += f'--{boundary}\r\nContent-Disposition: form-data; name="video"; filename="turon.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode() + data + f'\r\n--{boundary}--\r\n'.encode()
+ req = _ur.Request(f'https://api.telegram.org/bot{token}/sendVideo', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary})
+ with _ur.urlopen(req, timeout=120) as r:
+  return json.loads(r.read())
+
+_core_send_post = send_post
+
+def send_post(token, chat, item, text):
+ """Video bo'lsa: avval havola orqali, bo'lmasa yuklab olib yuboriladi; aks holda rasm."""
+ if item.get('video') and len(text) <= CAPTION_LIMIT:
+  try:
+   return api(token, 'sendVideo', {'chat_id': chat, 'video': item['video'], 'caption': text, 'parse_mode': 'HTML', 'supports_streaming': 'true'})
+  except Exception as e:
+   log(f'  Video havola orqali ketmadi ({e}), yuklab yuboramiz')
+  try:
+   data = fetch(item['video'])
+   if len(data) < 48000000:
+    return upload_video(token, chat, text, data)
+  except Exception as e:
+   log(f'  Video yuborilmadi, rasm bilan ({e})')
+ return _core_send_post(token, chat, dict(item, video=None), text)
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def main():
@@ -212,7 +261,7 @@ def main():
  per_feed = []
  for feed in feeds:
   try:
-   items = parse_feed(fetch(feed['url']), feed)
+   items = (parse_tg if feed.get('type') == 'tg' else parse_feed)(fetch(feed['url']), feed)
    items = [i for i in items if is_valid(i)]
    if not feed.get('all'):
     items = [i for i in items if is_political(i)]
@@ -234,7 +283,7 @@ def main():
  def hot(it):
   # Shov-shuvli: mashhur yetakchi/davlatlar va ko'p saytlar yozayotgan mavzu
   trend = sum(len(words.get(w, ())) - 1 for w in set(_re.findall(r'\b[A-Z\u0410-\u042f][a-z\u0430-\u044f]{3,}', it['title'])))
-  return score(it) + 3 * len(HOT.findall(it['title'])) + min(trend, 8)
+  return score(it) + 3 * len(HOT.findall(it['title'])) + min(trend, 8) + (5 if it.get('video') else 0)
  cands.sort(key=lambda it: ('news.google.com' not in it['link'] or len(it['summary']) >= 150, hot(it)), reverse=True)
  queue, used = [], set()
  for it in cands:
