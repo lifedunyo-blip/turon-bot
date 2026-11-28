@@ -115,8 +115,13 @@ def translate_pair(title, summary):
 
 AI_PROMPT = """You are an editor of an Uzbek Telegram news channel about world politics and wars.
 Rewrite the news item below in the Uzbek language using CYRILLIC script (use ў, қ, ғ, ҳ).
-Style: concise news-channel style. A short headline (max 14 words). Then 2-4 short paragraphs, 1-2 sentences each, body under 500 characters.
+Style: informative news-channel style, like a professional Uzbek news agency.
+Headline: max 14 words, states the main fact clearly (who did what).
+Body: 2-4 short paragraphs, 1-2 sentences each, 300-650 characters in total. The first paragraph gives the key fact: who, what, where, when. The next paragraphs give the most important details from the source: names, positions, numbers, places, reasons, quotes, consequences.
+If the source text is short, write only what it says, in 1-2 paragraphs. Never write that details are unknown, not given or not reported, and never repeat the headline in other words.
 Use ONLY facts present in the source text. Do not add facts, numbers, opinions or speculation. Neutral tone.
+Correct Uzbek Cyrillic spelling: ҳарбий, ҳужум, ҳукумат, ҳудуд, Ҳиндистон (Ҳ/ҳ for the Uzbek h sound, Х/х for kh).
+Write foreign names in the usual Uzbek Cyrillic form (Трамп, Зеленский, Путин, Эрдоған, Нетаняҳу).
 Do not mention the outlet that published it (it is added separately).
 Also give the ISO 3166 alpha-2 codes of the 1-2 main countries involved (use EU or UN if relevant), and one topic from: attack, war, diplomacy, election, court, economy, space, disaster, other.
 Return ONLY JSON: {"title": "...", "body": "paragraph1\\n\\nparagraph2", "countries": ["XX"], "topic": "..."}
@@ -125,7 +130,7 @@ Headline: %s
 Text: %s"""
 
 def ai_rewrite(item):
- body = json.dumps({'model': AI_MODEL, 'max_tokens': 3000, 'messages': [{'role': 'user', 'content': AI_PROMPT % (item['title'], shorten(item['summary'], 1500))}]}).encode()
+ body = json.dumps({'model': AI_MODEL, 'max_tokens': 3000, 'messages': [{'role': 'user', 'content': AI_PROMPT % (item['title'], shorten(item['summary'], 2500))}]}).encode()
  req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
  with urllib.request.urlopen(req, timeout=60) as r:
   out = json.loads(r.read())
@@ -152,6 +157,10 @@ def localize(item):
    item['summary'] = desc
  if ANTHROPIC_KEY:
   try:
+   if 'news.google.com' not in item['link']:
+    full = page_meta(item['link']).get('body', '')
+    if len(full) > len(item['summary']) + 100:
+     item['summary'] = full
    d = ai_rewrite(item)
    item.update(title=d['title'].strip(), summary=(d.get('body') or '').strip(), countries=d.get('countries') or [], topic=d.get('topic', ''), cyr=True)
    return item
@@ -215,6 +224,8 @@ def page_meta(url):
     if m:
      meta[key] = html.unescape(m.group(1)).strip()
      break
+  paras = [clean(p) for p in re.findall('<p[^>]*>(.*?)</p>', page, re.S | re.I)]
+  meta['body'] = shorten(' '.join(p for p in paras if len(p) > 60 and not re.search('cookie|subscribe|newsletter|javascript|\u00a9|copyright', p, re.I)), 2500)
  except Exception as e:
   log(f'  Sahifa o\'qilmadi ({e})')
  _META[url] = meta
