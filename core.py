@@ -122,6 +122,9 @@ If the source text is short, write only what it says, in 1-2 paragraphs. Never w
 Use ONLY facts present in the source text. Do not add facts, numbers, opinions or speculation. Neutral tone.
 Correct Uzbek Cyrillic spelling: ҳарбий, ҳужум, ҳукумат, ҳудуд, Ҳиндистон (Ҳ/ҳ for the Uzbek h sound, Х/х for kh).
 Write foreign names in the usual Uzbek Cyrillic form (Трамп, Зеленский, Путин, Эрдоған, Нетаняҳу).
+If a leader or official made an important statement, give its key words as a quote in «» with the speaker, e.g. «...», — деди Зеленский.
+If the source lists several statements or demands, the body may be one intro sentence followed by 2-4 lines starting with ▪️.
+The last paragraph may briefly explain the background or significance, only if the source text supports it.
 Do not mention the outlet that published it (it is added separately).
 Also give the ISO 3166 alpha-2 codes of the 1-2 main countries involved (use EU or UN if relevant), and one topic from: attack, war, diplomacy, election, court, economy, space, disaster, other.
 Return ONLY JSON: {"title": "...", "body": "paragraph1\\n\\nparagraph2", "countries": ["XX"], "topic": "..."}
