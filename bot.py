@@ -184,7 +184,10 @@ def format_post(item):
   if len(text) <= CAPTION_LIMIT or not item['summary']:
    break
   item = dict(item)
-  item['summary'] = shorten(item['summary'], max(40, len(item['summary']) - (len(text) - CAPTION_LIMIT) - 10))
+  if '\n\n' in item['summary']:
+   item['summary'] = item['summary'].rsplit('\n\n', 1)[0]
+  else:
+   item['summary'] = shorten(item['summary'], max(40, len(item['summary']) - (len(text) - CAPTION_LIMIT) - 10))
   text = _base_format_post(item) + "\n\n" + SIGNATURE
  return text
 
