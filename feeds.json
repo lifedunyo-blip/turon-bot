@@ -22,6 +22,7 @@
 {"name": "TRT Haber", "url": "https://news.google.com/rss/search?q=site:trthaber.com+when:1d&hl=tr&gl=TR&ceid=TR:tr", "tag": "turkiya", "enabled": true},
 {"name": "Hurriyet", "url": "https://www.hurriyet.com.tr/rss/gundem", "tag": "turkiya", "enabled": true},
 {"name": "NTV Turkiye", "url": "https://www.ntv.com.tr/gundem.rss", "tag": "turkiya", "enabled": true},
+{"name": "FikratOnline", "url": "http://fikratonline.uz/feed/", "tag": "siyosat", "enabled": true, "all": true, "featured": true},
 {"name": "Kun.uz", "url": "https://kun.uz/news/rss", "tag": "ozbekiston", "enabled": true},
 {"name": "Gazeta.uz", "url": "https://news.google.com/rss/search?q=site:gazeta.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true},
 {"name": "Daryo.uz", "url": "https://daryo.uz/feed/", "tag": "ozbekiston", "enabled": true},
