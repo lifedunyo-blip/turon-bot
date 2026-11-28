@@ -30,7 +30,6 @@
 {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "tag": "dunyo", "enabled": true},
 {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "tag": "dunyo", "enabled": true},
 {"name": "The Diplomat", "url": "https://thediplomat.com/feed/", "tag": "siyosat", "enabled": true, "all": true},
-{"name": "Meduza", "url": "https://meduza.io/rss/all", "tag": "rossiya", "enabled": true},
 {"name": "RIA Novosti (video)", "url": "https://t.me/s/rian_ru", "tag": "rossiya", "type": "tg", "enabled": true},
 {"name": "TASS (video)", "url": "https://t.me/s/tass_agency", "tag": "rossiya", "type": "tg", "enabled": true},
 {"name": "RBK (video)", "url": "https://t.me/s/rbc_news", "tag": "rossiya", "type": "tg", "enabled": true},
