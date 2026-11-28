@@ -199,6 +199,8 @@ def load_state():
 def save_state(ids):
  STATE_FILE.write_text(json.dumps(ids[-STATE_LIMIT:], ensure_ascii=False, indent=0), encoding='utf-8')
 
+HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
+
 def main():
  token = os.environ.get('TELEGRAM_BOT_TOKEN', '')
  chat = os.environ.get('TELEGRAM_CHANNEL', '')
@@ -224,13 +226,26 @@ def main():
    log(f"{feed['name']}: o'qib bo'lmadi ({e})")
  # Eng muhim (urush/siyosat) xabarlar birinchi; bir ishga tushishda har saytdan bittadan
  random.shuffle(per_feed)
- cands = sorted((it for lst in per_feed for it in lst[:10]), key=lambda it: ('news.google.com' not in it['link'] or len(it['summary']) >= 150, score(it)), reverse=True)
+ cands = [it for lst in per_feed for it in lst[:10]]
+ words = {}
+ for it in cands:
+  for w in set(_re.findall(r'\b[A-Z\u0410-\u042f][a-z\u0430-\u044f]{3,}', it['title'])):
+   words.setdefault(w, set()).add(it['source'])
+ def hot(it):
+  # Shov-shuvli: mashhur yetakchi/davlatlar va ko'p saytlar yozayotgan mavzu
+  trend = sum(len(words.get(w, ())) - 1 for w in set(_re.findall(r'\b[A-Z\u0410-\u042f][a-z\u0430-\u044f]{3,}', it['title'])))
+  return score(it) + 3 * len(HOT.findall(it['title'])) + min(trend, 8)
+ cands.sort(key=lambda it: ('news.google.com' not in it['link'] or len(it['summary']) >= 150, hot(it)), reverse=True)
  queue, used = [], set()
  for it in cands:
   if it['source'] not in used:
    queue.append(it)
    used.add(it['source'])
  queue += [it for it in cands if it not in queue]
+ # 50/50: navbatma-navbat bitta urush, bitta siyosat
+ wars = [it for it in queue if WAR.search(it['title'])]
+ pols = [it for it in queue if not WAR.search(it['title'])]
+ queue = [x for pair in zip(wars, pols) for x in pair] + wars[len(pols):] + pols[len(wars):]
  posted = 0
  for item in queue[:MAX_POSTS_PER_RUN * 3]:
   if posted >= MAX_POSTS_PER_RUN:
