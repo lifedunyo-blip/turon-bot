@@ -221,7 +221,7 @@ def main():
    log(f"{feed['name']}: o'qib bo'lmadi ({e})")
  # Eng muhim (urush/siyosat) xabarlar birinchi; bir ishga tushishda har saytdan bittadan
  random.shuffle(per_feed)
- cands = sorted((it for lst in per_feed for it in lst[:10]), key=score, reverse=True)
+ cands = sorted((it for lst in per_feed for it in lst[:10]), key=lambda it: ('news.google.com' not in it['link'] or len(it['summary']) >= 150, score(it)), reverse=True)
  queue, used = [], set()
  for it in cands:
   if it['source'] not in used:
