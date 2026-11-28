@@ -257,6 +257,34 @@ def _stems(title):
  # Takrorni aniqlash uchun sarlavhadagi so'zlarning boshlanishi (4 harf)
  return {w[:4] for w in _re.findall(r'\w{4,}', (title or '').lower()) if w not in _STOP}
 
+RANK_PROMPT = """You are the chief editor of a Telegram channel about world politics, wars and military affairs.
+Rate each headline from 0 to 10 by how important and attention-grabbing it is for a world-news audience:
+10 = major world event (war escalation, big attack, leaders' summit, coup, major sanctions, nuclear threats);
+6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics; 0-2 = not politics/war/military (sports, culture, business, crime, weather, celebrity) or opinion pieces and analysis.
+Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
+
+Headlines:
+%s"""
+
+def ai_rank(items):
+ if not ANTHROPIC_KEY or not items:
+  return None
+ try:
+  lines = '\n'.join(f"{i + 1}. {it['title'][:200]}" for i, it in enumerate(items))
+  body = json.dumps({'model': AI_MODEL, 'max_tokens': 2000, 'messages': [{'role': 'user', 'content': RANK_PROMPT % lines}]}).encode()
+  req = _ur.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+  with _ur.urlopen(req, timeout=60) as r:
+   out = json.loads(r.read())
+  text = ''.join(p.get('text', '') for p in out.get('content', []))
+  scores = [int(s) for s in json.loads(text[text.index('{'):text.rindex('}') + 1])['scores']]
+  if len(scores) != len(items):
+   raise ValueError('soni mos emas')
+  log('Baholar: ' + ', '.join(f"{s}:{it['title'][:40]}" for s, it in sorted(zip(scores, items), key=lambda x: -x[0])[:6]))
+  return scores
+ except Exception as e:
+  log(f'  Baholash ishlamadi ({e})')
+  return None
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def main():
@@ -306,6 +334,15 @@ def main():
    queue.append(it)
    used.add(it['source'])
  queue += [it for it in cands if it not in queue]
+ # Claude eng muhim va shov-shuvli xabarlarni baholaydi (0-10)
+ top = queue[:25]
+ scores = ai_rank(top)
+ if scores:
+  for it, s in zip(top, scores):
+   it['imp'] = s
+  best = sorted([it for it in top if it['imp'] >= 6], key=lambda it: it['imp'], reverse=True)
+  if best:
+   queue = best
  # 50/50: navbatma-navbat bitta urush, bitta siyosat
  wars = [it for it in queue if WAR.search(it['title'])]
  pols = [it for it in queue if not WAR.search(it['title'])]
