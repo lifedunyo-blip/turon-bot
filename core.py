@@ -125,11 +125,13 @@ Headline: %s
 Text: %s"""
 
 def ai_rewrite(item):
- body = json.dumps({'model': AI_MODEL, 'max_tokens': 900, 'messages': [{'role': 'user', 'content': AI_PROMPT % (item['title'], shorten(item['summary'], 1500))}]}).encode()
+ body = json.dumps({'model': AI_MODEL, 'max_tokens': 3000, 'messages': [{'role': 'user', 'content': AI_PROMPT % (item['title'], shorten(item['summary'], 1500))}]}).encode()
  req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
  with urllib.request.urlopen(req, timeout=60) as r:
   out = json.loads(r.read())
  text = ''.join(p.get('text', '') for p in out.get('content', []))
+ if '{' not in text:
+  raise ValueError('javob: %s %s %s' % (out.get('stop_reason'), [p.get('type') for p in out.get('content', [])], text[:120]))
  data = json.loads(text[text.index('{'):text.rindex('}') + 1])
  if not data.get('title'):
   raise ValueError('bo\'sh javob')
