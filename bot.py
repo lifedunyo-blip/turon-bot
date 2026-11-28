@@ -248,6 +248,9 @@ def send_post(token, chat, item, text):
    log(f'  Video yuborilmadi, rasm bilan ({e})')
  return _core_send_post(token, chat, dict(item, video=None), text)
 
+# Ozbekistonda taqiqlangan yoki xavfli manbalar: hech qachon joylanmaydi
+BLOCKED = _re.compile(r"ozodlik|rferl|rfe/rl|radio free europe|radio liberty|svoboda|свобод|szabad eur|currenttime|настоящее время|meduza|медуза", _re.I)
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def main():
@@ -262,7 +265,7 @@ def main():
  for feed in feeds:
   try:
    items = (parse_tg if feed.get('type') == 'tg' else parse_feed)(fetch(feed['url']), feed)
-   items = [i for i in items if is_valid(i)]
+   items = [i for i in items if is_valid(i) and not BLOCKED.search(i['title'] + ' ' + i['link'] + ' ' + i['source'])]
    if not feed.get('all'):
     items = [i for i in items if is_political(i)]
    new = [i for i in items if i['id'] not in seen]
