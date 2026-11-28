@@ -237,13 +237,11 @@ def send_post(token, chat, item, text):
  """Video bo'lsa: avval havola orqali, bo'lmasa yuklab olib yuboriladi; aks holda rasm."""
  if item.get('video') and len(text) <= CAPTION_LIMIT:
   try:
-   return api(token, 'sendVideo', {'chat_id': chat, 'video': item['video'], 'caption': text, 'parse_mode': 'HTML', 'supports_streaming': 'true'})
-  except Exception as e:
-   log(f'  Video havola orqali ketmadi ({e}), yuklab yuboramiz')
-  try:
    data = fetch(item['video'])
-   if len(data) < 48000000:
-    return upload_video(token, chat, text, data)
+   # Faqat haqiqiy MP4 fayl yuboriladi; buzilgan bo'lsa — rasm bilan
+   if data[4:8] != b'ftyp' or len(data) < 100000 or len(data) > 48000000:
+    raise ValueError(f'yaroqsiz video ({len(data)} bayt)')
+   return upload_video(token, chat, text, data)
   except Exception as e:
    log(f'  Video yuborilmadi, rasm bilan ({e})')
  return _core_send_post(token, chat, dict(item, video=None), text)
