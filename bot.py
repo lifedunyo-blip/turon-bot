@@ -251,6 +251,12 @@ def send_post(token, chat, item, text):
 # Ozbekistonda taqiqlangan yoki xavfli manbalar: hech qachon joylanmaydi
 BLOCKED = _re.compile(r"ozodlik|rferl|rfe/rl|radio free europe|radio liberty|svoboda|свобод|szabad eur|currenttime|настоящее время|meduza|медуза", _re.I)
 
+_STOP = {'билан', 'бўйича', 'учун', 'ҳақида', 'қилди', 'бўлди', 'этди', 'деди', 'дейди', 'айтди', 'ортидан', 'кейин', 'яна', 'янги', 'bilan', 'uchun', 'haqida', 'qildi', 'boldi'}
+
+def _stems(title):
+ # Takrorni aniqlash uchun sarlavhadagi so'zlarning boshlanishi (4 harf)
+ return {w[:4] for w in _re.findall(r'\w{4,}', (title or '').lower()) if w not in _STOP}
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def main():
@@ -299,11 +305,18 @@ def main():
  pols = [it for it in queue if not WAR.search(it['title'])]
  queue = [x for pair in zip(wars, pols) for x in pair] + wars[len(pols):] + pols[len(wars):]
  posted = 0
- for item in queue[:MAX_POSTS_PER_RUN * 3]:
+ recent = [_stems(s[3:]) for s in seen_list if s.startswith('T::')][-80:]
+ for item in queue[:MAX_POSTS_PER_RUN * 5]:
   if posted >= MAX_POSTS_PER_RUN:
    break
   try:
-   text = format_post(localize(item))
+   loc = localize(item)
+   st = _stems(loc['title'])
+   if any(len(st & r) >= 4 and len(st & r) >= 0.5 * min(len(st), len(r)) for r in recent):
+    log(f"Takror, o'tkazib yuborildi: {loc['title']}")
+    seen_list.append(item['id'])
+    continue
+   text = format_post(loc)
   except Exception as e:
    log(f"Keyinroq: tarjima bo'lmadi, post o'tkazib yuborildi ({e})")
    continue
@@ -318,6 +331,8 @@ def main():
     log(f'Xato: {e}')
     continue
   seen_list.append(item['id'])
+  seen_list.append('T::' + loc['title'])
+  recent.append(st)
   posted += 1
  if first_run:
   for item in queue[MAX_POSTS_PER_RUN:]:
