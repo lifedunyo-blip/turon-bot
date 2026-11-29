@@ -361,51 +361,10 @@ def _wmo(code):
 def _getjson(url):
  return json.loads(fetch(url))
 
-def make_prayer_card(title, rows):
- """Namoz vaqtlari jadvali rasmi (JPEG bytes). rows = [(shahar, [6 ta vaqt]), ...]"""
- from PIL import Image, ImageDraw
- import core as _core
- W = 1280
- top, head_h, row_h, foot = 200, 76, 74, 110
- H = top + head_h + row_h * len(rows) + foot
- img = Image.new('RGB', (W, H))
- d = ImageDraw.Draw(img)
- for y in range(H):
-  t = y / H
-  d.line([(0, y), (W, y)], fill=(int(12 + 14 * t), int(24 + 16 * t), int(54 + 30 * t)))
- d.rectangle([0, 0, W, 10], fill=(200, 30, 45))
- lf = _core._font(FONT_BOLD, 34)
- lw = d.textbbox((0, 0), 'TURON NEW', font=lf)[2]
- d.rectangle([60, 46, 100 + lw, 100], fill=(200, 30, 45))
- d.text((80, 53), 'TURON NEW', font=lf, fill='white')
- d.text((W - 60, 52), 'НАМОЗ ВАҚТЛАРИ', font=_core._font(FONT_BOLD, 40), fill=(235, 200, 110), anchor='ra')
- d.text((60, 128), title, font=_core._font(FONT_BOLD, 40), fill='white')
- cols = ['Шаҳар', 'Бомдод', 'Қуёш', 'Пешин', 'Аср', 'Шом', 'Хуфтон']
- x0, cw = 60, (W - 60 - 310) / 6
- xs = [x0] + [310 + cw * i + cw / 2 for i in range(6)]
- y = top
- d.rounded_rectangle([40, y, W - 40, y + head_h - 8], 14, fill=(200, 30, 45))
- hf = _core._font(FONT_BOLD, 28)
- for i, c in enumerate(cols):
-  d.text((xs[i] if i == 0 else xs[i], y + (head_h - 8) / 2), c, font=hf, fill='white', anchor='lm' if i == 0 else 'mm')
- y += head_h
- cf, tf = _core._font(FONT_BOLD, 32), _core._font(FONT_REG, 32)
- for n, (city, times) in enumerate(rows):
-  if n % 2 == 0:
-   d.rounded_rectangle([40, y + 4, W - 40, y + row_h - 4], 12, fill=(30, 46, 92))
-  d.text((x0, y + row_h / 2), city, font=cf, fill=(235, 200, 110), anchor='lm')
-  for i, tm in enumerate(times):
-   d.text((xs[i + 1], y + row_h / 2), tm, font=tf, fill='white', anchor='mm')
-  y += row_h
- d.rectangle([60, H - 86, W - 60, H - 84], fill=(200, 30, 45))
- d.text((60, H - 62), '@turon_new', font=_core._font(FONT_BOLD, 30), fill=(230, 230, 240))
- d.text((W - 60, H - 58), 'Ҳанафий мазҳаби бўйича ҳисобланган', font=_core._font(FONT_REG, 24), fill=(170, 180, 205), anchor='ra')
- buf = io.BytesIO()
- img.save(buf, 'JPEG', quality=90)
- return buf.getvalue()
-
 def prayer_weather_text():
- t = time.gmtime(time.time() + 5 * 3600 + 86400)  # ertangi kun (Toshkent)
+ import cards
+ now = time.time() + 5 * 3600
+ t = time.gmtime(now + 86400)  # ertangi kun (Toshkent)
  day = f"Эртага, {t.tm_mday} {UZ_MONTHS[t.tm_mon - 1]} ({UZ_DAYS[t.tm_wday]})"
  date = f'{t.tm_mday:02d}-{t.tm_mon:02d}-{t.tm_year}'
  rows = []
@@ -413,31 +372,53 @@ def prayer_weather_text():
   d = _getjson(f'https://api.aladhan.com/v1/timings/{date}?latitude={lat}&longitude={lon}&method=99&methodSettings=15,null,15&school=1&timezonestring=Asia/Tashkent')['data']['timings']
   rows.append((name, [d[k][:5] for k in ('Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha')]))
   time.sleep(0.3)
- lines = ['<b>🕌 ' + day + ': намоз вақтлари ва об-ҳаво</b>', '', '<b>🌤 Эртанги об-ҳаво</b>']
  lat = ','.join(str(c[1]) for c in CITIES)
  lon = ','.join(str(c[2]) for c in CITIES)
- w = _getjson(f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Tashkent&forecast_days=2')
+ w = _getjson(f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,apparent_temperature_max&wind_speed_unit=ms&timezone=Asia/Tashkent&forecast_days=5')
+ lines = ['<b>🕌 ' + day + ': намоз вақтлари ва об-ҳаво</b>', '', '<b>🌤 Вилоятларда эртанги об-ҳаво</b>']
  for (name, _, _), loc in zip(CITIES, w):
   dl = loc['daily']
   lo, hi = round(dl['temperature_2m_min'][1]), round(dl['temperature_2m_max'][1])
   rain = dl['precipitation_probability_max'][1] or 0
   lines.append(f"{_wmo(dl['weather_code'][1])} {name}: {lo:+d}°…{hi:+d}°" + (f' 💧{rain}%' if rain >= 40 else ''))
  lines += ['', '<i>Намоз вақтлари ҳисоб-китоб асосида берилди, расмий жадвалдан 1–3 дақиқа фарқ қилиши мумкин.</i>', '', SIGNATURE]
- return make_prayer_card(day, rows), '\n'.join(lines)
+ tk = w[0]['daily']
+ today = dict(code=tk['weather_code'][1], tmax=tk['temperature_2m_max'][1], tmin=tk['temperature_2m_min'][1], rain=tk['precipitation_probability_max'][1] or 0, wind=tk['wind_speed_10m_max'][1] or 0, feel=tk['apparent_temperature_max'][1])
+ nxt = [(time.gmtime(now + 86400 * k), tk['weather_code'][k], tk['temperature_2m_max'][k], tk['temperature_2m_min'][k]) for k in (2, 3, 4)]
+ imgs = [cards.prayer_card(t, rows[0][0], rows[0][1]), cards.weather_card(t, CITIES[0][0], today, nxt), cards.regions_card(t, rows[1:])]
+ return imgs, '\n'.join(lines)
 
 def _num(x, nd=2):
  return f'{x:,.{nd}f}'.replace(',', ' ').replace('.', ',')
 
 def currency_text():
+ import cards
  data = {x['Ccy']: x for x in _getjson('https://cbu.uz/uz/arkhiv-kursov-valyut/json/')}
  lines = ['<b>💵 Валюта курслари</b>', f"<i>Ўзбекистон Марказий банки, {data['USD']['Date']}</i>", '']
+ vals = {}
  for ccy, flag, name in (('USD', '🇺🇸', 'АҚШ доллари'), ('EUR', '🇪🇺', 'Евро'), ('RUB', '🇷🇺', 'Россия рубли')):
   x = data[ccy]
   rate, diff = float(x['Rate']), float(x['Diff'])
+  vals[ccy] = (rate, diff)
   arrow = '🔺' if diff > 0 else ('🔻' if diff < 0 else '▪️')
   lines.append(f"{flag} 1 {name} = <b>{_num(rate)}</b> сўм  {arrow} {'+' if diff > 0 else ''}{_num(diff)}")
  lines += ['', SIGNATURE]
- return '\n'.join(lines)
+ img = cards.currency_card(time.gmtime(time.time() + 5 * 3600), vals['USD'], vals['EUR'], vals['RUB'], data['USD']['Date'])
+ return img, '\n'.join(lines)
+
+def upload_album(token, chat, caption, imgs):
+ boundary = '----turona' + str(int(time.time() * 1000))
+ media = [{'type': 'photo', 'media': f'attach://p{i}'} for i in range(len(imgs))]
+ media[0].update(caption=caption, parse_mode='HTML')
+ body = b''
+ for k, v in {'chat_id': chat, 'media': json.dumps(media, ensure_ascii=False)}.items():
+  body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+ for i, data in enumerate(imgs):
+  body += f'--{boundary}\r\nContent-Disposition: form-data; name="p{i}"; filename="p{i}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + data + b'\r\n'
+ body += f'--{boundary}--\r\n'.encode()
+ req = _ur.Request(f'https://api.telegram.org/bot{token}/sendMediaGroup', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary})
+ with _ur.urlopen(req, timeout=120) as r:
+  return json.loads(r.read())
 
 SERVICE_SLOTS = [('kurs', 7, currency_text), ('namoz', 20, prayer_weather_text)]
 
@@ -456,6 +437,8 @@ def maybe_services(token, chat, seen_list):
     img, text = text
    if DRY_RUN:
     log('\n----- ' + key + ' -----\n' + text)
+   elif isinstance(img, list):
+    upload_album(token, chat, text, img)
    elif img:
     api_upload(token, 'sendPhoto', {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}, key + '.jpg', img)
    else:
