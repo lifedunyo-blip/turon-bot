@@ -340,6 +340,84 @@ def maybe_digest(token, chat, seen_list):
    log(f'Dayjest ishlamadi ({e})')
   return
 
+# --- Xizmat postlari: 7:00 valyuta kursi, 20:00 ertangi namoz vaqtlari va ob-havo (Toshkent vaqti) ---
+CITIES = [('Тошкент', 41.31, 69.28), ('Андижон', 40.78, 72.34), ('Наманган', 41.00, 71.67), ('Фарғона', 40.38, 71.79),
+          ('Гулистон', 40.49, 68.78), ('Жиззах', 40.12, 67.84), ('Самарқанд', 39.65, 66.96), ('Навоий', 40.10, 65.37),
+          ('Бухоро', 39.77, 64.42), ('Қарши', 38.86, 65.79), ('Термиз', 37.22, 67.28), ('Урганч', 41.55, 60.63), ('Нукус', 42.46, 59.60)]
+UZ_DAYS = ['душанба', 'сешанба', 'чоршанба', 'пайшанба', 'жума', 'шанба', 'якшанба']
+UZ_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
+
+def _wmo(code):
+ c = int(code or 0)
+ if c == 0: return '☀️'
+ if c in (1, 2): return '🌤'
+ if c == 3: return '☁️'
+ if c in (45, 48): return '🌫'
+ if 71 <= c <= 77 or c in (85, 86): return '❄️'
+ if 80 <= c <= 82: return '🌦'
+ if c >= 95: return '⛈'
+ return '🌧'
+
+def _getjson(url):
+ return json.loads(fetch(url))
+
+def prayer_weather_text():
+ t = time.gmtime(time.time() + 5 * 3600 + 86400)  # ertangi kun (Toshkent)
+ head = f"🕌 Эртага, {t.tm_mday} {UZ_MONTHS[t.tm_mon - 1]} ({UZ_DAYS[t.tm_wday]})"
+ lines = ['<b>' + head + ': намоз вақтлари</b>', '<i>Бомдод | Қуёш | Пешин | Аср | Шом | Хуфтон</i>', '']
+ date = f'{t.tm_mday:02d}-{t.tm_mon:02d}-{t.tm_year}'
+ for name, lat, lon in CITIES:
+  d = _getjson(f'https://api.aladhan.com/v1/timings/{date}?latitude={lat}&longitude={lon}&method=99&methodSettings=15,null,15&school=1&timezonestring=Asia/Tashkent')['data']['timings']
+  lines.append(f"<b>{name}</b>: " + ' | '.join(d[k][:5] for k in ('Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha')))
+  time.sleep(0.3)
+ lines += ['', '<b>🌤 Эртанги об-ҳаво</b>', '']
+ lat = ','.join(str(c[1]) for c in CITIES)
+ lon = ','.join(str(c[2]) for c in CITIES)
+ w = _getjson(f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Tashkent&forecast_days=2')
+ for (name, _, _), loc in zip(CITIES, w):
+  dl = loc['daily']
+  lo, hi = round(dl['temperature_2m_min'][1]), round(dl['temperature_2m_max'][1])
+  rain = dl['precipitation_probability_max'][1] or 0
+  lines.append(f"{_wmo(dl['weather_code'][1])} {name}: {lo:+d}°…{hi:+d}°" + (f' 💧{rain}%' if rain >= 40 else ''))
+ lines += ['', '<i>Намоз вақтлари ҳисоб-китоб асосида берилди, расмий жадвалдан 1–3 дақиқа фарқ қилиши мумкин.</i>', '', SIGNATURE]
+ return '\n'.join(lines)
+
+def _num(x, nd=2):
+ return f'{x:,.{nd}f}'.replace(',', ' ').replace('.', ',')
+
+def currency_text():
+ data = {x['Ccy']: x for x in _getjson('https://cbu.uz/uz/arkhiv-kursov-valyut/json/')}
+ lines = ['<b>💵 Валюта курслари</b>', f"<i>Ўзбекистон Марказий банки, {data['USD']['Date']}</i>", '']
+ for ccy, flag, name in (('USD', '🇺🇸', 'АҚШ доллари'), ('EUR', '🇪🇺', 'Евро'), ('RUB', '🇷🇺', 'Россия рубли')):
+  x = data[ccy]
+  rate, diff = float(x['Rate']), float(x['Diff'])
+  arrow = '🔺' if diff > 0 else ('🔻' if diff < 0 else '▪️')
+  lines.append(f"{flag} 1 {name} = <b>{_num(rate)}</b> сўм  {arrow} {'+' if diff > 0 else ''}{_num(diff)}")
+ lines += ['', SIGNATURE]
+ return '\n'.join(lines)
+
+SERVICE_SLOTS = [('kurs', 7, currency_text), ('namoz', 20, prayer_weather_text)]
+
+def maybe_services(token, chat, seen_list):
+ tl = time.gmtime(time.time() + 5 * 3600)
+ for key, hour, make in SERVICE_SLOTS:
+  if not (hour <= tl.tm_hour < hour + 2):
+   continue
+  tag = 'SVC::' + time.strftime('%Y-%m-%d', tl) + '-' + key
+  if tag in seen_list:
+   continue
+  try:
+   text = make()
+   if DRY_RUN:
+    log('\n----- ' + key + ' -----\n' + text)
+   else:
+    api(token, 'sendMessage', {'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+   seen_list.append(tag)
+   save_state(seen_list)
+   log('Xizmat posti joylandi: ' + key)
+  except Exception as e:
+   log(f'Xizmat posti ishlamadi ({key}): {e}')
+
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def run_once():
@@ -350,6 +428,7 @@ def run_once():
  feeds = [f for f in json.loads(FEEDS_FILE.read_text(encoding='utf-8')) if f.get('enabled', True)]
  seen_list, first_run = load_state()
  maybe_digest(token, chat, seen_list)
+ maybe_services(token, chat, seen_list)
  # Har 10 daqiqada ishga tushadi, lekin oxirgi postdan MIN_GAP daqiqa o'tmagan bo'lsa kutadi
  gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
  last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
