@@ -34,7 +34,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: "@turon_new"
-          MAX_POSTS_PER_RUN: "2"
+          MAX_POSTS_PER_RUN: "1"
+          MIN_GAP_MINUTES: "39"
           LOOP_MINUTES: "50"
           TRANSLATE_TO: "uz"
           GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
