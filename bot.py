@@ -463,9 +463,17 @@ def run_once():
  # Har 10 daqiqada ishga tushadi, lekin oxirgi postdan MIN_GAP daqiqa o'tmagan bo'lsa kutadi
  gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
  last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
+ breaking_only = False
  if time.time() - last < gap * 60:
-  log(f"Oxirgi postdan {int((time.time() - last) / 60)} daqiqa o'tdi, {gap} daqiqa kutiladi.")
-  return
+  # Oraliqda faqat juda muhim (TEZKOR) xabarni tekshiradi: 10 daqiqada bir, soatiga ko'pi bilan 1 ta
+  lastchk = max([int(s[6:]) for s in seen_list if s.startswith('BRKC::')] or [0])
+  lastbrk = max([int(s[5:]) for s in seen_list if s.startswith('BRK::')] or [0])
+  if time.time() - lastchk < 600 or time.time() - lastbrk < 3600:
+   log(f"Oxirgi postdan {int((time.time() - last) / 60)} daqiqa o'tdi, {gap} daqiqa kutiladi.")
+   return
+  breaking_only = True
+  seen_list.append('BRKC::' + str(int(time.time())))
+  log('Tezkor xabar tekshirilmoqda...')
  seen = set(seen_list)
  per_feed = []
  for feed in feeds:
@@ -512,14 +520,23 @@ def run_once():
   best = sorted([it for it in top if it['imp'] >= 6], key=lambda it: it['imp'], reverse=True)
   if best:
    queue = best
+ if breaking_only:
+  queue = [it for it in queue if it.get('imp', 0) - (3 if it.get('featured') else 0) >= 9]
+  if not queue:
+   log('Tezkor xabar yo\'q.')
+   save_state(seen_list)
+   return
+  for it in queue:
+   it['breaking'] = True
+ max_posts = 1 if breaking_only else MAX_POSTS_PER_RUN
  # 50/50: navbatma-navbat bitta urush, bitta siyosat
  wars = [it for it in queue if WAR.search(it['title'])]
  pols = [it for it in queue if not WAR.search(it['title'])]
  queue = [x for pair in zip(wars, pols) for x in pair] + wars[len(pols):] + pols[len(wars):]
  posted = 0
  recent = [_stems(s[3:]) for s in seen_list if s.startswith('T::')][-80:]
- for item in queue[:MAX_POSTS_PER_RUN * 5]:
-  if posted >= MAX_POSTS_PER_RUN:
+ for item in queue[:max_posts * 5]:
+  if posted >= max_posts:
    break
   try:
    loc = localize(item)
@@ -528,7 +545,16 @@ def run_once():
     log(f"Takror, o'tkazib yuborildi: {loc['title']}")
     seen_list.append(item['id'])
     continue
-   text = format_post(loc)
+   if item.get('breaking'):
+    g = globals()
+    old = g['CAPTION_LIMIT']
+    g['CAPTION_LIMIT'] = old - 40
+    try:
+     text = '⚡️ <b>ТЕЗКОР ХАБАР</b>\n\n' + format_post(loc)
+    finally:
+     g['CAPTION_LIMIT'] = old
+   else:
+    text = format_post(loc)
   except Exception as e:
    log(f"Keyinroq: tarjima bo'lmadi, post o'tkazib yuborildi ({e})")
    continue
@@ -547,7 +573,9 @@ def run_once():
   seen_list.append(f"D::{int(time.time())}::{loc['title']}")
   recent.append(st)
   posted += 1
- if posted:
+ if posted and breaking_only:
+  seen_list.append('BRK::' + str(int(time.time())))
+ elif posted:
   seen_list.append('LAST::' + str(int(time.time())))
  if first_run:
   for item in queue[MAX_POSTS_PER_RUN:]:
