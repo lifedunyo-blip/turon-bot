@@ -536,12 +536,7 @@ def run_once():
   for it in queue:
    it['breaking'] = True
  max_posts = 1 if breaking_only else MAX_POSTS_PER_RUN
- # 50/50: navbatma-navbat bitta urush, bitta siyosat
- wars = [it for it in queue if WAR.search(it['title'])]
- pols = [it for it in queue if not WAR.search(it['title'])]
- last_kind = ([s[6:] for s in seen_list if s.startswith('KIND::')] or [''])[-1]
- first, second = (pols, wars) if last_kind == 'war' else (wars, pols)
- queue = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
+ # Navbat yo'q: eng muhim va shov-shuvli xabar birinchi chiqadi (AI bahosi bo'yicha)
  posted = 0
  recent = [_stems(s[3:]) for s in seen_list if s.startswith('T::')][-80:]
  for item in queue[:max_posts * 5]:
