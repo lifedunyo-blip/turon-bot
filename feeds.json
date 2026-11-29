@@ -13,7 +13,6 @@
 {"name": "CNN", "url": "https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
 {"name": "New York Times", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "tag": "dunyo", "enabled": true},
 {"name": "Washington Post", "url": "https://feeds.washingtonpost.com/rss/world", "tag": "dunyo", "enabled": true},
-{"name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "tag": "dunyo", "enabled": true},
 {"name": "DW", "url": "https://rss.dw.com/xml/rss-en-world", "tag": "dunyo", "enabled": true},
 {"name": "France 24 (AFP)", "url": "https://www.france24.com/en/rss", "tag": "dunyo", "enabled": true},
 {"name": "Euronews", "url": "https://www.euronews.com/rss?level=theme&name=news", "tag": "dunyo", "enabled": true},
@@ -39,7 +38,6 @@
 {"name": "RIA Novosti (video)", "url": "https://t.me/s/rian_ru", "tag": "rossiya", "type": "tg", "enabled": true},
 {"name": "TASS (video)", "url": "https://t.me/s/tass_agency", "tag": "rossiya", "type": "tg", "enabled": true},
 {"name": "RBK (video)", "url": "https://t.me/s/rbc_news", "tag": "rossiya", "type": "tg", "enabled": true},
-{"name": "BBC Russian (video)", "url": "https://t.me/s/bbcrussian", "tag": "dunyo", "type": "tg", "enabled": true},
 {"name": "UNIAN (video)", "url": "https://t.me/s/uniannet", "tag": "dunyo", "type": "tg", "enabled": true},
 {"name": "TRT World (video)", "url": "https://t.me/s/trtworld", "tag": "turkiya", "type": "tg", "enabled": true},
 {"name": "Anadolu Ajansi (video)", "url": "https://t.me/s/anadoluajansi", "tag": "turkiya", "type": "tg", "enabled": true}
