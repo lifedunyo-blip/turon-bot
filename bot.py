@@ -468,7 +468,10 @@ def run_once():
  gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
  last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
  breaking_only = False
- if time.time() - last < gap * 60:
+ # Oddiy postlar faqat 06:00-21:00 (Toshkent); kechasi faqat TEZKOR xabarlar
+ hour = time.gmtime(time.time() + 5 * 3600).tm_hour
+ quiet = not (6 <= hour < 21)
+ if time.time() - last < gap * 60 or quiet:
   # Oraliqda faqat juda muhim (TEZKOR) xabarni tekshiradi: 10 daqiqada bir, soatiga ko'pi bilan 1 ta
   lastchk = max([int(s[6:]) for s in seen_list if s.startswith('BRKC::')] or [0])
   lastbrk = max([int(s[5:]) for s in seen_list if s.startswith('BRK::')] or [0])
@@ -536,7 +539,9 @@ def run_once():
  # 50/50: navbatma-navbat bitta urush, bitta siyosat
  wars = [it for it in queue if WAR.search(it['title'])]
  pols = [it for it in queue if not WAR.search(it['title'])]
- queue = [x for pair in zip(wars, pols) for x in pair] + wars[len(pols):] + pols[len(wars):]
+ last_kind = ([s[6:] for s in seen_list if s.startswith('KIND::')] or [''])[-1]
+ first, second = (pols, wars) if last_kind == 'war' else (wars, pols)
+ queue = [x for pair in zip(first, second) for x in pair] + first[len(second):] + second[len(first):]
  posted = 0
  recent = [_stems(s[3:]) for s in seen_list if s.startswith('T::')][-80:]
  for item in queue[:max_posts * 5]:
@@ -574,6 +579,7 @@ def run_once():
     continue
   seen_list.append(item['id'])
   seen_list.append('T::' + loc['title'])
+  seen_list.append('KIND::' + ('war' if WAR.search(item['title']) else 'pol'))
   seen_list.append(f"D::{int(time.time())}::{loc['title']}")
   recent.append(st)
   posted += 1
