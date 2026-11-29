@@ -166,6 +166,10 @@ def to_cyrillic(text):
 def cyrillize(item):
  item = dict(item)
  if item.get('cyr'):
+  # AI ba'zan so'z ichida lotin harflarini aralashtiradi ("тугashi"): faqat aralash so'zlarni tuzatamiz
+  mix = lambda s: re.sub(r"[\w'ʻʼ‘’]*[а-яёўқғҳ][\w'ʻʼ‘’]*[a-z][\w'ʻʼ‘’]*|[\w'ʻʼ‘’]*[a-z][\w'ʻʼ‘’]*[а-яёўқғҳ][\w'ʻʼ‘’]*", lambda m: to_cyrillic(m.group(0)), s or '', flags=re.I)
+  item['title'] = mix(item['title'])
+  item['summary'] = mix(item['summary'])
   return item
  item['summary'] = re.sub(r'\s*\|\s*[^|]{2,40}$', '', item['summary'] or '')
  item['title'] = to_cyrillic(item['title'])
