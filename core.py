@@ -160,6 +160,7 @@ def localize(item):
   if len(desc) > len(item['summary']) and item['title'][:50].lower() not in desc.lower()[:60]:
    item['summary'] = desc
  if ANTHROPIC_KEY:
+  orig = item['summary']
   try:
    if 'news.google.com' not in item['link']:
     full = page_meta(item['link']).get('body', '')
@@ -170,6 +171,7 @@ def localize(item):
    return item
   except Exception as e:
    log(f'  AI ishlamadi, oddiy tarjima ishlatiladi ({e})')
+   item['summary'] = orig
  needs = item.get('tag') != 'ozbekiston' or re.search('[\u0400-\u04ff]', item['title'] + item['summary'])
  if needs:
   item['title'], item['summary'] = translate_pair(item['title'], shorten(item['summary']) if item['summary'] != item['title'] else '')
@@ -229,7 +231,7 @@ def page_meta(url):
      meta[key] = html.unescape(m.group(1)).strip()
      break
   paras = [clean(p) for p in re.findall('<p[^>]*>(.*?)</p>', page, re.S | re.I)]
-  meta['body'] = shorten(' '.join(p for p in paras if len(p) > 60 and not re.search('cookie|subscribe|newsletter|javascript|\u00a9|copyright', p, re.I)), 2500)
+  meta['body'] = shorten(' '.join(p for p in paras if len(p) > 60 and not re.search('cookie|subscribe|newsletter|javascript|\u00a9|copyright|tahririyat|таҳририят|редакци|guvohnoma|гувоҳнома|свидетельств|muassis|муассис|учредител|nusxa ko|нусха кўчир|email protected|reklama|реклама|barcha huquq|все права|loading|лоадинг', p, re.I)), 2500)
  except Exception as e:
   log(f'  Sahifa o\'qilmadi ({e})')
  _META[url] = meta
