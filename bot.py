@@ -284,7 +284,7 @@ def ai_rank(items):
   return None
 
 # Ertalab 8:00 va kechqurun 21:00 (Toshkent) — kunning 5 ta eng muhim yangiligi
-DIGEST_SLOTS = {8: ('am', '☀️ Куннинг энг муҳим янгилиги (дайжести)'), 21: ('pm', '🌙 Куннинг энг муҳим янгилиги (дайжести)')}
+DIGEST_SLOTS = {21: ('pm', '🌙 Куннинг энг муҳим янгилиги (дайжести)')}  # ertalabki (8:00) o'chirilgan
 NUMS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
 
 DIGEST_PROMPT = """Below are headlines (in Uzbek Cyrillic) that our Telegram news channel posted in the last 12 hours.
