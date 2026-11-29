@@ -342,7 +342,7 @@ def maybe_digest(token, chat, seen_list):
 
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
-def main():
+def run_once():
  token = os.environ.get('TELEGRAM_BOT_TOKEN', '')
  chat = os.environ.get('TELEGRAM_CHANNEL', '')
  if not DRY_RUN and (not token or not chat):
@@ -444,5 +444,21 @@ def main():
    seen_list.append(item['id'])
  save_state(seen_list)
  log(f'\nTayyor: {posted} ta post joylandi.')
+def main():
+ """GitHub soatiga ~1 marta ishga tushiradi, shuning uchun bitta ishga tushish ichida
+ LOOP_MINUTES davomida har 2 daqiqada tekshirib turadi (postlar oralig'i MIN_GAP)."""
+ loop = int(os.environ.get('LOOP_MINUTES', '0'))
+ start = time.time()
+ while True:
+  try:
+   run_once()
+  except Exception as e:
+   log(f'Xato: {e}')
+   if not loop:
+    raise
+  if time.time() - start > loop * 60:
+   break
+  time.sleep(120)
+
 if __name__ == '__main__':
  main()
