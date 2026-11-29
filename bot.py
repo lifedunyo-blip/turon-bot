@@ -361,16 +361,59 @@ def _wmo(code):
 def _getjson(url):
  return json.loads(fetch(url))
 
+def make_prayer_card(title, rows):
+ """Namoz vaqtlari jadvali rasmi (JPEG bytes). rows = [(shahar, [6 ta vaqt]), ...]"""
+ from PIL import Image, ImageDraw
+ import core as _core
+ W = 1280
+ top, head_h, row_h, foot = 200, 76, 74, 110
+ H = top + head_h + row_h * len(rows) + foot
+ img = Image.new('RGB', (W, H))
+ d = ImageDraw.Draw(img)
+ for y in range(H):
+  t = y / H
+  d.line([(0, y), (W, y)], fill=(int(12 + 14 * t), int(24 + 16 * t), int(54 + 30 * t)))
+ d.rectangle([0, 0, W, 10], fill=(200, 30, 45))
+ lf = _core._font(FONT_BOLD, 34)
+ lw = d.textbbox((0, 0), 'TURON NEW', font=lf)[2]
+ d.rectangle([60, 46, 100 + lw, 100], fill=(200, 30, 45))
+ d.text((80, 53), 'TURON NEW', font=lf, fill='white')
+ d.text((W - 60, 52), 'НАМОЗ ВАҚТЛАРИ', font=_core._font(FONT_BOLD, 40), fill=(235, 200, 110), anchor='ra')
+ d.text((60, 128), title, font=_core._font(FONT_BOLD, 40), fill='white')
+ cols = ['Шаҳар', 'Бомдод', 'Қуёш', 'Пешин', 'Аср', 'Шом', 'Хуфтон']
+ x0, cw = 60, (W - 60 - 310) / 6
+ xs = [x0] + [310 + cw * i + cw / 2 for i in range(6)]
+ y = top
+ d.rounded_rectangle([40, y, W - 40, y + head_h - 8], 14, fill=(200, 30, 45))
+ hf = _core._font(FONT_BOLD, 28)
+ for i, c in enumerate(cols):
+  d.text((xs[i] if i == 0 else xs[i], y + (head_h - 8) / 2), c, font=hf, fill='white', anchor='lm' if i == 0 else 'mm')
+ y += head_h
+ cf, tf = _core._font(FONT_BOLD, 32), _core._font(FONT_REG, 32)
+ for n, (city, times) in enumerate(rows):
+  if n % 2 == 0:
+   d.rounded_rectangle([40, y + 4, W - 40, y + row_h - 4], 12, fill=(30, 46, 92))
+  d.text((x0, y + row_h / 2), city, font=cf, fill=(235, 200, 110), anchor='lm')
+  for i, tm in enumerate(times):
+   d.text((xs[i + 1], y + row_h / 2), tm, font=tf, fill='white', anchor='mm')
+  y += row_h
+ d.rectangle([60, H - 86, W - 60, H - 84], fill=(200, 30, 45))
+ d.text((60, H - 62), '@turon_new', font=_core._font(FONT_BOLD, 30), fill=(230, 230, 240))
+ d.text((W - 60, H - 58), 'Ҳанафий мазҳаби бўйича ҳисобланган', font=_core._font(FONT_REG, 24), fill=(170, 180, 205), anchor='ra')
+ buf = io.BytesIO()
+ img.save(buf, 'JPEG', quality=90)
+ return buf.getvalue()
+
 def prayer_weather_text():
  t = time.gmtime(time.time() + 5 * 3600 + 86400)  # ertangi kun (Toshkent)
- head = f"🕌 Эртага, {t.tm_mday} {UZ_MONTHS[t.tm_mon - 1]} ({UZ_DAYS[t.tm_wday]})"
- lines = ['<b>' + head + ': намоз вақтлари</b>', '<i>Бомдод | Қуёш | Пешин | Аср | Шом | Хуфтон</i>', '']
+ day = f"Эртага, {t.tm_mday} {UZ_MONTHS[t.tm_mon - 1]} ({UZ_DAYS[t.tm_wday]})"
  date = f'{t.tm_mday:02d}-{t.tm_mon:02d}-{t.tm_year}'
+ rows = []
  for name, lat, lon in CITIES:
   d = _getjson(f'https://api.aladhan.com/v1/timings/{date}?latitude={lat}&longitude={lon}&method=99&methodSettings=15,null,15&school=1&timezonestring=Asia/Tashkent')['data']['timings']
-  lines.append(f"<b>{name}</b>: " + ' | '.join(d[k][:5] for k in ('Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha')))
+  rows.append((name, [d[k][:5] for k in ('Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha')]))
   time.sleep(0.3)
- lines += ['', '<b>🌤 Эртанги об-ҳаво</b>', '']
+ lines = ['<b>🕌 ' + day + ': намоз вақтлари ва об-ҳаво</b>', '', '<b>🌤 Эртанги об-ҳаво</b>']
  lat = ','.join(str(c[1]) for c in CITIES)
  lon = ','.join(str(c[2]) for c in CITIES)
  w = _getjson(f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Tashkent&forecast_days=2')
@@ -380,7 +423,7 @@ def prayer_weather_text():
   rain = dl['precipitation_probability_max'][1] or 0
   lines.append(f"{_wmo(dl['weather_code'][1])} {name}: {lo:+d}°…{hi:+d}°" + (f' 💧{rain}%' if rain >= 40 else ''))
  lines += ['', '<i>Намоз вақтлари ҳисоб-китоб асосида берилди, расмий жадвалдан 1–3 дақиқа фарқ қилиши мумкин.</i>', '', SIGNATURE]
- return '\n'.join(lines)
+ return make_prayer_card(day, rows), '\n'.join(lines)
 
 def _num(x, nd=2):
  return f'{x:,.{nd}f}'.replace(',', ' ').replace('.', ',')
@@ -408,8 +451,13 @@ def maybe_services(token, chat, seen_list):
    continue
   try:
    text = make()
+   img = None
+   if isinstance(text, tuple):
+    img, text = text
    if DRY_RUN:
     log('\n----- ' + key + ' -----\n' + text)
+   elif img:
+    api_upload(token, 'sendPhoto', {'chat_id': chat, 'caption': text, 'parse_mode': 'HTML'}, key + '.jpg', img)
    else:
     api(token, 'sendMessage', {'chat_id': chat, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
    seen_list.append(tag)
