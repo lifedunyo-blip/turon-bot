@@ -26,7 +26,6 @@
 {"name": "The War Zone", "url": "https://www.twz.com/feed", "tag": "dunyo", "enabled": true},
 {"name": "Kyiv Independent", "url": "https://kyivindependent.com/news-archive/rss/", "tag": "dunyo", "enabled": true},
 {"name": "Foreign Policy", "url": "https://foreignpolicy.com/feed", "tag": "siyosat", "enabled": true, "featured": true},
-{"name": "CABAR.asia", "url": "https://news.google.com/rss/search?q=site:cabar.asia+when:7d&hl=en-US&gl=US&ceid=US:en", "tag": "siyosat", "enabled": true, "all": true, "featured": true},
 {"name": "Kun.uz", "url": "https://kun.uz/news/rss", "tag": "ozbekiston", "enabled": true},
 {"name": "Gazeta.uz", "url": "https://news.google.com/rss/search?q=site:gazeta.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true},
 {"name": "Daryo.uz", "url": "https://daryo.uz/feed/", "tag": "ozbekiston", "enabled": true},
