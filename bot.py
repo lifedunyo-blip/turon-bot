@@ -420,7 +420,7 @@ def upload_album(token, chat, caption, imgs):
  with _ur.urlopen(req, timeout=120) as r:
   return json.loads(r.read())
 
-SERVICE_SLOTS = [('kurs', 7, currency_text), ('namoz', 20, prayer_weather_text)]
+SERVICE_SLOTS = [('kurs', 7, currency_text)]  # namoz/ob-havo o'chirilgan: ('namoz', 20, prayer_weather_text)
 
 def maybe_services(token, chat, seen_list):
  tl = time.gmtime(time.time() + 5 * 3600)
