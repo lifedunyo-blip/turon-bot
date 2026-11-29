@@ -550,7 +550,7 @@ def run_once():
     old = g['CAPTION_LIMIT']
     g['CAPTION_LIMIT'] = old - 40
     try:
-     text = '⚡️ <b>ТЕЗКОР ХАБАР</b>\n\n' + format_post(loc)
+     text = '#Тезкор_Хабар!\n\n' + format_post(loc)
     finally:
      g['CAPTION_LIMIT'] = old
    else:
