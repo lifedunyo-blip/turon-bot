@@ -416,3 +416,87 @@ def post_reel(jpg, caption_text, mood):
         cid = _fb(f'/{ig}/media', data, 'POST')['id']
     _wait(cid)
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+
+
+# ---------- Asl media (yangilikning o'z rasmi / videosi) ----------
+def _open_img(data):
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    return im.convert('RGB')
+
+
+def _blur_fill(im, W, H):
+    from PIL import ImageFilter, ImageEnhance
+    r = max(W / im.width, H / im.height)
+    bg = im.resize((max(W, int(im.width * r) + 1), max(H, int(im.height * r) + 1)))
+    l, t = (bg.width - W) // 2, (bg.height - H) // 2
+    bg = bg.crop((l, t, l + W, t + H)).filter(ImageFilter.GaussianBlur(40))
+    bg = ImageEnhance.Brightness(bg).enhance(0.55)
+    r = min(W / im.width, H / im.height)
+    fg = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+    return bg
+
+
+def fit_feed(data):
+    """Asl rasm: Instagram nisbatiga (4:5 ... 1.91:1) moslab, JPEG."""
+    im = _open_img(data)
+    r = im.width / im.height
+    if r < 0.8:
+        im = _blur_fill(im, 1080, 1350)
+    elif r > 1.91:
+        im = _blur_fill(im, 1080, 566)
+    elif im.width > 1440:
+        im = im.resize((1440, int(1440 / r)), Image.LANCZOS)
+    return C._out(im)
+
+
+def vertical_image(data):
+    """Asl rasm istoriya/Reels uchun 1080x1920 (xira fon ustida)."""
+    return C._out(_blur_fill(_open_img(data), 1080, 1920))
+
+
+def video_vertical(data, max_s=60):
+    """Asl video: 1080x1920 ga moslab (xira fon), asl ovozi bilan, H.264/AAC."""
+    import subprocess, tempfile
+    d = tempfile.mkdtemp()
+    src, out = d + '/s.mp4', d + '/o.mp4'
+    open(src, 'wb').write(data)
+    has_a = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index',
+                            '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip() != ''
+    vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,"
+          "eq=brightness=-0.25[bg];[b]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
+          "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30,format=yuv420p[v]")
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src]
+    if not has_a:
+        cmd += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']
+    cmd += ['-filter_complex', vf, '-map', '[v]', '-map', '0:a:0' if has_a else '1:a', '-t', str(max_s),
+            '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k',
+            '-movflags', '+faststart', out]
+    subprocess.run(cmd, check=True, timeout=300)
+    return open(out, 'rb').read()
+
+
+def post_feed_jpg(jpg, text):
+    url = upload_image(jpg)
+    ig = _ig()
+    cid = _fb(f'/{ig}/media', {'image_url': url, 'caption': caption_from(text)}, 'POST')['id']
+    _wait(cid, 20, 3)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+
+
+def post_reel_mp4(mp4, text):
+    url = upload_file(mp4, 'mp4', 'video/mp4')
+    ig = _ig()
+    cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'REELS', 'caption': caption_from(text),
+                               'share_to_feed': 'true'}, 'POST')['id']
+    _wait(cid)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+
+
+def post_story_mp4(mp4):
+    url = upload_file(mp4, 'mp4', 'video/mp4')
+    ig = _ig()
+    cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'STORIES'}, 'POST')['id']
+    _wait(cid)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
