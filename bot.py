@@ -597,6 +597,7 @@ def run_once():
     log(f"Joylandi: {item['title']}")
     if IG.enabled():
      # Instagram tartibi (kuniga): 3 ta Reels (eng shov-shuvli), 3 ta lenta posti, 3 ta istoriya + 21:00 dayjest
+     # Yangilikning o'z rasmi/videosi bo'lsa — asli chiqadi, bo'lmasa TURON kartochkasi
      def _quota(tag, limit, gap_h):
       day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
       marks = [s for s in seen_list if s.startswith(tag + '::' + day + '::')]
@@ -605,6 +606,30 @@ def run_once():
       if marks and time.time() - int(marks[-1].rsplit('::', 1)[1]) < gap_h * 3600:
        return None
       return f'{tag}::{day}::{int(time.time())}'
+     _media = {}
+     def _vid():
+      if 'v' not in _media:
+       _media['v'] = None
+       if item.get('video'):
+        try:
+         d = fetch(item['video'])
+         if d[4:8] == b'ftyp' and 100000 < len(d) < 95000000:
+          _media['v'] = d
+        except Exception as e:
+         log(f'  IG: video yuklanmadi ({e})')
+      return _media['v']
+     def _img():
+      if 'i' not in _media:
+       _media['i'] = None
+       try:
+        u = item.get('image') or (None if 'news.google.com' in item['link'] else og_image(item['link']))
+        if u:
+         d = fetch(u)
+         if len(d) > 15000:
+          _media['i'] = d
+       except Exception as e:
+        log(f'  IG: rasm yuklanmadi ({e})')
+      return _media['i']
      try:
       cl = cyrillize(loc)
       raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
@@ -616,7 +641,12 @@ def run_once():
       q = _quota('IGR', 3, 3) if hot else None
       if q:
        try:
-        IG.post_reel(IG.story_card(cl['title'], label), text, mood)
+        if _vid():
+         IG.post_reel_mp4(IG.video_vertical(_vid(), 90), text)
+        elif _img():
+         IG.post_reel(IG.vertical_image(_img()), text, mood)
+        else:
+         IG.post_reel(IG.story_card(cl['title'], label), text, mood)
         seen_list.append(q)
         reel_done = True
         log('  Instagram Reels: joylandi')
@@ -625,7 +655,12 @@ def run_once():
       q = None if reel_done else (_quota('IGP', 3, 3) if raw >= 7 or item.get('breaking') else None)
       if q:
        try:
-        IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), war)
+        if _img():
+         IG.post_feed_jpg(IG.fit_feed(_img()), text)
+        elif _vid():
+         IG.post_reel_mp4(IG.video_vertical(_vid(), 90), text)
+        else:
+         IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), war)
         seen_list.append(q)
         log('  Instagram lenta: joylandi')
        except Exception as e:
@@ -633,12 +668,15 @@ def run_once():
       q = _quota('IGS', 3, 2) if hot else None
       if q:
        try:
-        sc = IG.story_card(cl['title'], label)
-        try:
-         IG.post_story_video(sc, mood)
-        except Exception as e:
-         log(f'  Video istoriya bo\'lmadi, rasm bilan ({e})')
-         IG.post_story(sc)
+        if _vid():
+         IG.post_story_mp4(IG.video_vertical(_vid(), 60))
+        else:
+         sc = IG.vertical_image(_img()) if _img() else IG.story_card(cl['title'], label)
+         try:
+          IG.post_story_video(sc, mood)
+         except Exception as e:
+          log(f'  Video istoriya bo\'lmadi, rasm bilan ({e})')
+          IG.post_story(sc)
         seen_list.append(q)
         log('  Instagram istoriya: joylandi')
        except Exception as e:
