@@ -201,3 +201,79 @@ def post(title, summary, source, text, breaking=False, war=False):
         time.sleep(3)
     r = _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST')
     return r.get('id')
+
+
+# ---------- Istoriya (Stories) ----------
+def story_card(title, label):
+    W, H = 1080, 1920
+    img, d = C._canvas(W, H)
+    d.text((W // 2, 230), 'TURON', font=C.BOLD(96), fill=C.GOLD, anchor='mm')
+    d.text((W // 2, 310), 'Я Н Г И Л И К Л А Р', font=C.BOLD(30), fill=C.MUTED, anchor='mm')
+    lf = C.BOLD(40)
+    lw = d.textlength(label, font=lf)
+    red = label.startswith('#')
+    d.rounded_rectangle([W // 2 - lw / 2 - 36, 420, W // 2 + lw / 2 + 36, 496], 38, fill=(200, 30, 45) if red else C.GOLD)
+    d.text((W // 2, 458), label, font=lf, fill=C.WHITE if red else (20, 28, 60), anchor='mm')
+    title = _clean(title)
+    size = 92
+    while size > 48:
+        f = C.BOLD(size)
+        lines = _wrap(d, title, f, W - 140)
+        if len(lines) * size * 1.22 <= 900:
+            break
+        size -= 4
+    lines = lines[:9]
+    y = 600 + (900 - len(lines) * size * 1.22) / 2
+    for ln in lines:
+        d.text((W // 2, y), ln, font=f, fill=C.WHITE, anchor='ma')
+        y += size * 1.22
+    d.rounded_rectangle([140, H - 300, W - 140, H - 190], 55, fill=(22, 32, 80), outline=C.GOLD, width=3)
+    d.text((W // 2, H - 245), 'Батафсил: Telegram @turon_new', font=C.BOLD(36), fill=C.GOLD, anchor='mm')
+    return C._out(img)
+
+
+def digest_story_card(head, items):
+    W, H = 1080, 1920
+    img, d = C._canvas(W, H)
+    d.text((W // 2, 200), 'TURON', font=C.BOLD(90), fill=C.GOLD, anchor='mm')
+    head = _clean(head)
+    hf = C.BOLD(44)
+    hl = _wrap(d, head, hf, W - 160)
+    y = 300
+    for ln in hl[:2]:
+        d.text((W // 2, y), ln, font=hf, fill=C.WHITE, anchor='ma')
+        y += 58
+    y += 40
+    rows = [_clean(x) for x in items][:5]
+    size = 52
+    while size > 28:
+        f = C.REG(size)
+        need = sum(len(_wrap(d, r, f, W - 230)) for r in rows) * size * 1.25 + len(rows) * 50
+        if need <= H - 330 - y:
+            break
+        size -= 2
+    for i, r in enumerate(rows):
+        d.ellipse([70, y, 130, y + 60], fill=C.GOLD)
+        d.text((100, y + 30), str(i + 1), font=C.BOLD(34), fill=(20, 28, 60), anchor='mm')
+        for ln in _wrap(d, r, f, W - 230):
+            d.text((160, y + 8), ln, font=f, fill=C.WHITE)
+            y += size * 1.25
+        y += 50
+    d.rounded_rectangle([140, H - 260, W - 140, H - 160], 50, fill=(22, 32, 80), outline=C.GOLD, width=3)
+    d.text((W // 2, H - 210), 'Telegram: @turon_new', font=C.BOLD(36), fill=C.GOLD, anchor='mm')
+    return C._out(img)
+
+
+def post_story(jpg):
+    url = upload_image(jpg)
+    ig = _ig()
+    c = _fb(f'/{ig}/media', {'image_url': url, 'media_type': 'STORIES'}, 'POST')
+    cid = c['id']
+    for _ in range(20):
+        st = _fb(f'/{cid}?fields=status_code').get('status_code')
+        if st == 'FINISHED':
+            break
+        if st == 'ERROR':
+            raise RuntimeError('Instagram istoriyani qabul qilmadi')
+        time.sleep(3)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
