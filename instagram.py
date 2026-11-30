@@ -114,7 +114,6 @@ def news_card(title, summary, source, label):
     img, d = C._canvas(W, H)
     # yuqori qism
     d.text((64, 60), 'TURON', font=C.BOLD(64), fill=C.GOLD)
-    d.text((66, 134), 'Я Н Г И Л И К Л А Р', font=C.BOLD(24), fill=C.MUTED)
     tm = time.gmtime(time.time() + 5 * 3600)
     date = f'{tm.tm_mday}-{C.MONTHS[tm.tm_mon - 1].lower()}, {tm.tm_year}'
     d.text((W - 64, 92), date, font=C.BOLD(28), fill=C.WHITE, anchor='ra')
@@ -208,7 +207,6 @@ def story_card(title, label):
     W, H = 1080, 1920
     img, d = C._canvas(W, H)
     d.text((W // 2, 230), 'TURON', font=C.BOLD(96), fill=C.GOLD, anchor='mm')
-    d.text((W // 2, 310), 'Я Н Г И Л И К Л А Р', font=C.BOLD(30), fill=C.MUTED, anchor='mm')
     lf = C.BOLD(40)
     lw = d.textlength(label, font=lf)
     red = label.startswith('#')
@@ -316,7 +314,7 @@ def synth_music(mood, seconds=10, sr=22050):
                 v += w * math.sin(2 * math.pi * f * 2.003 * tt) * 0.04
         v *= 0.85 + 0.15 * math.sin(2 * math.pi * 0.25 * tt)
         env = min(1.0, tt / 1.2, (seconds - tt) / 1.8)
-        out += struct.pack('<h', int(max(-1, min(1, v * 0.45 * env)) * 30000))
+        out += struct.pack('<h', int(max(-1, min(1, v * 0.85 * env)) * 30000))
     b = io.BytesIO()
     with wave.open(b, 'wb') as w:
         w.setnchannels(1)
