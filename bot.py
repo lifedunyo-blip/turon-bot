@@ -356,6 +356,12 @@ def maybe_digest(token, chat, seen_list):
    seen_list.append(tag)
    save_state(seen_list)
    log('Dayjest joylandi: ' + head)
+   if IG.enabled() and not DRY_RUN:
+    try:
+     IG.post_story(IG.digest_story_card(head, [uz_fix(x) for x in items]))
+     log('  Dayjest istoriyasi: joylandi')
+    except Exception as e:
+     log(f'  Dayjest istoriyasi xato: {e}')
   except Exception as e:
    log(f'Dayjest ishlamadi ({e})')
   return
@@ -591,6 +597,17 @@ def run_once():
       log('  Instagram: joylandi')
      except Exception as e:
       log(f'  Instagram xato: {e}')
+     # Istoriya: kuniga 3 ta eng shov-shuvli / tezkor yangilik
+     try:
+      day = 'IGS::' + time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+      raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
+      if seen_list.count(day) < 3 and (item.get('breaking') or raw >= 8):
+       war = bool(WAR.search(item['title']))
+       IG.post_story(IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ')))
+       seen_list.append(day)
+       log('  Instagram istoriya: joylandi')
+     except Exception as e:
+      log(f'  Instagram istoriya xato: {e}')
     time.sleep(DELAY_BETWEEN_POSTS)
    except Exception as e:
     log(f'Xato: {e}')
