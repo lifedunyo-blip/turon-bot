@@ -332,8 +332,9 @@ def make_video(jpg, mood, seconds=9):
     img, aud, out = d + '/c.jpg', d + '/m.wav', d + '/v.mp4'
     open(img, 'wb').write(jpg)
     open(aud, 'wb').write(synth_music(mood, seconds + 1))
-    vf = ("[0:v]scale=1188:2112,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-          ":d=1:s=1080x1920:fps=30,format=yuv420p[v]")
+    # Faqat yuqori qism sekin kattalashadi; pastdagi "Батафсил" tugmasi qimirlamaydi
+    vf = ("[0:v]split[a][b];[a]scale=1188:2112,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          ":d=1:s=1080x1920:fps=30[z];[b]crop=1080:400:0:1520[f];[z][f]overlay=0:1520,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', img, '-i', aud,
            '-filter_complex', vf, '-map', '[v]', '-map', '1:a', '-t', str(seconds),
            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k',
