@@ -1,4 +1,5 @@
 from core import *
+import instagram as IG
 import random
 
 SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
@@ -583,6 +584,13 @@ def run_once():
    try:
     send_post(token, chat, item, text)
     log(f"Joylandi: {item['title']}")
+    if IG.enabled():
+     try:
+      cl = cyrillize(loc)
+      IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), bool(WAR.search(item['title'])))
+      log('  Instagram: joylandi')
+     except Exception as e:
+      log(f'  Instagram xato: {e}')
     time.sleep(DELAY_BETWEEN_POSTS)
    except Exception as e:
     log(f'Xato: {e}')
