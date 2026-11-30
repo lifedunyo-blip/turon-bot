@@ -596,40 +596,55 @@ def run_once():
     send_post(token, chat, item, text)
     log(f"Joylandi: {item['title']}")
     if IG.enabled():
+     # Instagram tartibi (kuniga): 3 ta Reels (eng shov-shuvli), 3 ta lenta posti, 3 ta istoriya + 21:00 dayjest
+     def _quota(tag, limit, gap_h):
+      day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+      marks = [s for s in seen_list if s.startswith(tag + '::' + day + '::')]
+      if len(marks) >= limit:
+       return None
+      if marks and time.time() - int(marks[-1].rsplit('::', 1)[1]) < gap_h * 3600:
+       return None
+      return f'{tag}::{day}::{int(time.time())}'
      try:
       cl = cyrillize(loc)
-      IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), bool(WAR.search(item['title'])))
-      log('  Instagram: joylandi')
+      raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
+      hot = bool(item.get('breaking')) or raw >= 8
+      war = bool(WAR.search(item['title']))
+      label = '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ')
+      mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
+      reel_done = False
+      q = _quota('IGR', 3, 3) if hot else None
+      if q:
+       try:
+        IG.post_reel(IG.story_card(cl['title'], label), text, mood)
+        seen_list.append(q)
+        reel_done = True
+        log('  Instagram Reels: joylandi')
+       except Exception as e:
+        log(f'  Instagram Reels xato: {e}')
+      q = None if reel_done else (_quota('IGP', 3, 3) if raw >= 7 or item.get('breaking') else None)
+      if q:
+       try:
+        IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), war)
+        seen_list.append(q)
+        log('  Instagram lenta: joylandi')
+       except Exception as e:
+        log(f'  Instagram lenta xato: {e}')
+      q = _quota('IGS', 3, 2) if hot else None
+      if q:
+       try:
+        sc = IG.story_card(cl['title'], label)
+        try:
+         IG.post_story_video(sc, mood)
+        except Exception as e:
+         log(f'  Video istoriya bo\'lmadi, rasm bilan ({e})')
+         IG.post_story(sc)
+        seen_list.append(q)
+        log('  Instagram istoriya: joylandi')
+       except Exception as e:
+        log(f'  Instagram istoriya xato: {e}')
      except Exception as e:
       log(f'  Instagram xato: {e}')
-     # Istoriya: kuniga 3 ta eng shov-shuvli / tezkor yangilik
-     try:
-      day = 'IGS::' + time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
-      raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
-      if seen_list.count(day) < 3 and (item.get('breaking') or raw >= 8):
-       war = bool(WAR.search(item['title']))
-       sc = IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ'))
-       try:
-        IG.post_story_video(sc, 'breaking' if item.get('breaking') else ('war' if war else 'politics'))
-       except Exception as e:
-        log(f'  Video istoriya bo\'lmadi, rasm bilan ({e})')
-        IG.post_story(sc)
-       seen_list.append(day)
-       log('  Instagram istoriya: joylandi')
-     except Exception as e:
-      log(f'  Instagram istoriya xato: {e}')
-     # Reels: kuniga 2 ta eng shov-shuvli yangilik, musiqa bilan
-     try:
-      rday = 'IGR::' + time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
-      raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
-      if seen_list.count(rday) < 2 and (item.get('breaking') or raw >= 8):
-       war = bool(WAR.search(item['title']))
-       rc = IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ'))
-       IG.post_reel(rc, text, 'breaking' if item.get('breaking') else ('war' if war else 'politics'))
-       seen_list.append(rday)
-       log('  Instagram Reels: joylandi')
-     except Exception as e:
-      log(f'  Instagram Reels xato: {e}')
     time.sleep(DELAY_BETWEEN_POSTS)
    except Exception as e:
     log(f'Xato: {e}')
