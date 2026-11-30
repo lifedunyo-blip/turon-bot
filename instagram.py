@@ -277,3 +277,144 @@ def post_story(jpg):
             raise RuntimeError('Instagram istoriyani qabul qilmadi')
         time.sleep(3)
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+
+
+# ---------- Musiqa (o'zimiz yaratgan, mualliflik huquqisiz) ----------
+MOODS = {
+    'war': ['cinematic tension', 'dramatic', 'war'],
+    'politics': ['news', 'documentary', 'serious'],
+    'breaking': ['breaking news', 'urgent', 'pulse'],
+    'digest': ['ambient', 'calm piano', 'reflective'],
+}
+_CHORDS = {
+    'war': [(55.0, 65.4, 82.4), (49.0, 58.3, 73.4)],
+    'politics': [(110.0, 130.8, 164.8), (98.0, 123.5, 146.8), (87.3, 110.0, 130.8), (98.0, 123.5, 146.8)],
+    'breaking': [(110.0, 130.8, 164.8), (116.5, 138.6, 174.6)],
+    'digest': [(130.8, 164.8, 196.0), (110.0, 130.8, 164.8), (87.3, 110.0, 130.8), (98.0, 123.5, 146.8)],
+}
+
+
+def synth_music(mood, seconds=10, sr=22050):
+    import math, struct, wave
+    chords = _CHORDS.get(mood, _CHORDS['politics'])
+    n = int(seconds * sr)
+    seg = n // len(chords)
+    out = bytearray()
+    for i in range(n):
+        tt = i / sr
+        ch = chords[min(i // seg, len(chords) - 1)]
+        v = 0.0
+        for k, f in enumerate(ch):
+            v += math.sin(2 * math.pi * f * tt) * (0.30 - 0.06 * k)
+            v += math.sin(2 * math.pi * f * 2.003 * tt) * 0.05
+        if mood == 'breaking':
+            ph = (tt * 2.5) % 1.0
+            v += math.sin(2 * math.pi * 880 * tt) * math.exp(-ph * 18) * 0.25
+        if mood == 'war':
+            ph = (tt * 1.0) % 1.0
+            v += math.sin(2 * math.pi * (60 - 30 * ph) * tt) * math.exp(-ph * 6) * 0.9
+        if mood == 'digest':
+            ph = (tt * 0.5) % 1.0
+            v += math.sin(2 * math.pi * ch[-1] * 2 * tt) * math.exp(-ph * 4) * 0.18
+        env = min(1.0, tt / 1.0, (seconds - tt) / 1.5)
+        out += struct.pack('<h', int(max(-1, min(1, v * 0.45 * env)) * 30000))
+    b = io.BytesIO()
+    with wave.open(b, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(bytes(out))
+    return b.getvalue()
+
+
+def make_video(jpg, mood, seconds=9):
+    import subprocess, tempfile
+    d = tempfile.mkdtemp()
+    img, aud, out = d + '/c.jpg', d + '/m.wav', d + '/v.mp4'
+    open(img, 'wb').write(jpg)
+    open(aud, 'wb').write(synth_music(mood, seconds + 1))
+    vf = ("[0:v]scale=1188:2112,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+          ":d=1:s=1080x1920:fps=30,format=yuv420p[v]")
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', img, '-i', aud,
+           '-filter_complex', vf, '-map', '[v]', '-map', '1:a', '-t', str(seconds),
+           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k',
+           '-movflags', '+faststart', out]
+    subprocess.run(cmd, check=True, timeout=180)
+    return open(out, 'rb').read()
+
+
+def upload_file(data, ext, ctype):
+    base, rel = _release()
+    assets = sorted(_gh(f"{base}/releases/{rel['id']}/assets?per_page=100"), key=lambda a: a['created_at'])
+    for a in assets[:-KEEP]:
+        try:
+            _gh(f"{base}/releases/assets/{a['id']}", method='DELETE')
+        except Exception:
+            pass
+    name = f'turon_{int(time.time())}.{ext}'
+    up = rel['upload_url'].split('{')[0] + '?name=' + name
+    return _gh(up, data, 'POST', ctype)['browser_download_url']
+
+
+_used_audio = []
+
+
+def find_audio(mood):
+    import random
+    ig = _ig()
+    qs = list(MOODS.get(mood, MOODS['politics']))
+    random.shuffle(qs)
+    for q in qs:
+        try:
+            r = _fb('/ig_audio?' + urllib.parse.urlencode({'audio_type': 'music', 'user_id': ig, 'search_query': q}))
+        except Exception:
+            continue
+        items = [a for a in r.get('audio', r.get('data', [])) if a.get('audio_id')]
+        fresh = [a for a in items if a['audio_id'] not in _used_audio] or items
+        if fresh:
+            a = random.choice(fresh[:8])
+            _used_audio.append(a['audio_id'])
+            del _used_audio[:-20]
+            return a['audio_id']
+    return None
+
+
+def _wait(cid, tries=60, pause=5):
+    for _ in range(tries):
+        st = _fb(f'/{cid}?fields=status_code').get('status_code')
+        if st == 'FINISHED':
+            return
+        if st == 'ERROR':
+            raise RuntimeError('Instagram videoni qabul qilmadi')
+        time.sleep(pause)
+    raise RuntimeError('Instagram video tayyor bo\'lmadi')
+
+
+def post_story_video(jpg, mood):
+    url = upload_file(make_video(jpg, mood), 'mp4', 'video/mp4')
+    ig = _ig()
+    cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'STORIES'}, 'POST')['id']
+    _wait(cid)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+
+
+def post_reel(jpg, caption_text, mood):
+    url = upload_file(make_video(jpg, mood), 'mp4', 'video/mp4')
+    ig = _ig()
+    data = {'video_url': url, 'media_type': 'REELS', 'caption': caption_from(caption_text), 'share_to_feed': 'true'}
+    aid = None
+    try:
+        aid = find_audio(mood)
+    except Exception:
+        aid = None
+    if aid:
+        data['audio_configuration'] = json.dumps({'audio_id': aid, 'audio_volume': 90, 'video_volume': 1})
+    try:
+        cid = _fb(f'/{ig}/media', data, 'POST')['id']
+    except RuntimeError:
+        if not aid:
+            raise
+        data.pop('audio_configuration')
+        cid = _fb(f'/{ig}/media', data, 'POST')['id']
+    _wait(cid)
+    return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
