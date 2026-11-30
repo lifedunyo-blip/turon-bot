@@ -89,9 +89,8 @@ def upload_image(jpg):
 
 # ---------- Kartochka ----------
 def _clean(s):
-    s = re.sub('[^\u0000-
-]', '', s or '')
-    s = re.sub('[☀-➿️‍]', '', s)
+    s = re.sub(r'[^\u0000-\uffff]', '', s or '')
+    s = re.sub(r'[\u2600-\u27bf\ufe0f\u200d]', '', s)
     return re.sub(r'\s+', ' ', s).strip()
 
 
