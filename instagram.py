@@ -1,0 +1,204 @@
+"""Instagram'ga avtomatik joylash: o'zimizning TURON kartochkasi + matn.
+
+Kerakli muhit o'zgaruvchilari (GitHub Secrets):
+  IG_PAGE_TOKEN  - Facebook sahifasi tokeni (muddatsiz)
+  GITHUB_TOKEN   - rasmni vaqtincha ochiq joyga (GitHub Release) yuklash uchun
+  GITHUB_REPOSITORY - avtomatik beriladi (owner/repo)
+Token hech qachon logga yozilmaydi.
+"""
+import io, json, os, re, time, html, textwrap
+import urllib.request, urllib.parse, urllib.error
+from PIL import Image, ImageDraw
+import cards as C
+
+GRAPH = 'https://graph.facebook.com/v25.0'
+TAG = 'ig-media'
+KEEP = 15
+_ig_id = None
+
+
+def enabled():
+    return bool(os.environ.get('IG_PAGE_TOKEN')) and bool(os.environ.get('GITHUB_TOKEN'))
+
+
+# ---------- HTTP ----------
+def _req(url, data=None, headers=None, method=None):
+    h = dict(headers or {})
+    body = None
+    if data is not None:
+        if isinstance(data, (bytes, bytearray)):
+            body = bytes(data)
+        else:
+            body = urllib.parse.urlencode(data).encode()
+            h.setdefault('Content-Type', 'application/x-www-form-urlencoded')
+    r = urllib.request.Request(url, data=body, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            raw = resp.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode('utf-8', 'ignore')[:300]
+        raise RuntimeError(f'HTTP {e.code}: {msg}') from None
+
+
+def _fb(path, data=None, method=None):
+    tok = os.environ['IG_PAGE_TOKEN']
+    return _req(GRAPH + path, data, {'Authorization': 'Bearer ' + tok}, method)
+
+
+def _gh(url, data=None, method=None, ctype=None):
+    h = {'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'],
+         'Accept': 'application/vnd.github+json', 'User-Agent': 'turon-bot'}
+    if ctype:
+        h['Content-Type'] = ctype
+    if isinstance(data, dict):
+        data = json.dumps(data).encode()
+        h['Content-Type'] = 'application/json'
+    return _req(url, data, h, method)
+
+
+# ---------- Rasmni ochiq joyga yuklash (GitHub Release asset) ----------
+def _release():
+    repo = os.environ.get('GITHUB_REPOSITORY', 'lifedunyo-blip/turon-bot')
+    base = f'https://api.github.com/repos/{repo}'
+    try:
+        return base, _gh(f'{base}/releases/tags/{TAG}')
+    except RuntimeError as e:
+        if '404' not in str(e):
+            raise
+    rel = _gh(f'{base}/releases', {'tag_name': TAG, 'name': 'Instagram media (avtomatik)',
+                                   'body': "Instagram uchun vaqtinchalik rasmlar. Eskilari o'chiriladi.",
+                                   'prerelease': True}, 'POST')
+    return base, rel
+
+
+def upload_image(jpg):
+    base, rel = _release()
+    # eski rasmlarni tozalash
+    assets = sorted(_gh(f"{base}/releases/{rel['id']}/assets?per_page=100"), key=lambda a: a['created_at'])
+    for a in assets[:-KEEP]:
+        try:
+            _gh(f"{base}/releases/assets/{a['id']}", method='DELETE')
+        except Exception:
+            pass
+    name = f'turon_{int(time.time())}.jpg'
+    up = rel['upload_url'].split('{')[0] + '?name=' + name
+    a = _gh(up, jpg, 'POST', 'image/jpeg')
+    return a['browser_download_url']
+
+
+# ---------- Kartochka ----------
+def _clean(s):
+    s = re.sub('[^\u0000-
+]', '', s or '')
+    s = re.sub('[☀-➿️‍]', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _wrap(d, text, font, width):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=font) <= width:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def news_card(title, summary, source, label):
+    W, H = 1080, 1350
+    img, d = C._canvas(W, H)
+    # yuqori qism
+    d.text((64, 60), 'TURON', font=C.BOLD(64), fill=C.GOLD)
+    d.text((66, 134), 'Я Н Г И Л И К Л А Р', font=C.BOLD(24), fill=C.MUTED)
+    tm = time.gmtime(time.time() + 5 * 3600)
+    date = f'{tm.tm_mday}-{C.MONTHS[tm.tm_mon - 1].lower()}, {tm.tm_year}'
+    d.text((W - 64, 92), date, font=C.BOLD(28), fill=C.WHITE, anchor='ra')
+    lf = C.BOLD(30)
+    lw = d.textlength(label, font=lf)
+    red = label.startswith('#')
+    d.rounded_rectangle([64, 200, 64 + lw + 48, 256], 28, fill=(200, 30, 45) if red else C.GOLD)
+    d.text((88, 228), label, font=lf, fill=C.WHITE if red else (20, 28, 60), anchor='lm')
+    # sarlavha (avtomatik o'lcham)
+    title = _clean(title)
+    box_w, top, max_h = W - 128, 300, 560
+    size = 76
+    while size > 40:
+        f = C.BOLD(size)
+        lines = _wrap(d, title, f, box_w)
+        if len(lines) * size * 1.22 <= max_h:
+            break
+        size -= 4
+    lines = lines[:8]
+    y = top
+    for ln in lines:
+        d.text((64, y), ln, font=f, fill=C.WHITE)
+        y += size * 1.22
+    # qisqa mazmun
+    y += 30
+    d.line([(64, y), (220, y)], fill=C.GOLD, width=5)
+    y += 34
+    sf = C.REG(34)
+    summ = _clean(re.sub(r'<[^>]+>', ' ', summary or ''))
+    slines = _wrap(d, summ, sf, box_w)
+    avail = int((H - 190 - y) // 48)
+    if avail > 0 and slines:
+        if len(slines) > avail:
+            slines = slines[:avail]
+            slines[-1] = slines[-1].rstrip(' .,;:') + '…'
+        for ln in slines:
+            d.text((64, y), ln, font=sf, fill=(215, 222, 240))
+            y += 48
+    # pastki qism
+    C._footer(d, W, H - 130, ('Манба: ' + _clean(source))[:44] if source else 'Telegram: t.me/turon_new')
+    return C._out(img)
+
+
+# ---------- Matn ----------
+HASHTAGS = '#янгиликлар #дунё #сиёсат #ўзбекистон #turon_new #yangiliklar'
+
+
+def caption_from(text):
+    t = re.sub(r'<br\s*/?>', '\n', text or '')
+    t = re.sub(r'<[^>]+>', '', t)
+    t = html.unescape(t)
+    t = re.sub(r'👆 ?@turon_new\s*(.*)', r'\1\n📲 Telegram: t.me/turon_new', t)
+    t = re.sub(r'\n{3,}', '\n\n', t).strip()
+    tail = '\n\n' + HASHTAGS
+    if len(t) + len(tail) > 2150:
+        t = t[:2150 - len(tail)].rsplit(' ', 1)[0] + '…'
+    return t + tail
+
+
+# ---------- Joylash ----------
+def _ig():
+    global _ig_id
+    if not _ig_id:
+        r = _fb('/me?fields=instagram_business_account')
+        _ig_id = (r.get('instagram_business_account') or {}).get('id')
+        if not _ig_id:
+            raise RuntimeError('Sahifaga Instagram ulanmagan')
+    return _ig_id
+
+
+def post(title, summary, source, text, breaking=False, war=False):
+    label = '#ТЕЗКОР_ХАБАР' if breaking else ('УРУШ' if war else 'СИЁСАТ')
+    jpg = news_card(title, summary, source, label)
+    url = upload_image(jpg)
+    ig = _ig()
+    c = _fb(f'/{ig}/media', {'image_url': url, 'caption': caption_from(text)}, 'POST')
+    cid = c['id']
+    for _ in range(20):
+        st = _fb(f'/{cid}?fields=status_code').get('status_code')
+        if st == 'FINISHED':
+            break
+        if st == 'ERROR':
+            raise RuntimeError('Instagram rasmni qabul qilmadi')
+        time.sleep(3)
+    r = _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST')
+    return r.get('id')
