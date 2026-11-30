@@ -358,7 +358,12 @@ def maybe_digest(token, chat, seen_list):
    log('Dayjest joylandi: ' + head)
    if IG.enabled() and not DRY_RUN:
     try:
-     IG.post_story(IG.digest_story_card(head, [uz_fix(x) for x in items]))
+     dc = IG.digest_story_card(head, [uz_fix(x) for x in items])
+     try:
+      IG.post_story_video(dc, 'digest')
+     except Exception as e:
+      log(f'  Video dayjest bo\'lmadi, rasm bilan ({e})')
+      IG.post_story(dc)
      log('  Dayjest istoriyasi: joylandi')
     except Exception as e:
      log(f'  Dayjest istoriyasi xato: {e}')
@@ -603,11 +608,28 @@ def run_once():
       raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
       if seen_list.count(day) < 3 and (item.get('breaking') or raw >= 8):
        war = bool(WAR.search(item['title']))
-       IG.post_story(IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ')))
+       sc = IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ'))
+       try:
+        IG.post_story_video(sc, 'breaking' if item.get('breaking') else ('war' if war else 'politics'))
+       except Exception as e:
+        log(f'  Video istoriya bo\'lmadi, rasm bilan ({e})')
+        IG.post_story(sc)
        seen_list.append(day)
        log('  Instagram istoriya: joylandi')
      except Exception as e:
       log(f'  Instagram istoriya xato: {e}')
+     # Reels: kuniga 2 ta eng shov-shuvli yangilik, musiqa bilan
+     try:
+      rday = 'IGR::' + time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+      raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
+      if seen_list.count(rday) < 2 and (item.get('breaking') or raw >= 8):
+       war = bool(WAR.search(item['title']))
+       rc = IG.story_card(cl['title'], '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ'))
+       IG.post_reel(rc, text, 'breaking' if item.get('breaking') else ('war' if war else 'politics'))
+       seen_list.append(rday)
+       log('  Instagram Reels: joylandi')
+     except Exception as e:
+      log(f'  Instagram Reels xato: {e}')
     time.sleep(DELAY_BETWEEN_POSTS)
    except Exception as e:
     log(f'Xato: {e}')
