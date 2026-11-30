@@ -163,7 +163,22 @@ def _word_cyr(w):
 def to_cyrillic(text):
  return re.sub("[A-Za-z" + APOS + "]+", lambda m: _word_cyr(m.group(0)), text or '')
 
+# Ўзбекча тўғри ёзилиши (Газа → Ғазо ва қўшимчалари)
+_SUF = r'(?=(?:да|га|ни|нинг|дан|даги|лик|ликлар|ликлардан)?(?![а-яёўқғҳ]))'
+UZ_FIX = [(re.compile(r'(?<![а-яёўқғҳА-ЯЁЎҚҒҲ])Газ[ао]' + _SUF), 'Ғазо'), (re.compile(r'(?<![А-ЯЁЎҚҒҲ])ГАЗ[АО](?![А-ЯЁЎҚҒҲ])'), 'ҒАЗО')]
+
+def uz_fix(s):
+ for rx, rep in UZ_FIX:
+  s = rx.sub(rep, s or '')
+ return s
+
 def cyrillize(item):
+ item = _cyrillize(item)
+ item['title'] = uz_fix(item['title'])
+ item['summary'] = uz_fix(item['summary'])
+ return item
+
+def _cyrillize(item):
  item = dict(item)
  if item.get('cyr'):
   # AI ba'zan so'z ichida lotin harflarini aralashtiradi ("тугashi"): faqat aralash so'zlarni tuzatamiz
@@ -326,7 +341,7 @@ def maybe_digest(token, chat, seen_list):
    items = ai_digest(titles)
    if len(items) < 3:
     raise ValueError('kam band')
-   text = '<b>' + _html.escape(head) + '</b>\n\n' + '\n\n'.join(NUMS[i] + ' ' + _html.escape(x) for i, x in enumerate(items)) + '\n\n' + SIGNATURE
+   text = '<b>' + _html.escape(head) + '</b>\n\n' + '\n\n'.join(NUMS[i] + ' ' + _html.escape(uz_fix(x)) for i, x in enumerate(items)) + '\n\n' + SIGNATURE
    if DRY_RUN:
     log('\n----- DAYJEST -----\n' + text)
    elif len(text) <= CAPTION_LIMIT:
