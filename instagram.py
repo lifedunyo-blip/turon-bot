@@ -295,28 +295,27 @@ _CHORDS = {
 
 
 def synth_music(mood, seconds=10, sr=22050):
+    """Silliq fon ohangi: faqat akkordlar, taq-taq (zarbli) tovushlarsiz."""
     import math, struct, wave
     chords = _CHORDS.get(mood, _CHORDS['politics'])
     n = int(seconds * sr)
-    seg = n // len(chords)
+    seg = n / len(chords)
+    xf = 0.6 * sr
     out = bytearray()
     for i in range(n):
         tt = i / sr
-        ch = chords[min(i // seg, len(chords) - 1)]
+        idx = min(int(i // seg), len(chords) - 1)
+        left = (idx + 1) * seg - i
+        mix = 0.0 if idx == len(chords) - 1 or left > xf else 1 - left / xf
         v = 0.0
-        for k, f in enumerate(ch):
-            v += math.sin(2 * math.pi * f * tt) * (0.30 - 0.06 * k)
-            v += math.sin(2 * math.pi * f * 2.003 * tt) * 0.05
-        if mood == 'breaking':
-            ph = (tt * 2.5) % 1.0
-            v += math.sin(2 * math.pi * 880 * tt) * math.exp(-ph * 18) * 0.25
-        if mood == 'war':
-            ph = (tt * 1.0) % 1.0
-            v += math.sin(2 * math.pi * (60 - 30 * ph) * tt) * math.exp(-ph * 6) * 0.9
-        if mood == 'digest':
-            ph = (tt * 0.5) % 1.0
-            v += math.sin(2 * math.pi * ch[-1] * 2 * tt) * math.exp(-ph * 4) * 0.18
-        env = min(1.0, tt / 1.0, (seconds - tt) / 1.5)
+        for c, w in ((chords[idx], 1 - mix), (chords[min(idx + 1, len(chords) - 1)], mix)):
+            if w <= 0:
+                continue
+            for k, f in enumerate(c):
+                v += w * math.sin(2 * math.pi * f * tt) * (0.30 - 0.06 * k)
+                v += w * math.sin(2 * math.pi * f * 2.003 * tt) * 0.04
+        v *= 0.85 + 0.15 * math.sin(2 * math.pi * 0.25 * tt)
+        env = min(1.0, tt / 1.2, (seconds - tt) / 1.8)
         out += struct.pack('<h', int(max(-1, min(1, v * 0.45 * env)) * 30000))
     b = io.BytesIO()
     with wave.open(b, 'wb') as w:
