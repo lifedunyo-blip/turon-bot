@@ -335,7 +335,7 @@ def make_video(jpg, mood, seconds=9):
     open(img, 'wb').write(jpg)
     open(aud, 'wb').write(synth_music(mood, seconds + 1))
     # Faqat yuqori qism sekin kattalashadi; pastdagi "Батафсил" tugmasi qimirlamaydi
-    vf = ("[0:v]split[a][b];[a]scale=1188:2112,zoompan=z='1+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    vf = ("[0:v]split[a][b];[a]scale=1080:1920,zoompan=z='1+0.00015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
           ":d=1:s=1080x1920:fps=30[z];[b]crop=1080:400:0:1520[f];[z][f]overlay=0:1520,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', img, '-i', aud,
            '-filter_complex', vf, '-map', '[v]', '-map', '1:a', '-t', str(seconds),
@@ -440,6 +440,74 @@ def _blur_fill(im, W, H):
     fg = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
     bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
     return bg
+
+
+def _photo_card(data, title, label, H, ph, story):
+    """Yangilikning asl rasmi ustiga sarlavha yozilgan kartochka (UzVideo uslubida)."""
+    W = 1080
+    im = _open_img(data)
+    r = max(W / im.width, ph / im.height)
+    im = im.resize((max(W, int(im.width * r + 0.5)), max(ph, int(im.height * r + 0.5))), Image.LANCZOS)
+    l, t = (im.width - W) // 2, (im.height - ph) // 2
+    im = im.crop((l, t, l + W, t + ph))
+    img, d = C._canvas(W, H)
+    img.paste(im, (0, 0))
+    # rasm pastini to'q fonga silliq o'tkazish
+    grad = Image.new('L', (1, H))
+    g0 = int(ph * 0.45)
+    for y in range(H):
+        grad.putpixel((0, y), 0 if y < g0 else min(255, int(255 * ((y - g0) / (ph - g0)) ** 1.3)) if y < ph else 255)
+    dark = Image.new('RGB', (W, H), (12, 20, 56))
+    img = Image.composite(dark, img, grad.resize((W, H)))
+    # tepa: yuqori qismda ham yengil soya (logotip o'qilishi uchun)
+    top = Image.new('L', (1, 220))
+    for y in range(220):
+        top.putpixel((0, y), int(150 * (1 - y / 220)))
+    img.paste((0, 0, 0), (0, 0, W, 220), top.resize((W, 220)))
+    d = ImageDraw.Draw(img)
+    s = 1.25 if story else 1.0
+    d.text((56, 48), 'TURON', font=C.BOLD(int(60 * s)), fill=C.GOLD)
+    tm = time.gmtime(time.time() + 5 * 3600)
+    d.text((W - 56, int(70 * s)), f'{tm.tm_mday}-{C.MONTHS[tm.tm_mon - 1].lower()}, {tm.tm_year}',
+           font=C.BOLD(int(28 * s)), fill=C.WHITE, anchor='ra')
+    # sarlavha pastdan yuqoriga joylashadi
+    title = _clean(title)
+    bottom = H - (440 if story else 140)  # istoriyada pastki 400px qimirlamaydi
+    max_h = (600 if story else 430)
+    size = int(70 * s)
+    while size > 40:
+        f = C.BOLD(size)
+        lines = _wrap(d, title, f, W - 120)
+        if len(lines) * size * 1.2 <= max_h:
+            break
+        size -= 3
+    lines = lines[:8]
+    lh = size * 1.2
+    y = bottom - len(lines) * lh
+    lf = C.BOLD(int(30 * s))
+    lw = d.textlength(label, font=lf)
+    red = label.startswith('#')
+    ly = y - int(80 * s)
+    d.rounded_rectangle([60, ly, 60 + lw + 48, ly + int(56 * s)], int(28 * s), fill=(200, 30, 45) if red else C.GOLD)
+    d.text((84, ly + int(28 * s)), label, font=lf, fill=C.WHITE if red else (20, 28, 60), anchor='lm')
+    for ln in lines:
+        d.text((61, y + 3), ln, font=f, fill=(0, 0, 0))
+        d.text((60, y), ln, font=f, fill=C.WHITE)
+        y += lh
+    if story:
+        d.rounded_rectangle([140, H - 300, W - 140, H - 190], 55, fill=(22, 32, 80), outline=C.GOLD, width=3)
+        d.text((W // 2, H - 245), 'Батафсил: Telegram @turon_new', font=C.BOLD(36), fill=C.GOLD, anchor='mm')
+    else:
+        C._footer(d, W, H - 110, 'Telegram: t.me/turon_new')
+    return C._out(img)
+
+
+def photo_feed(data, title, label):
+    return _photo_card(data, title, label, 1350, 900, False)
+
+
+def photo_story(data, title, label):
+    return _photo_card(data, title, label, 1920, 1250, True)
 
 
 def fit_feed(data):
