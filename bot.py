@@ -649,7 +649,7 @@ def run_once():
       mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
       reel_done = False
       log(f'  IG: muhimlik={raw}, shov-shuvli={hot}')
-      q = _quota('IGR', 3, 3)
+      q = None  # Reels hozircha to'xtatilgan (foydalanuvchi so'rovi)
       if q:
        try:
         if _vid():
@@ -666,10 +666,14 @@ def run_once():
       q = None if reel_done else _quota('IGP', 3, 3)
       if q:
        try:
+        pc = None
         if _img():
-         IG.post_feed_jpg(IG.fit_feed(_img()), text)
-        elif _vid():
-         IG.post_reel_mp4(IG.video_vertical(_vid(), 90), text)
+         try:
+          pc = IG.photo_feed(_img(), cl['title'], label)
+         except Exception as e:
+          log(f'  IG: rasmli kartochka bo\'lmadi ({e})')
+        if pc:
+         IG.post_feed_jpg(pc, text)
         else:
          IG.post(cl['title'], cl['summary'], SOURCE_NAMES.get(loc.get('source', ''), loc.get('source', '')), text, bool(item.get('breaking')), war)
         seen_list.append(q)
@@ -679,10 +683,14 @@ def run_once():
       q = _quota('IGS', 3, 3)
       if q:
        try:
-        if _vid():
-         IG.post_story_mp4(IG.video_vertical(_vid(), 60))
-        else:
-         sc = IG.vertical_image(_img()) if _img() else IG.story_card(cl['title'], label)
+        if True:
+         sc = None
+         if _img():
+          try:
+           sc = IG.photo_story(_img(), cl['title'], label)
+          except Exception as e:
+           log(f'  IG: rasmli istoriya bo\'lmadi ({e})')
+         sc = sc or IG.story_card(cl['title'], label)
          try:
           IG.post_story_video(sc, mood)
          except Exception as e:
