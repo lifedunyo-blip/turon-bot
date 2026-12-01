@@ -609,7 +609,11 @@ def run_once():
       marks = [s for s in seen_list if s.startswith(tag + '::' + day + '::')]
       if len(marks) >= limit:
        return None
-      if marks and time.time() - int(marks[-1].rsplit('::', 1)[1]) < gap_h * 3600:
+      now_l = time.time() + 5 * 3600
+      last = int(marks[-1].rsplit('::', 1)[1]) if marks else int(now_l // 86400 * 86400 - 5 * 3600 + 6 * 3600)
+      since = time.time() - last
+      # shov-shuvli bo'lsa oraliq gap_h soat; bo'lmasa ham kunlik me'yor to'lishi uchun gap_h+1 soatdan keyin
+      if since < gap_h * 3600 or (not hot and since < (gap_h + 1) * 3600):
        return None
       return f'{tag}::{day}::{int(time.time())}'
      _media = {}
@@ -644,7 +648,8 @@ def run_once():
       label = '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ')
       mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
       reel_done = False
-      q = _quota('IGR', 3, 4) if hot else None
+      log(f'  IG: muhimlik={raw}, shov-shuvli={hot}')
+      q = _quota('IGR', 3, 3)
       if q:
        try:
         if _vid():
@@ -658,7 +663,7 @@ def run_once():
         log('  Instagram Reels: joylandi')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else (_quota('IGP', 3, 4) if hot else None)
+      q = None if reel_done else _quota('IGP', 3, 3)
       if q:
        try:
         if _img():
@@ -671,7 +676,7 @@ def run_once():
         log('  Instagram lenta: joylandi')
        except Exception as e:
         log(f'  Instagram lenta xato: {e}')
-      q = _quota('IGS', 3, 3) if hot else None
+      q = _quota('IGS', 3, 3)
       if q:
        try:
         if _vid():
@@ -708,11 +713,51 @@ def run_once():
    seen_list.append(item['id'])
  save_state(seen_list)
  log(f'\nTayyor: {posted} ta post joylandi.')
+def _git(*a):
+ import subprocess
+ return subprocess.run(['git'] + list(a), capture_output=True, text=True, timeout=120)
+
+def _code_sig():
+ import hashlib
+ h = hashlib.md5()
+ for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py'):
+  try:
+   h.update(open(f, 'rb').read())
+  except Exception:
+   pass
+ return h.hexdigest()
+
+def _sync_state():
+ """posted.json ni har post'dan keyin GitHub'ga saqlaydi; yangi kod kelganini bildiradi."""
+ try:
+  _git('add', 'posted.json')
+  if _git('diff', '--cached', '--quiet').returncode != 0:
+   _git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m', 'posted.json yangilandi')
+  _git('pull', '--rebase', '-q')
+  _git('push', '-q')
+ except Exception as e:
+  log(f'  Holatni saqlab bo\'lmadi ({e})')
+
+def _redispatch():
+ """Navbatdagi ishga tushirishni o'zi chaqiradi (GitHub jadvali kechiksa ham uzilmasin)."""
+ repo = os.environ.get('GITHUB_REPOSITORY')
+ tok = os.environ.get('GITHUB_TOKEN')
+ if not (repo and tok):
+  return
+ try:
+  req = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/workflows/autopost.yml/dispatches',
+                               data=json.dumps({'ref': 'main'}).encode(), method='POST',
+                               headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'})
+  urllib.request.urlopen(req, timeout=30)
+  log('Keyingi ishga tushirish chaqirildi.')
+ except Exception as e:
+  log(f'Keyingi ishga tushirishni chaqirib bo\'lmadi ({e})')
+
 def main():
- """GitHub soatiga ~1 marta ishga tushiradi, shuning uchun bitta ishga tushish ichida
- LOOP_MINUTES davomida har 2 daqiqada tekshirib turadi (postlar oralig'i MIN_GAP)."""
+ """Bitta ishga tushish LOOP_MINUTES davomida har 2 daqiqada tekshiradi, so'ng o'zini qayta chaqiradi."""
  loop = int(os.environ.get('LOOP_MINUTES', '0'))
  start = time.time()
+ sig = _code_sig()
  while True:
   try:
    run_once()
@@ -720,9 +765,17 @@ def main():
    log(f'Xato: {e}')
    if not loop:
     raise
+  if not loop:
+   break
+  _sync_state()
+  if _code_sig() != sig:
+   log('Yangi kod keldi, qayta ishga tushiriladi.')
+   break
   if time.time() - start > loop * 60:
    break
   time.sleep(120)
+ if loop:
+  _redispatch()
 
 if __name__ == '__main__':
  main()
