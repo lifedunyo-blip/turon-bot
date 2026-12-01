@@ -293,13 +293,13 @@ _CHORDS = {
 
 
 def synth_music(mood, seconds=10, sr=44100):
-    """Silliq fon ohangi (telefon karnayida eshitiladigan balandlikda): akkord + yumshoq kuy, taq-taqsiz."""
+    """Kechagi silliq fon ohangi (taq-taqsiz), telefonda eshitilishi uchun bir oktava yuqori va balandroq."""
     import math, struct, wave
     chords = _CHORDS.get(mood, _CHORDS['politics'])
+    oct_up = 4 if max(max(c) for c in chords) < 100 else 2
     n = int(seconds * sr)
     seg = n / len(chords)
     xf = 0.6 * sr
-    note_len = seg / 4  # har akkordda 4 ta yumshoq kuy notasi
     buf = [0.0] * n
     for i in range(n):
         tt = i / sr
@@ -311,16 +311,11 @@ def synth_music(mood, seconds=10, sr=44100):
             if w <= 0:
                 continue
             for k, f in enumerate(c):
-                v += w * math.sin(2 * math.pi * f * 4 * tt) * (0.22 - 0.04 * k)   # o'rta registr (220-700 Hz)
-                v += w * math.sin(2 * math.pi * f * 2 * tt) * 0.12                # tana (bass emas)
-        # yumshoq kuy: akkord notalari 2 oktava yuqorida, silliq ko'tarilib-pasayadi (zarbsiz)
-        j = int(i // note_len)
-        ph = (i - j * note_len) / note_len
-        c = chords[min(int(j * note_len // seg), len(chords) - 1)]
-        f = c[(0, 1, 2, 1)[j % 4]] * 8
-        v += 0.16 * math.sin(math.pi * ph) ** 2 * math.sin(2 * math.pi * f * tt)
-        v *= 0.88 + 0.12 * math.sin(2 * math.pi * 0.25 * tt)
-        buf[i] = v * min(1.0, tt / 1.0, (seconds - tt) / 1.5)
+                f *= oct_up
+                v += w * math.sin(2 * math.pi * f * tt) * (0.30 - 0.06 * k)
+                v += w * math.sin(2 * math.pi * f * 2.003 * tt) * 0.04
+        v *= 0.85 + 0.15 * math.sin(2 * math.pi * 0.25 * tt)
+        buf[i] = v * min(1.0, tt / 1.2, (seconds - tt) / 1.8)
     peak = max(abs(x) for x in buf) or 1.0
     g = 0.92 / peak
     out = struct.pack('<%dh' % n, *(int(x * g * 32767) for x in buf))
