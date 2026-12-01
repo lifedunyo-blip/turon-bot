@@ -664,7 +664,7 @@ def run_once():
         log('  Instagram Reels: joylandi')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else _quota('IGP', 3, 3)
+      q = None if reel_done else _quota('IGP', 6, 2)
       if q:
        try:
         pc = None
