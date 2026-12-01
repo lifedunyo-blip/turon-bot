@@ -639,12 +639,12 @@ def run_once():
      try:
       cl = cyrillize(loc)
       raw = item.get('imp', 0) - (3 if item.get('featured') else 0)
-      hot = bool(item.get('breaking')) or raw >= 8
+      hot = bool(item.get('breaking')) or raw >= 6
       war = bool(WAR.search(item['title']))
       label = '#ТЕЗКОР_ХАБАР' if item.get('breaking') else ('УРУШ' if war else 'СИЁСАТ')
       mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
       reel_done = False
-      q = _quota('IGR', 3, 3) if hot else None
+      q = _quota('IGR', 3, 4) if hot else None
       if q:
        try:
         if _vid():
@@ -658,7 +658,7 @@ def run_once():
         log('  Instagram Reels: joylandi')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else (_quota('IGP', 3, 3) if raw >= 7 or item.get('breaking') else None)
+      q = None if reel_done else (_quota('IGP', 3, 4) if hot else None)
       if q:
        try:
         if _img():
@@ -671,7 +671,7 @@ def run_once():
         log('  Instagram lenta: joylandi')
        except Exception as e:
         log(f'  Instagram lenta xato: {e}')
-      q = _quota('IGS', 3, 2) if hot else None
+      q = _quota('IGS', 3, 3) if hot else None
       if q:
        try:
         if _vid():
