@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: autopost
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +39,7 @@ jobs:
           TELEGRAM_CHANNEL: "@turon_new"
           MAX_POSTS_PER_RUN: "1"
           MIN_GAP_MINUTES: "39"
-          LOOP_MINUTES: "50"
+          LOOP_MINUTES: "320"
           TRANSLATE_TO: "uz"
           GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -47,6 +48,7 @@ jobs:
         run: python bot.py
 
       - name: Joylanganlar ro'yxatini saqlash
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
