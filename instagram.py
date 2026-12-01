@@ -500,3 +500,4 @@ def post_story_mp4(mp4):
     cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'STORIES'}, 'POST')['id']
     _wait(cid)
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
+# kalit yangilandi: 2026-12-01
