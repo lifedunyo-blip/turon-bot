@@ -317,7 +317,7 @@ def synth_music(mood, seconds=10, sr=44100):
         v *= 0.85 + 0.15 * math.sin(2 * math.pi * 0.25 * tt)
         buf[i] = v * min(1.0, tt / 1.2, (seconds - tt) / 1.8)
     peak = max(abs(x) for x in buf) or 1.0
-    g = 0.55 / peak  # ovoz balandligi (1.0 = eng baland)
+    g = 0.38 / peak  # ovoz balandligi (1.0 = eng baland)
     out = struct.pack('<%dh' % n, *(int(x * g * 32767) for x in buf))
     b = io.BytesIO()
     with wave.open(b, 'wb') as w:
