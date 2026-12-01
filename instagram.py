@@ -292,14 +292,15 @@ _CHORDS = {
 }
 
 
-def synth_music(mood, seconds=10, sr=22050):
-    """Silliq fon ohangi: faqat akkordlar, taq-taq (zarbli) tovushlarsiz."""
+def synth_music(mood, seconds=10, sr=44100):
+    """Silliq fon ohangi (telefon karnayida eshitiladigan balandlikda): akkord + yumshoq kuy, taq-taqsiz."""
     import math, struct, wave
     chords = _CHORDS.get(mood, _CHORDS['politics'])
     n = int(seconds * sr)
     seg = n / len(chords)
     xf = 0.6 * sr
-    out = bytearray()
+    note_len = seg / 4  # har akkordda 4 ta yumshoq kuy notasi
+    buf = [0.0] * n
     for i in range(n):
         tt = i / sr
         idx = min(int(i // seg), len(chords) - 1)
@@ -310,17 +311,25 @@ def synth_music(mood, seconds=10, sr=22050):
             if w <= 0:
                 continue
             for k, f in enumerate(c):
-                v += w * math.sin(2 * math.pi * f * tt) * (0.30 - 0.06 * k)
-                v += w * math.sin(2 * math.pi * f * 2.003 * tt) * 0.04
-        v *= 0.85 + 0.15 * math.sin(2 * math.pi * 0.25 * tt)
-        env = min(1.0, tt / 1.2, (seconds - tt) / 1.8)
-        out += struct.pack('<h', int(max(-1, min(1, v * 0.85 * env)) * 30000))
+                v += w * math.sin(2 * math.pi * f * 4 * tt) * (0.22 - 0.04 * k)   # o'rta registr (220-700 Hz)
+                v += w * math.sin(2 * math.pi * f * 2 * tt) * 0.12                # tana (bass emas)
+        # yumshoq kuy: akkord notalari 2 oktava yuqorida, silliq ko'tarilib-pasayadi (zarbsiz)
+        j = int(i // note_len)
+        ph = (i - j * note_len) / note_len
+        c = chords[min(int(j * note_len // seg), len(chords) - 1)]
+        f = c[(0, 1, 2, 1)[j % 4]] * 8
+        v += 0.16 * math.sin(math.pi * ph) ** 2 * math.sin(2 * math.pi * f * tt)
+        v *= 0.88 + 0.12 * math.sin(2 * math.pi * 0.25 * tt)
+        buf[i] = v * min(1.0, tt / 1.0, (seconds - tt) / 1.5)
+    peak = max(abs(x) for x in buf) or 1.0
+    g = 0.92 / peak
+    out = struct.pack('<%dh' % n, *(int(x * g * 32767) for x in buf))
     b = io.BytesIO()
     with wave.open(b, 'wb') as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(sr)
-        w.writeframes(bytes(out))
+        w.writeframes(out)
     return b.getvalue()
 
 
@@ -456,7 +465,7 @@ def vertical_image(data):
     return C._out(_blur_fill(_open_img(data), 1080, 1920))
 
 
-def video_vertical(data, max_s=60):
+def video_vertical(data, max_s=60, mood='politics'):
     """Asl video: 1080x1920 ga moslab (xira fon), asl ovozi bilan, H.264/AAC."""
     import subprocess, tempfile
     d = tempfile.mkdtemp()
@@ -469,7 +478,9 @@ def video_vertical(data, max_s=60):
           "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30,format=yuv420p[v]")
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src]
     if not has_a:
-        cmd += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']
+        aud = d + '/m.wav'
+        open(aud, 'wb').write(synth_music(mood, min(max_s, 60) + 1))
+        cmd += ['-stream_loop', '-1', '-i', aud]
     cmd += ['-filter_complex', vf, '-map', '[v]', '-map', '0:a:0' if has_a else '1:a', '-t', str(max_s),
             '-shortest', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k',
             '-movflags', '+faststart', out]
