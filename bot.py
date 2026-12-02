@@ -326,7 +326,7 @@ DUP_PROMPT = """Our news channel already posted these headlines today:
 
 New candidate headline: %s
 
-Is the candidate about the SAME news event as any headline above (even if worded differently, from another angle, or in another language/script)? A genuinely new development of the story (new attack, new decision, new casualties) is NOT the same.
+Is the candidate about the SAME news event as any headline above (even if worded differently, from another angle, or in another language/script)? Also count as SAME any EARLIER stage of an event we already reported (e.g. a welcome ceremony or arrival after we already posted the talks), so the channel never goes back in time. Only a genuinely NEWER development (new attack, new decision, new casualties, results of talks) is NOT the same.
 Return ONLY JSON: {"same": true} or {"same": false}"""
 
 def ai_is_dup(title, recent):
