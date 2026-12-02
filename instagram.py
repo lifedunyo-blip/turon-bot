@@ -337,9 +337,9 @@ _WAR_TRACKS = [
     {'url': _PX + '2024/10/23/audio_9f9a721527.mp3', 'start': 69},   # Sad strings
     {'url': _PX + '2025/04/02/audio_af2e460346.mp3', 'start': 1},    # The Last Post
 ]
-# Foydalanuvchi eshitib tanladi: faqat The Last Post
-_CHOSEN = [_WAR_TRACKS[4]]
-MUSIC_TRACKS = {}  # foydalanuvchi tanlab aytguncha o'chirilgan; yoqish: {'war': _CHOSEN, 'breaking': _CHOSEN}
+# Foydalanuvchi tanlovi: faqat music/ papkasidagi o'z musiqasi ("Urush rekviyemi") - barcha istoriyalarga
+_CHOSEN = []
+MUSIC_TRACKS = {'war': _CHOSEN, 'breaking': _CHOSEN, 'politics': _CHOSEN, 'digest': _CHOSEN}
 _track_i = {}
 
 
@@ -347,12 +347,14 @@ def _track_audio(mood, seconds, out):
     """Mavzuga mos tayyor musiqadan bo'lak kesadi (navbatma-navbat). Bo'lmasa False."""
     import subprocess, base64, random
     lst = MUSIC_TRACKS.get(mood)
-    if not lst:
+    if lst is None:
         return False
     # music/ papkasiga yuklangan har qanday .mp3 (foydalanuvchining o'z musiqalari) ham qo'shiladi
     md = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music')
     if os.path.isdir(md):
         lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg'))] + list(lst)
+    if not lst:
+        return False
     i0 = _track_i.get(mood, random.randrange(len(lst)))
     for k in range(len(lst)):
         tr = lst[(i0 + k) % len(lst)]
@@ -383,7 +385,7 @@ def make_video(jpg, mood, seconds=9):
     d = tempfile.mkdtemp()
     img, aud, out = d + '/c.jpg', d + '/m.wav', d + '/v.mp4'
     open(img, 'wb').write(jpg)
-    if mood in MUSIC_TRACKS:
+    if mood in MUSIC_TRACKS and os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music')):
         seconds = 15
     if not _track_audio(mood, seconds + 1, aud):
         open(aud, 'wb').write(synth_music(mood, seconds + 1))
