@@ -337,7 +337,9 @@ _WAR_TRACKS = [
     {'url': _PX + '2024/10/23/audio_9f9a721527.mp3', 'start': 69},   # Sad strings
     {'url': _PX + '2025/04/02/audio_af2e460346.mp3', 'start': 1},    # The Last Post
 ]
-MUSIC_TRACKS = {}  # foydalanuvchi eshitib tasdiqlaguncha o'chirilgan; yoqish: {'war': _WAR_TRACKS, 'breaking': _WAR_TRACKS}
+# Foydalanuvchi eshitib tanladi: faqat The Last Post
+_CHOSEN = [_WAR_TRACKS[4]]
+MUSIC_TRACKS = {'war': _CHOSEN, 'breaking': _CHOSEN}
 _track_i = {}
 
 
@@ -350,7 +352,7 @@ def _track_audio(mood, seconds, out):
     # music/ papkasiga yuklangan har qanday .mp3 (foydalanuvchining o'z musiqalari) ham qo'shiladi
     md = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music')
     if os.path.isdir(md):
-        lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg'))] + lst
+        lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg'))] + list(lst)
     i0 = _track_i.get(mood, random.randrange(len(lst)))
     for k in range(len(lst)):
         tr = lst[(i0 + k) % len(lst)]
