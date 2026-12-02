@@ -321,6 +321,30 @@ def ai_rank(items):
   log(f'  Baholash ishlamadi ({e})')
   return None
 
+DUP_PROMPT = """Our news channel already posted these headlines today:
+%s
+
+New candidate headline: %s
+
+Is the candidate about the SAME news event as any headline above (even if worded differently, from another angle, or in another language/script)? A genuinely new development of the story (new attack, new decision, new casualties) is NOT the same.
+Return ONLY JSON: {"same": true} or {"same": false}"""
+
+def ai_is_dup(title, recent):
+ """AI: yangi xabar bugun chiqqan xabarlardan birining takrorimi (boshqacha so'z bilan bo'lsa ham)."""
+ if not ANTHROPIC_KEY or not recent:
+  return False
+ try:
+  lines = '\n'.join('- ' + r[:200] for r in recent)
+  body = json.dumps({'model': AI_MODEL, 'max_tokens': 50, 'messages': [{'role': 'user', 'content': DUP_PROMPT % (lines, title[:250])}]}).encode()
+  req = _ur.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+  with _ur.urlopen(req, timeout=40) as r:
+   out = json.loads(r.read())
+  text = ''.join(p.get('text', '') for p in out.get('content', []))
+  return bool(json.loads(text[text.index('{'):text.rindex('}') + 1]).get('same'))
+ except Exception as e:
+  log(f'  Takror tekshiruvi ishlamadi ({e})')
+  return False
+
 # Ertalab 8:00 va kechqurun 21:00 (Toshkent) — kunning 5 ta eng muhim yangiligi
 DIGEST_SLOTS = {21: ('pm', '🌙 Куннинг энг муҳим янгилиги (дайжести)')}  # ertalabki (8:00) o'chirilgan
 NUMS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣']
@@ -592,6 +616,10 @@ def run_once():
    st = _stems(loc['title'])
    if any(len(st & r) >= 4 and len(st & r) >= 0.5 * min(len(st), len(r)) for r in recent):
     log(f"Takror, o'tkazib yuborildi: {loc['title']}")
+    seen_list.append(item['id'])
+    continue
+   if ai_is_dup(loc['title'], [s.split('::', 2)[2] for s in seen_list if s.startswith('D::') and time.time() - int(s.split('::')[1]) < 20 * 3600][-30:]):
+    log(f"Takror (AI), o'tkazib yuborildi: {loc['title']}")
     seen_list.append(item['id'])
     continue
    if item.get('breaking'):
