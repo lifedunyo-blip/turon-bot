@@ -502,16 +502,23 @@ def _blur_fill(im, W, H):
 def _photo_card(data, title, label, H, ph, story):
     """Yangilikning asl rasmi ustiga sarlavha yozilgan kartochka (UzVideo uslubida)."""
     W = 1080
-    im = _open_img(data)
-    r = max(W / im.width, ph / im.height)
-    im = im.resize((max(W, int(im.width * r + 0.5)), max(ph, int(im.height * r + 0.5))), Image.LANCZOS)
+    src = _open_img(data)
+    # Rasm to'liq ramkaga sig'adi (chetlari kesilmaydi); bo'sh joy shu rasmning xira nusxasi bilan to'ldiriladi
+    from PIL import ImageFilter, ImageEnhance
+    r = max(W / src.width, ph / src.height)
+    im = src.resize((max(W, int(src.width * r) + 1), max(ph, int(src.height * r) + 1)))
     l, t = (im.width - W) // 2, (im.height - ph) // 2
-    im = im.crop((l, t, l + W, t + ph))
+    im = ImageEnhance.Brightness(im.crop((l, t, l + W, t + ph)).filter(ImageFilter.GaussianBlur(40))).enhance(0.55)
+    r = min(W / src.width, (ph - 170) / src.height)
+    fg = src.resize((int(src.width * r), int(src.height * r)), Image.LANCZOS)
+    fy = max(170, min(ph - fg.height, int(ph * 0.42 - fg.height / 2)))
+    im.paste(fg, ((W - fg.width) // 2, fy))
     img, d = C._canvas(W, H)
     img.paste(im, (0, 0))
     # rasm pastini to'q fonga silliq o'tkazish
     grad = Image.new('L', (1, H))
-    g0 = int(ph * 0.45)
+    g0 = max(int(ph * 0.45), fy + fg.height - 160)
+    g0 = min(g0, ph - 120)
     for y in range(H):
         grad.putpixel((0, y), 0 if y < g0 else min(255, int(255 * ((y - g0) / (ph - g0)) ** 1.3)) if y < ph else 255)
     dark = Image.new('RGB', (W, H), (12, 20, 56))
