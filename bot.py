@@ -202,8 +202,13 @@ def _cyrillize(item):
 
 _core_format_post = format_post
 
+_RIVALS = re.compile(r'[^.!?\n>]*(?:uz ?video|gorizont|горизонт|burchak|бурчак|aniq\.uz|аниқ\.уз|уз ?видео)[^.!?\n<]*[.!?]?[ \t]*', re.I)
+
 def _base_format_post(item):
- return _core_format_post(item).replace('Bu haqda ', 'Бу ҳақда ').replace(' xabar berdi.', ' хабар берди.')
+ txt = _core_format_post(item).replace('Bu haqda ', 'Бу ҳақда ').replace(' xabar berdi.', ' хабар берди.')
+ # Raqobatchi kanallar (UzVideo, Gorizont, Burchak, Aniq.uz) manba sifatida tilga olinmaydi
+ head, _, body = txt.partition('</b>')
+ return head + _ + _RIVALS.sub('', body) if _ else _RIVALS.sub('', txt)
 
 def format_post(item):
  item = cyrillize(add_flags(item))
@@ -229,7 +234,7 @@ def save_state(ids):
 
 import html as _html, time as _time, urllib.request as _ur
 
-SOURCE_NAMES.update({'UzVideo': 'UzVideo', 'Gorizont': 'Gorizont', 'RIA Novosti (video)': 'RIA Novosti', 'TASS (video)': 'TASS', 'RBK (video)': 'RBK', 'BBC Russian (video)': 'BBC', 'UNIAN (video)': 'UNIAN', 'TRT World (video)': 'TRT World', 'Anadolu Ajansi (video)': 'Anadolu Ajansi', 'France 24 (video)': 'France 24'})
+SOURCE_NAMES.update({'UzVideo': '', 'Gorizont': '', 'Burchak': '', 'Aniq.uz': '', 'RIA Novosti (video)': 'RIA Novosti', 'TASS (video)': 'TASS', 'RBK (video)': 'RBK', 'BBC Russian (video)': 'BBC', 'UNIAN (video)': 'UNIAN', 'TRT World (video)': 'TRT World', 'Anadolu Ajansi (video)': 'Anadolu Ajansi', 'France 24 (video)': 'France 24'})
 
 def parse_tg(data, feed):
  """Ochiq Telegram kanal sahifasidan (t.me/s/...) videoli xabarlar."""
