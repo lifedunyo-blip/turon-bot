@@ -339,7 +339,7 @@ _WAR_TRACKS = [
 ]
 # Foydalanuvchi eshitib tanladi: faqat The Last Post
 _CHOSEN = [_WAR_TRACKS[4]]
-MUSIC_TRACKS = {'war': _CHOSEN, 'breaking': _CHOSEN}
+MUSIC_TRACKS = {}  # foydalanuvchi tanlab aytguncha o'chirilgan; yoqish: {'war': _CHOSEN, 'breaking': _CHOSEN}
 _track_i = {}
 
 
