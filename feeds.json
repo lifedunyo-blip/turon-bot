@@ -1,43 +1,276 @@
 [
-{"name": "Urushlar (dunyo)", "url": "https://news.google.com/rss/search?q=war+OR+airstrike+OR+missile+OR+shelling+OR+ceasefire+OR+offensive+OR+insurgents+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "urush", "enabled": true, "all": true},
-{"name": "Urushlar (ru)", "url": "https://news.google.com/rss/search?q=%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0+OR+%D0%BE%D0%B1%D1%81%D1%82%D1%80%D0%B5%D0%BB+OR+%D0%B0%D0%B2%D0%B8%D0%B0%D1%83%D0%B4%D0%B0%D1%80+OR+%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B8%D1%80%D0%B8%D0%B5+OR+%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA%D0%B8+when:1d&hl=ru&gl=RU&ceid=RU:ru", "tag": "urush", "enabled": true, "all": true},
-{"name": "RIA Novosti", "url": "https://ria.ru/export/rss2/archive/index.xml", "tag": "rossiya", "enabled": true},
-{"name": "TASS", "url": "https://tass.ru/rss/v2.xml", "tag": "rossiya", "enabled": true},
-{"name": "Interfaks", "url": "https://news.google.com/rss/search?q=site:interfax.ru+when:1d&hl=ru&gl=RU&ceid=RU:ru", "tag": "rossiya", "enabled": true},
-{"name": "RBK", "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss", "tag": "rossiya", "enabled": true},
-{"name": "Kommersant", "url": "https://www.kommersant.ru/RSS/news.xml", "tag": "rossiya", "enabled": true},
-{"name": "Vedomosti", "url": "https://www.vedomosti.ru/rss/news", "tag": "rossiya", "enabled": true},
-{"name": "AP News", "url": "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
-{"name": "Reuters", "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
-{"name": "Bloomberg", "url": "https://feeds.bloomberg.com/politics/news.rss", "tag": "dunyo", "enabled": true},
-{"name": "CNN", "url": "https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
-{"name": "New York Times", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "tag": "dunyo", "enabled": true},
-{"name": "Washington Post", "url": "https://feeds.washingtonpost.com/rss/world", "tag": "dunyo", "enabled": true},
-{"name": "DW", "url": "https://rss.dw.com/xml/rss-en-world", "tag": "dunyo", "enabled": true},
-{"name": "France 24 (AFP)", "url": "https://www.france24.com/en/rss", "tag": "dunyo", "enabled": true},
-{"name": "Euronews", "url": "https://www.euronews.com/rss?level=theme&name=news", "tag": "dunyo", "enabled": true},
-{"name": "Financial Times", "url": "https://www.ft.com/world?format=rss", "tag": "dunyo", "enabled": true},
-{"name": "Anadolu Ajansi", "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel", "tag": "turkiya", "enabled": true},
-{"name": "TRT Haber", "url": "https://news.google.com/rss/search?q=site:trthaber.com+when:1d&hl=tr&gl=TR&ceid=TR:tr", "tag": "turkiya", "enabled": true},
-{"name": "Hurriyet", "url": "https://www.hurriyet.com.tr/rss/gundem", "tag": "turkiya", "enabled": true},
-{"name": "NTV Turkiye", "url": "https://www.ntv.com.tr/gundem.rss", "tag": "turkiya", "enabled": true},
-{"name": "FikratOnline", "url": "http://fikratonline.uz/feed/", "tag": "siyosat", "enabled": true, "all": true, "featured": true},
-{"name": "ISW", "url": "https://news.google.com/rss/search?q=site:understandingwar.org+when:3d&hl=en-US&gl=US&ceid=US:en", "tag": "dunyo", "enabled": true},
-{"name": "The War Zone", "url": "https://www.twz.com/feed", "tag": "dunyo", "enabled": true},
-{"name": "Kyiv Independent", "url": "https://kyivindependent.com/news-archive/rss/", "tag": "dunyo", "enabled": true},
-{"name": "Foreign Policy", "url": "https://foreignpolicy.com/feed", "tag": "siyosat", "enabled": true, "featured": true},
-{"name": "Kun.uz", "url": "https://kun.uz/news/rss", "tag": "ozbekiston", "enabled": true},
-{"name": "Gazeta.uz", "url": "https://news.google.com/rss/search?q=site:gazeta.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true},
-{"name": "Daryo.uz", "url": "https://daryo.uz/feed/", "tag": "ozbekiston", "enabled": true},
-{"name": "UzA", "url": "https://uza.uz/oz/rss", "tag": "ozbekiston", "enabled": true},
-{"name": "Qalampir.uz", "url": "https://news.google.com/rss/search?q=site:qalampir.uz+when:3d&hl=uz&gl=UZ&ceid=UZ:uz", "tag": "ozbekiston", "enabled": true},
-{"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "tag": "dunyo", "enabled": true},
-{"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "tag": "dunyo", "enabled": true},
-{"name": "The Diplomat", "url": "https://thediplomat.com/feed/", "tag": "siyosat", "enabled": true, "all": true},
-{"name": "RIA Novosti (video)", "url": "https://t.me/s/rian_ru", "tag": "rossiya", "type": "tg", "enabled": true},
-{"name": "TASS (video)", "url": "https://t.me/s/tass_agency", "tag": "rossiya", "type": "tg", "enabled": true},
-{"name": "RBK (video)", "url": "https://t.me/s/rbc_news", "tag": "rossiya", "type": "tg", "enabled": true},
-{"name": "UNIAN (video)", "url": "https://t.me/s/uniannet", "tag": "dunyo", "type": "tg", "enabled": true},
-{"name": "TRT World (video)", "url": "https://t.me/s/trtworld", "tag": "turkiya", "type": "tg", "enabled": true},
-{"name": "Anadolu Ajansi (video)", "url": "https://t.me/s/anadoluajansi", "tag": "turkiya", "type": "tg", "enabled": true}
+  {
+    "name": "Urushlar (dunyo)",
+    "url": "https://news.google.com/rss/search?q=war+OR+airstrike+OR+missile+OR+shelling+OR+ceasefire+OR+offensive+OR+insurgents+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "urush",
+    "enabled": true,
+    "all": true
+  },
+  {
+    "name": "Urushlar (ru)",
+    "url": "https://news.google.com/rss/search?q=%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0+OR+%D0%BE%D0%B1%D1%81%D1%82%D1%80%D0%B5%D0%BB+OR+%D0%B0%D0%B2%D0%B8%D0%B0%D1%83%D0%B4%D0%B0%D1%80+OR+%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B8%D1%80%D0%B8%D0%B5+OR+%D0%B1%D0%BE%D0%B5%D0%B2%D0%B8%D0%BA%D0%B8+when:1d&hl=ru&gl=RU&ceid=RU:ru",
+    "tag": "urush",
+    "enabled": true,
+    "all": true
+  },
+  {
+    "name": "RIA Novosti",
+    "url": "https://ria.ru/export/rss2/archive/index.xml",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "TASS",
+    "url": "https://tass.ru/rss/v2.xml",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "Interfaks",
+    "url": "https://news.google.com/rss/search?q=site:interfax.ru+when:1d&hl=ru&gl=RU&ceid=RU:ru",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "RBK",
+    "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "Kommersant",
+    "url": "https://www.kommersant.ru/RSS/news.xml",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "Vedomosti",
+    "url": "https://www.vedomosti.ru/rss/news",
+    "tag": "rossiya",
+    "enabled": true
+  },
+  {
+    "name": "AP News",
+    "url": "https://news.google.com/rss/search?q=site:apnews.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Reuters",
+    "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Bloomberg",
+    "url": "https://feeds.bloomberg.com/politics/news.rss",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "CNN",
+    "url": "https://news.google.com/rss/search?q=site:cnn.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "New York Times",
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Washington Post",
+    "url": "https://feeds.washingtonpost.com/rss/world",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "DW",
+    "url": "https://rss.dw.com/xml/rss-en-world",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "France 24 (AFP)",
+    "url": "https://www.france24.com/en/rss",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Euronews",
+    "url": "https://www.euronews.com/rss?level=theme&name=news",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Financial Times",
+    "url": "https://www.ft.com/world?format=rss",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Anadolu Ajansi",
+    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+    "tag": "turkiya",
+    "enabled": true
+  },
+  {
+    "name": "TRT Haber",
+    "url": "https://news.google.com/rss/search?q=site:trthaber.com+when:1d&hl=tr&gl=TR&ceid=TR:tr",
+    "tag": "turkiya",
+    "enabled": true
+  },
+  {
+    "name": "Hurriyet",
+    "url": "https://www.hurriyet.com.tr/rss/gundem",
+    "tag": "turkiya",
+    "enabled": true
+  },
+  {
+    "name": "NTV Turkiye",
+    "url": "https://www.ntv.com.tr/gundem.rss",
+    "tag": "turkiya",
+    "enabled": true
+  },
+  {
+    "name": "FikratOnline",
+    "url": "http://fikratonline.uz/feed/",
+    "tag": "siyosat",
+    "enabled": true,
+    "all": true,
+    "featured": true
+  },
+  {
+    "name": "ISW",
+    "url": "https://news.google.com/rss/search?q=site:understandingwar.org+when:3d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "The War Zone",
+    "url": "https://www.twz.com/feed",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Kyiv Independent",
+    "url": "https://kyivindependent.com/news-archive/rss/",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "Foreign Policy",
+    "url": "https://foreignpolicy.com/feed",
+    "tag": "siyosat",
+    "enabled": true,
+    "featured": true
+  },
+  {
+    "name": "Kun.uz",
+    "url": "https://kun.uz/news/rss",
+    "tag": "ozbekiston",
+    "enabled": true
+  },
+  {
+    "name": "Gazeta.uz",
+    "url": "https://news.google.com/rss/search?q=site:gazeta.uz+when:1d&hl=uz&gl=UZ&ceid=UZ:uz",
+    "tag": "ozbekiston",
+    "enabled": true
+  },
+  {
+    "name": "Daryo.uz",
+    "url": "https://daryo.uz/feed/",
+    "tag": "ozbekiston",
+    "enabled": true
+  },
+  {
+    "name": "UzA",
+    "url": "https://uza.uz/oz/rss",
+    "tag": "ozbekiston",
+    "enabled": true
+  },
+  {
+    "name": "Qalampir.uz",
+    "url": "https://news.google.com/rss/search?q=site:qalampir.uz+when:3d&hl=uz&gl=UZ&ceid=UZ:uz",
+    "tag": "ozbekiston",
+    "enabled": true
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/rss",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
+    "name": "The Diplomat",
+    "url": "https://thediplomat.com/feed/",
+    "tag": "siyosat",
+    "enabled": true,
+    "all": true
+  },
+  {
+    "name": "RIA Novosti (video)",
+    "url": "https://t.me/s/rian_ru",
+    "tag": "rossiya",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "TASS (video)",
+    "url": "https://t.me/s/tass_agency",
+    "tag": "rossiya",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "RBK (video)",
+    "url": "https://t.me/s/rbc_news",
+    "tag": "rossiya",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "UNIAN (video)",
+    "url": "https://t.me/s/uniannet",
+    "tag": "dunyo",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "TRT World (video)",
+    "url": "https://t.me/s/trtworld",
+    "tag": "turkiya",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "Anadolu Ajansi (video)",
+    "url": "https://t.me/s/anadoluajansi",
+    "tag": "turkiya",
+    "type": "tg",
+    "enabled": true
+  },
+  {
+    "name": "UzVideo",
+    "url": "https://t.me/s/uzvideo",
+    "tag": "dunyo",
+    "type": "tg",
+    "any": true,
+    "enabled": true
+  },
+  {
+    "name": "Gorizont",
+    "url": "https://t.me/s/gorizont_uz",
+    "tag": "dunyo",
+    "type": "tg",
+    "any": true,
+    "enabled": true
+  }
 ]
