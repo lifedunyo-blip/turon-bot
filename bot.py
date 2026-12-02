@@ -296,8 +296,8 @@ def _stems(title):
 RANK_PROMPT = """You are the chief editor of a popular Uzbek Telegram news channel (like UzVideo) about world events, politics, wars and military affairs.
 Rate each headline from 0 to 10 by how important and attention-grabbing (sensational) it is for a broad world-news audience:
 10 = major world event (war escalation, big attack, leaders' summit, coup, major sanctions, nuclear threats);
-7-9 = plane crashes and major accidents with deaths, big natural disasters (floods, storms, earthquakes, fires) with victims, mass protests and riots, deaths of world-famous people, new weapons or space/military technology tests, striking moments between world leaders (unusual gifts, sharp statements, viral moments);
-6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis; 0-2 = sports, culture, business, ordinary crime, routine weather, celebrity gossip, travel, history.
+7-9 = only the BIGGEST of these: plane crashes and major accidents with many deaths, big natural disasters (floods, storms, earthquakes, fires) with victims, new weapons or space/military technology tests, sharp statements or striking moments between world leaders;
+6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
 Headlines:
