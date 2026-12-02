@@ -293,10 +293,11 @@ def _stems(title):
  title = uz_fix(to_cyrillic(title or ''))  # lotin/kirill farqi takrorni yashirmasin
  return {w[:4] for w in _re.findall(r'\w{4,}', (title or '').lower()) if w not in _STOP}
 
-RANK_PROMPT = """You are the chief editor of a Telegram channel about world politics, wars and military affairs.
-Rate each headline from 0 to 10 by how important and attention-grabbing it is for a world-news audience:
+RANK_PROMPT = """You are the chief editor of a popular Uzbek Telegram news channel (like UzVideo) about world events, politics, wars and military affairs.
+Rate each headline from 0 to 10 by how important and attention-grabbing (sensational) it is for a broad world-news audience:
 10 = major world event (war escalation, big attack, leaders' summit, coup, major sanctions, nuclear threats);
-6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis; 0-2 = not politics/war/military (sports, culture, business, crime, weather, celebrity, travel, history).
+7-9 = plane crashes and major accidents with deaths, big natural disasters (floods, storms, earthquakes, fires) with victims, mass protests and riots, deaths of world-famous people, new weapons or space/military technology tests, striking moments between world leaders (unusual gifts, sharp statements, viral moments);
+6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis; 0-2 = sports, culture, business, ordinary crime, routine weather, celebrity gossip, travel, history.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
 Headlines:
