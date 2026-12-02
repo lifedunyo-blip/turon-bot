@@ -331,7 +331,6 @@ def synth_music(mood, seconds=10, sr=44100):
 # Tayyor musiqalar (Pixabay litsenziyasi: bepul, muallif ko'rsatilmaydi) + foydalanuvchining "Urush rekviyemi"
 _PX = 'https://cdn.pixabay.com/download/audio/'
 _WAR_TRACKS = [
-    {'file': 'music/urush_rekviyem.mp3', 'start': 0},   # foydalanuvchining o'z musiqasi
     {'url': _PX + '2023/09/24/audio_830474a472.mp3', 'start': 68},   # Requiem (alban_gogh)
     {'url': _PX + '2023/09/05/audio_39fe0ca158.mp3', 'start': 17},   # Requiem, xor bilan
     {'url': _PX + '2026/01/29/audio_5b3ab8c18c.mp3', 'start': 87},   # After war soundtrack
@@ -348,6 +347,10 @@ def _track_audio(mood, seconds, out):
     lst = MUSIC_TRACKS.get(mood)
     if not lst:
         return False
+    # music/ papkasiga yuklangan har qanday .mp3 (foydalanuvchining o'z musiqalari) ham qo'shiladi
+    md = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music')
+    if os.path.isdir(md):
+        lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg'))] + lst
     i0 = _track_i.get(mood, random.randrange(len(lst)))
     for k in range(len(lst)):
         tr = lst[(i0 + k) % len(lst)]
