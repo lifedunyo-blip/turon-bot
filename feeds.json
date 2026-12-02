@@ -272,5 +272,19 @@
     "type": "tg",
     "any": true,
     "enabled": true
+  },
+  {
+    "name": "Burchak",
+    "url": "https://t.me/s/Burchak",
+    "tag": "dunyo",
+    "type": "tg",
+    "any": true,
+    "enabled": true
+  },
+  {
+    "name": "Aniq.uz",
+    "url": "https://aniq.uz/yangiliklar/rss",
+    "tag": "dunyo",
+    "enabled": true
   }
 ]
