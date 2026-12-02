@@ -228,7 +228,7 @@ def save_state(ids):
 
 import html as _html, time as _time, urllib.request as _ur
 
-SOURCE_NAMES.update({'RIA Novosti (video)': 'RIA Novosti', 'TASS (video)': 'TASS', 'RBK (video)': 'RBK', 'BBC Russian (video)': 'BBC', 'UNIAN (video)': 'UNIAN', 'TRT World (video)': 'TRT World', 'Anadolu Ajansi (video)': 'Anadolu Ajansi', 'France 24 (video)': 'France 24'})
+SOURCE_NAMES.update({'UzVideo': 'UzVideo', 'Gorizont': 'Gorizont', 'RIA Novosti (video)': 'RIA Novosti', 'TASS (video)': 'TASS', 'RBK (video)': 'RBK', 'BBC Russian (video)': 'BBC', 'UNIAN (video)': 'UNIAN', 'TRT World (video)': 'TRT World', 'Anadolu Ajansi (video)': 'Anadolu Ajansi', 'France 24 (video)': 'France 24'})
 
 def parse_tg(data, feed):
  """Ochiq Telegram kanal sahifasidan (t.me/s/...) videoli xabarlar."""
@@ -238,6 +238,15 @@ def parse_tg(data, feed):
   m = _re.search(r'data-post="([^"]+)"', block)
   v = _re.search(r'<video src="([^"]+)"', block)
   t = _re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, _re.S)
+  ph = _re.search(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'", block)
+  if feed.get('any') and m and t and not v:
+   if _re.search(r'реклама|reklama|#ad\b|ҳамкорлик|hamkorlik', t.group(1), _re.I):
+    continue
+   text = _html.unescape(_re.sub(r'<[^>]+>', '', _re.sub(r'<br\s*/?>', '\n', t.group(1))))
+   lines = [l.strip() for l in text.split('\n') if l.strip() and not _re.search(r'подпис|obuna|обуна|subscribe|t\.me/|^@\w+$|👉|➡️', l, _re.I)]
+   if lines and len(' '.join(lines)) > 60:
+    items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': _html.unescape(ph.group(1)) if ph else None, 'video': None, 'source': feed['name'], 'tag': feed.get('tag', '')})
+   continue
   if not (m and v and t):
    continue
   text = _html.unescape(_re.sub(r'<[^>]+>', '', _re.sub(r'<br\s*/?>', '\n', t.group(1))))
