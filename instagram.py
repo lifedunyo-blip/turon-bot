@@ -337,7 +337,7 @@ _WAR_TRACKS = [
     {'url': _PX + '2024/10/23/audio_9f9a721527.mp3', 'start': 69},   # Sad strings
     {'url': _PX + '2025/04/02/audio_af2e460346.mp3', 'start': 1},    # The Last Post
 ]
-MUSIC_TRACKS = {'war': _WAR_TRACKS, 'breaking': _WAR_TRACKS}
+MUSIC_TRACKS = {}  # foydalanuvchi eshitib tasdiqlaguncha o'chirilgan; yoqish: {'war': _WAR_TRACKS, 'breaking': _WAR_TRACKS}
 _track_i = {}
 
 
