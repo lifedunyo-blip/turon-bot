@@ -352,7 +352,7 @@ def _track_audio(mood, seconds, out):
     # music/ papkasiga yuklangan har qanday .mp3 (foydalanuvchining o'z musiqalari) ham qo'shiladi
     md = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music')
     if os.path.isdir(md):
-        lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg'))] + list(lst)
+        lst = [{'file': 'music/' + f, 'start': 0} for f in sorted(os.listdir(md)) if f.lower().endswith(('.mp3', '.m4a', '.wav', '.ogg', '.b64'))] + list(lst)
     if not lst:
         return False
     i0 = _track_i.get(mood, random.randrange(len(lst)))
@@ -364,6 +364,8 @@ def _track_audio(mood, seconds, out):
                 if not os.path.exists(fp):
                     continue
                 data = open(fp, 'rb').read()
+                if fp.endswith('.b64'):
+                    data = base64.b64decode(data)
             else:
                 req = urllib.request.Request(tr['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'})
                 data = urllib.request.urlopen(req, timeout=60).read()
