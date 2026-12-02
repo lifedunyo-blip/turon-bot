@@ -289,6 +289,7 @@ _STOP = {'билан', 'бўйича', 'учун', 'ҳақида', 'қилди',
 
 def _stems(title):
  # Takrorni aniqlash uchun sarlavhadagi so'zlarning boshlanishi (4 harf)
+ title = uz_fix(to_cyrillic(title or ''))  # lotin/kirill farqi takrorni yashirmasin
  return {w[:4] for w in _re.findall(r'\w{4,}', (title or '').lower()) if w not in _STOP}
 
 RANK_PROMPT = """You are the chief editor of a Telegram channel about world politics, wars and military affairs.
