@@ -328,12 +328,60 @@ def synth_music(mood, seconds=10, sr=44100):
     return b.getvalue()
 
 
+# Tayyor musiqalar (Pixabay litsenziyasi: bepul, muallif ko'rsatilmaydi) + foydalanuvchining "Urush rekviyemi"
+_PX = 'https://cdn.pixabay.com/download/audio/'
+_WAR_TRACKS = [
+    {'file': 'music/urush_rekviyem.mp3', 'start': 0},   # foydalanuvchining o'z musiqasi
+    {'url': _PX + '2023/09/24/audio_830474a472.mp3', 'start': 68},   # Requiem (alban_gogh)
+    {'url': _PX + '2023/09/05/audio_39fe0ca158.mp3', 'start': 17},   # Requiem, xor bilan
+    {'url': _PX + '2026/01/29/audio_5b3ab8c18c.mp3', 'start': 87},   # After war soundtrack
+    {'url': _PX + '2024/10/23/audio_9f9a721527.mp3', 'start': 69},   # Sad strings
+    {'url': _PX + '2025/04/02/audio_af2e460346.mp3', 'start': 1},    # The Last Post
+]
+MUSIC_TRACKS = {'war': _WAR_TRACKS, 'breaking': _WAR_TRACKS}
+_track_i = {}
+
+
+def _track_audio(mood, seconds, out):
+    """Mavzuga mos tayyor musiqadan bo'lak kesadi (navbatma-navbat). Bo'lmasa False."""
+    import subprocess, base64, random
+    lst = MUSIC_TRACKS.get(mood)
+    if not lst:
+        return False
+    i0 = _track_i.get(mood, random.randrange(len(lst)))
+    for k in range(len(lst)):
+        tr = lst[(i0 + k) % len(lst)]
+        try:
+            if 'file' in tr:
+                fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), tr['file'])
+                if not os.path.exists(fp):
+                    continue
+                data = open(fp, 'rb').read()
+            else:
+                req = urllib.request.Request(tr['url'], headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pixabay.com/'})
+                data = urllib.request.urlopen(req, timeout=60).read()
+            src = out + '.src.mp3'
+            open(src, 'wb').write(data)
+            fo = max(0.5, seconds - 2)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(tr['start']), '-t', str(seconds), '-i', src,
+                            '-af', f'loudnorm=I=-22:TP=-3,afade=t=in:d=0.6,afade=t=out:st={fo}:d=2', '-ac', '2', '-ar', '44100', out],
+                           check=True, timeout=120)
+            _track_i[mood] = (i0 + k + 1) % len(lst)
+            return True
+        except Exception as e:
+            print(f'  Musiqa olinmadi ({tr.get("file") or tr.get("url")}): {e}')
+    return False
+
+
 def make_video(jpg, mood, seconds=9):
     import subprocess, tempfile
     d = tempfile.mkdtemp()
     img, aud, out = d + '/c.jpg', d + '/m.wav', d + '/v.mp4'
     open(img, 'wb').write(jpg)
-    open(aud, 'wb').write(synth_music(mood, seconds + 1))
+    if mood in MUSIC_TRACKS:
+        seconds = 15
+    if not _track_audio(mood, seconds + 1, aud):
+        open(aud, 'wb').write(synth_music(mood, seconds + 1))
     # Faqat yuqori qism sekin kattalashadi; pastdagi "Батафсил" tugmasi qimirlamaydi
     vf = ("[0:v]split[a][b];[a]scale=1080:1920,zoompan=z='1+0.00015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
           ":d=1:s=1080x1920:fps=30[z];[b]crop=1080:400:0:1520[f];[z][f]overlay=0:1520,format=yuv420p[v]")
