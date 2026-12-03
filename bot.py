@@ -304,7 +304,7 @@ Rate each headline from 0 to 10 by how important and attention-grabbing (sensati
 POLITICS IS THE TOP PRIORITY of this channel. Prefer the most important and most sensational political news.
 10 = major world political event (leaders' summit or talks, war escalation, big attack, major sanctions, nuclear threats, government collapse);
 8-9 = important and sensational politics and diplomacy: sharp statements or striking moments between world leaders, key decisions of presidents and governments, big diplomatic moves, major military developments;
-6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests;
+6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests; striking technology and science breakthroughs (new drones and drone swarms, world speed or tech records, NASA and space missions, breakthrough AI from big labs or agencies, major medical discoveries);
 3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = coups and coup attempts, sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
