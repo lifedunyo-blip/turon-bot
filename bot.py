@@ -331,7 +331,7 @@ def ai_rank(items):
   return None
 
 # Texnologiya va fan yangiliklari (kuniga 2-3 ta): dronlar, rekordlar, NASA/kosmos, AI, tibbiy kashfiyotlar
-TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla|scientist|учён|ученые|olimlar|олимлар|ilm-fan|илм-фан|илмий|ilmiy|scientific|telescope|телескоп|asteroid|астероид|геном|genome|DNA|ДНК)", _re.I)
+TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla|scientist|учён|ученые|olimlar|олимлар|ilm-fan|илм-фан|илмий|ilmiy|scientific|геном|genome|DNA|ДНК)", _re.I)
 _NOT_TECH = _re.compile(r"(kill|attack|war\b|урушда|убит|strike|shot down|погиб|атак|удар|сбит|hujum|halok|ҳалок|ҳужум|зарба|zarba|урилди|qurbon|қурбон)", _re.I)
 
 def is_tech(it):
