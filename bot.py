@@ -330,6 +330,14 @@ def ai_rank(items):
   log(f'  Baholash ishlamadi ({e})')
   return None
 
+# Texnologiya va fan yangiliklari (kuniga 2-3 ta): dronlar, rekordlar, NASA/kosmos, AI, tibbiy kashfiyotlar
+TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla)", _re.I)
+_NOT_TECH = _re.compile(r"(kill|attack|war\b|урушда|убит|strike|shot down|погиб|атак|удар|сбит|hujum|halok|ҳалок|ҳужум|зарба|zarba|урилди|qurbon|қурбон)", _re.I)
+
+def is_tech(it):
+ t = it.get('title', '')
+ return bool(TECH.search(t)) and not _NOT_TECH.search(t)
+
 DUP_PROMPT = """Our news channel already posted these headlines today:
 %s
 
@@ -597,6 +605,7 @@ def run_once():
  queue += [it for it in cands if it not in queue]
  # Claude eng muhim va shov-shuvli xabarlarni baholaydi (0-10)
  top = queue[:25]
+ top += [it for it in queue[25:] if is_tech(it)][:6]  # texnologiya xabarlari ham baholansin
  scores = ai_rank(top)
  if scores:
   for it, s in zip(top, scores):
@@ -605,6 +614,20 @@ def run_once():
   best = sorted([it for it in top if it['imp'] >= 6], key=lambda it: it['imp'], reverse=True)
   if best:
    queue = best
+ if not breaking_only:
+  # Kuniga 2-3 ta texnologiya/fan xabari: 11:00 va 16:00 dan keyin bittadan kafolatlanadi, ko'pi bilan 3 ta
+  _lt = time.gmtime(time.time() + 5 * 3600)
+  _day = time.strftime('%Y%m%d', _lt)
+  _tm = [s for s in seen_list if s.startswith('TECH::' + _day + '::')]
+  if len(_tm) >= 3:
+   queue = [it for it in queue if not is_tech(it)]
+  else:
+   _need = (len(_tm) == 0 and _lt.tm_hour >= 11) or (len(_tm) == 1 and _lt.tm_hour >= 16)
+   _gap = not _tm or time.time() - int(_tm[-1].rsplit('::', 1)[1]) > 3 * 3600
+   _techs = sorted([it for it in top if is_tech(it) and it.get('imp', 0) >= 5], key=lambda it: it['imp'], reverse=True)
+   if _need and _gap and _techs:
+    log(f"Texnologiya xabari navbati: {_techs[0]['title']}")
+    queue = [_techs[0]] + [it for it in queue if it is not _techs[0]]
  if breaking_only:
   queue = [it for it in queue if it.get('imp', 0) - (3 if it.get('featured') else 0) >= 9]
   if not queue:
@@ -758,6 +781,8 @@ def run_once():
   seen_list.append(item['id'])
   seen_list.append('T::' + loc['title'])
   seen_list.append('KIND::' + ('war' if WAR.search(item['title']) else 'pol'))
+  if is_tech(item) and not breaking_only:
+   seen_list.append(f"TECH::{time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))}::{int(time.time())}")
   seen_list.append(f"D::{int(time.time())}::{loc['title']}")
   recent.append(st)
   posted += 1
