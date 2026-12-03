@@ -304,7 +304,7 @@ Rate each headline from 0 to 10 by how important and attention-grabbing (sensati
 POLITICS IS THE TOP PRIORITY of this channel. Prefer the most important and most sensational political news.
 10 = major world political event (leaders' summit or talks, war escalation, big attack, major sanctions, nuclear threats, government collapse);
 8-9 = important and sensational politics and diplomacy: sharp statements or striking moments between world leaders, key decisions of presidents and governments, big diplomatic moves, major military developments;
-6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests; striking technology and science breakthroughs (new drones and drone swarms, world speed or tech records, NASA and space missions, breakthrough AI from big labs or agencies, major medical discoveries);
+6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests; striking technology and science breakthroughs (new drones and drone swarms, world speed or tech records, NASA and space missions, breakthrough AI from big labs or agencies, major medical and scientific discoveries) - only the most important and sensational ones;
 3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = coups and coup attempts, sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
@@ -331,7 +331,7 @@ def ai_rank(items):
   return None
 
 # Texnologiya va fan yangiliklari (kuniga 2-3 ta): dronlar, rekordlar, NASA/kosmos, AI, tibbiy kashfiyotlar
-TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla)", _re.I)
+TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla|scientist|учён|ученые|olimlar|олимлар|ilm-fan|илм-фан|илмий|ilmiy|scientific|telescope|телескоп|asteroid|астероид|геном|genome|DNA|ДНК)", _re.I)
 _NOT_TECH = _re.compile(r"(kill|attack|war\b|урушда|убит|strike|shot down|погиб|атак|удар|сбит|hujum|halok|ҳалок|ҳужум|зарба|zarba|урилди|qurbon|қурбон)", _re.I)
 
 def is_tech(it):
@@ -624,7 +624,7 @@ def run_once():
   else:
    _need = (len(_tm) == 0 and _lt.tm_hour >= 11) or (len(_tm) == 1 and _lt.tm_hour >= 16)
    _gap = not _tm or time.time() - int(_tm[-1].rsplit('::', 1)[1]) > 3 * 3600
-   _techs = sorted([it for it in top if is_tech(it) and it.get('imp', 0) >= 5], key=lambda it: it['imp'], reverse=True)
+   _techs = sorted([it for it in top if is_tech(it) and it.get('imp', 0) >= 6], key=lambda it: it['imp'], reverse=True)  # faqat eng muhim va shov-shuvlilari
    if _need and _gap and _techs:
     log(f"Texnologiya xabari navbati: {_techs[0]['title']}")
     queue = [_techs[0]] + [it for it in queue if it is not _techs[0]]
