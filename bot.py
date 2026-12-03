@@ -300,9 +300,11 @@ def _stems(title):
 
 RANK_PROMPT = """You are the chief editor of a popular Uzbek Telegram news channel (like UzVideo) about world events, politics, wars and military affairs.
 Rate each headline from 0 to 10 by how important and attention-grabbing (sensational) it is for a broad world-news audience:
-10 = major world event (war escalation, big attack, leaders' summit, coup, major sanctions, nuclear threats);
-7-9 = only the BIGGEST of these: plane crashes and major accidents with many deaths, big natural disasters (floods, storms, earthquakes, fires) with victims, new weapons or space/military technology tests, sharp statements or striking moments between world leaders;
-6-8 = significant political, diplomatic or military news; 3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
+POLITICS IS THE TOP PRIORITY of this channel. Prefer the most important and most sensational political news.
+10 = major world political event (leaders' summit or talks, war escalation, big attack, coup, major sanctions, nuclear threats, government collapse);
+8-9 = important and sensational politics and diplomacy: sharp statements or striking moments between world leaders, key decisions of presidents and governments, big diplomatic moves, major military developments;
+6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests;
+3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
 Headlines:
