@@ -1,10 +1,4 @@
 [
-"Al Jazeera::https://www.aljazeera.com/?t=1795699371",
-"New York Times::https://www.nytimes.com/2026/11/26/world/americas/nayib-bukele-salvador-haiti.html",
-"TechCrunch::https://techcrunch.com/?p=3192474",
-"The Verge::https://www.theverge.com/?p=1042620",
-"NASA::https://www.nasa.gov/?p=1067811",
-"BBC News::https://www.bbc.co.uk/news/articles/cmly7jve72r2o#0",
 "The Guardian::https://www.theguardian.com/world/2026/nov/25/hostages-freed-colombia-security-forces-storm-cartagena-supermarket",
 "Al Jazeera::https://www.aljazeera.com/?t=1795691921",
 "New York Times::https://www.nytimes.com/2026/11/26/world/americas/brazil-soldier-ukraine-war.html",
@@ -2998,5 +2992,11 @@
 "BRKC::1796415963",
 "BRKC::1796416620",
 "BRKC::1796417278",
-"BRKC::1796417937"
+"BRKC::1796417937",
+"BRKC::1796418600",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28386357",
+"T::АҚШ, НАТО, ЕИ, Украина ва Европанинг беш мамлакати Россия билан музокараларга тайёр",
+"KIND::pol",
+"D::1796418663::АҚШ, НАТО, ЕИ, Украина ва Европанинг беш мамлакати Россия билан музокараларга тайёр",
+"BRK::1796418663"
 ]
