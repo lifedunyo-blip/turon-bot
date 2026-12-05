@@ -1,11 +1,4 @@
 [
-"BBC News::https://www.bbc.co.uk/news/articles/ckn806qq760po#1",
-"The Guardian::https://www.theguardian.com/world/2026/nov/26/eu-leaders-braced-for-clashes-over-ukraine-aid-at-budget-talks",
-"Al Jazeera::https://www.aljazeera.com/?t=1795679747",
-"New York Times::https://www.nytimes.com/2026/11/25/world/africa/south-africa-ramaphosa-farmgate.html",
-"BBC News::https://www.bbc.co.uk/news/videos/cvze7yk7dy5lo#2",
-"The Guardian::https://www.theguardian.com/business/2026/nov/26/norse-atlantic-airways-suspends-all-flights-urgent-funding-plea",
-"Al Jazeera::https://www.aljazeera.com/?t=1795685277",
 "New York Times::https://www.nytimes.com/2026/11/25/world/asia/friendsgiving-thanksgiving-expats.html",
 "BBC News::https://www.bbc.co.uk/news/videos/c52e8ndplvemo#2",
 "The Guardian::https://www.theguardian.com/world/2026/nov/26/israel-officially-sanctions-torture-palestinian-prisoners-confessions-report",
@@ -2998,5 +2991,12 @@
 "BRKC::1796450057",
 "BRKC::1796450699",
 "BRKC::1796451341",
-"BRKC::1796451983"
+"BRKC::1796451983",
+"IGP::20261205::1796452199",
+"Kun.uz::https://kun.uz/news/2026/12/05/xitoy-orbitadan-turib-raketani-urib-tushirishga-uringan-reuters-manbalari-63620",
+"T::Xitoy orbitadan turib raketani urib tushirishga uringan - Reuters manbalari",
+"KIND::war",
+"TECH::20261205::1796452213",
+"D::1796452213::Xitoy orbitadan turib raketani urib tushirishga uringan - Reuters manbalari",
+"LAST::1796452213"
 ]
