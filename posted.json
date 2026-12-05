@@ -1,10 +1,4 @@
 [
-"The Guardian::https://www.theguardian.com/world/2026/nov/24/canada-sovereign-nation-us-relations-defence-pentagon-memo",
-"Al Jazeera::https://www.aljazeera.com/?t=1795694630",
-"New York Times::https://www.nytimes.com/2026/11/26/world/europe/pasolini-house-eviction-court.html",
-"TechCrunch::https://techcrunch.com/?p=3192361",
-"The Verge::https://www.theverge.com/?p=1042532",
-"NASA::https://www.nasa.gov/?p=1067960",
 "BBC News::https://www.bbc.co.uk/news/articles/cqvg2n4mzl1jo#1",
 "The Guardian::https://www.theguardian.com/us-news/2026/nov/26/brazil-china-react-to-new-trump-tariffs-threat",
 "Al Jazeera::https://www.aljazeera.com/?t=1795694945",
@@ -2998,5 +2992,11 @@
 "T::АҚШ F-16 жанговар самолёти Ҳормуз бўғози яқинида қулади",
 "KIND::war",
 "D::1796432703::АҚШ F-16 жанговар самолёти Ҳормуз бўғози яқинида қулади",
-"BRK::1796432703"
+"BRK::1796432703",
+"New York Times::https://www.nytimes.com/2026/12/04/world/europe/russia-sarov-nuclear.html",
+"Euronews::https://www.euronews.com/2026/12/04/eisenkot-promises-new-israel-government-next-week-without-netanyahu",
+"T::Айзенкот келгуси ҳафтада Нетаняҳусиз янги ҳукумат тузишни ваъда қилди",
+"KIND::pol",
+"D::1796434933::Айзенкот келгуси ҳафтада Нетаняҳусиз янги ҳукумат тузишни ваъда қилди",
+"LAST::1796434933"
 ]
