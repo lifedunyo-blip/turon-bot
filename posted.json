@@ -1,5 +1,4 @@
 [
-"New York Times::https://www.nytimes.com/2026/11/24/world/asia/indonesia-factory-fire-deaths-missing.html",
 "New York Times::https://www.nytimes.com/2026/11/24/world/asia/shanghai-party-leader-investigation-china-xi.html",
 "New York Times::https://www.nytimes.com/2026/11/24/world/middleeast/iran-singer-parastoo-ahmadi-flogging-lashes.html",
 "New York Times::https://www.nytimes.com/2026/11/24/business/stocks-sp500-huang-nvidia.html",
@@ -2998,5 +2997,6 @@
 "T::Украина Бош штаби: Россия 1 667 824 аскарини йўқотди",
 "KIND::war",
 "D::1796464815::Украина Бош штаби: Россия 1 667 824 аскарини йўқотди",
-"LAST::1796464815"
+"LAST::1796464815",
+"BRKC::1796465177"
 ]
