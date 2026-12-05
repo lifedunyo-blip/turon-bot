@@ -1,9 +1,4 @@
 [
-"New York Times::https://www.nytimes.com/2026/11/26/world/asia/japan-china-takaichi-snubbed.html",
-"TechCrunch::https://techcrunch.com/?p=3192422",
-"BBC News::https://www.bbc.co.uk/news/articles/ckm2mz3prq77o#1",
-"The Guardian::https://www.theguardian.com/world/2026/nov/26/japanese-journalist-yuki-imai-detained-in-russia-wife-pleads-his-release",
-"Al Jazeera::https://www.aljazeera.com/?t=1795690564",
 "New York Times::https://www.nytimes.com/2026/11/25/world/africa/maritius-stray-dogs.html",
 "TechCrunch::https://techcrunch.com/?p=3192352",
 "BBC News::https://www.bbc.co.uk/news/articles/cmde1zr0nlyro#1",
@@ -2998,5 +2993,10 @@
 "LAST::1796434933",
 "SVC::2026-12-05-kurs",
 "BRKC::1796436382",
-"BRKC::1796437028"
+"BRKC::1796437028",
+"RIA Novosti::https://ria.ru/20261205/tramp-2136280016.html",
+"T::Трамп Си Цзиньпиннинг G20 саммитига ташриф буюришини маълум қилди",
+"KIND::pol",
+"D::1796437361::Трамп Си Цзиньпиннинг G20 саммитига ташриф буюришини маълум қилди",
+"LAST::1796437361"
 ]
