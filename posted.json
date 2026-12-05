@@ -1,5 +1,4 @@
 [
-"New York Times::https://www.nytimes.com/2026/11/24/world/europe/norway-svalbard-arctic-last-coal-mine.html",
 "New York Times::https://www.nytimes.com/2026/11/24/world/europe/pope-francis-diary.html",
 "New York Times::https://www.nytimes.com/2026/11/24/world/europe/ukraine-russia-psyops-radio-izium.html",
 "New York Times::https://www.nytimes.com/2026/11/23/world/canada/nakuset-montreal.html",
@@ -2998,5 +2997,6 @@
 "T::Эстония Россия билан уч чегара пунктини ёпди, НАТО машқлар бошлади",
 "KIND::war",
 "D::1796467316::Эстония Россия билан уч чегара пунктини ёпди, НАТО машқлар бошлади",
-"LAST::1796467316"
+"LAST::1796467316",
+"BRKC::1796467799"
 ]
