@@ -1,9 +1,4 @@
 [
-"The Guardian::https://www.theguardian.com/uk-news/2026/nov/26/net-migration-to-uk-falls-to-lowest-level-since-1997-excluding-pandemic",
-"New York Times::https://www.nytimes.com/2026/11/24/arts/television/snl-france.html",
-"The Guardian::https://www.theguardian.com/politics/2026/nov/26/peter-mandelson-trump-adviser-meeting-lobbying-firm",
-"New York Times::https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html",
-"The Guardian::https://www.theguardian.com/media/2026/nov/26/huw-edwards-documentary-channel-4-crimes-conviction",
 "New York Times::https://www.nytimes.com/2026/11/24/world/middleeast/iraq-prime-minister-kurdistan-control.html",
 "The Guardian::https://www.theguardian.com/us-news/2026/nov/26/freight-trains-blocking-streets-disrupting-life",
 "New York Times::https://www.nytimes.com/2026/11/24/world/middleeast/saudi-skyscraper-houthi-strike.html",
@@ -2998,5 +2993,10 @@
 "BRKC::1796459908",
 "BRKC::1796460549",
 "BRKC::1796461191",
-"BRKC::1796461834"
+"BRKC::1796461834",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/05/1418257-nanesla-udar",
+"T::Россия Украинанинг ҳарбий-саноат мажмуи ва энергетикасига массив зарба берди",
+"KIND::war",
+"D::1796462287::Россия Украинанинг ҳарбий-саноат мажмуи ва энергетикасига массив зарба берди",
+"LAST::1796462287"
 ]
