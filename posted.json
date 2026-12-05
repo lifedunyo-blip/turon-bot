@@ -1,10 +1,4 @@
 [
-"Al Jazeera::https://www.aljazeera.com/?t=1795696202",
-"New York Times::https://www.nytimes.com/2026/11/26/world/middleeast/isis-attack-syria.html",
-"TechCrunch::https://techcrunch.com/?p=3192425",
-"The Verge::https://www.theverge.com/?p=1021917",
-"NASA::https://science.nasa.gov/earth/earth-observatory/georgias-pecan-belt/",
-"BBC News::https://www.bbc.co.uk/news/articles/crx209kwk4kzo#1",
 "The Guardian::https://www.theguardian.com/world/2026/nov/24/canada-sovereign-nation-us-relations-defence-pentagon-memo",
 "Al Jazeera::https://www.aljazeera.com/?t=1795694630",
 "New York Times::https://www.nytimes.com/2026/11/26/world/europe/pasolini-house-eviction-court.html",
@@ -2998,5 +2992,11 @@
 "T::Россия Бёрнем ва Макрон ўртасидаги сохта телефон суҳбатини тарқатмоқда",
 "KIND::pol",
 "D::1796432528::Россия Бёрнем ва Макрон ўртасидаги сохта телефон суҳбатини тарқатмоқда",
-"LAST::1796432528"
+"LAST::1796432528",
+"BRKC::1796432650",
+"Al Jazeera::https://www.aljazeera.com/?t=1796420557",
+"T::АҚШ F-16 жанговар самолёти Ҳормуз бўғози яқинида қулади",
+"KIND::war",
+"D::1796432703::АҚШ F-16 жанговар самолёти Ҳормуз бўғози яқинида қулади",
+"BRK::1796432703"
 ]
