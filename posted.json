@@ -1,9 +1,4 @@
 [
-"BBC News::https://www.bbc.co.uk/news/articles/cqy7rn30v314o#1",
-"The Guardian::https://www.theguardian.com/australia-news/2026/nov/26/aged-care-home-support-program-algorithm-tool-inquiry-report",
-"Al Jazeera::https://www.aljazeera.com/?t=1795671408",
-"New York Times::https://www.nytimes.com/2026/11/25/world/middleeast/road-fire-near-cairo-kills-dozens-after-petroleum-laden-truck-crashes.html",
-"TechCrunch::https://techcrunch.com/?p=3192058",
 "BBC News::https://www.bbc.co.uk/news/articles/cwg7l5ve251ko#1",
 "The Guardian::https://www.theguardian.com/world/live/2026/nov/26/eu-budget-summit-ukraine-russia-spain-serbia-elections-latest-news-updates",
 "Al Jazeera::https://www.aljazeera.com/?t=1795682126",
@@ -2998,5 +2993,10 @@
 "T::Ҳиндистон Россия билан алоқасини сақлаб, Европа билан муносабатларини кенгайтирмоқда",
 "KIND::pol",
 "D::1796445123::Ҳиндистон Россия билан алоқасини сақлаб, Европа билан муносабатларини кенгайтирмоқда",
-"BRK::1796445123"
+"BRK::1796445123",
+"Washington Post::https://www.washingtonpost.com/national-security/2026/12/04/us-military-jet-goes-down-near-iran-pilot-is-safely-rescued/",
+"T::АҚШ ҳарбий самолёти Эрон яқинида қулаб тушди, учувчи соғ-омон қутқарилди",
+"KIND::war",
+"D::1796447359::АҚШ ҳарбий самолёти Эрон яқинида қулаб тушди, учувчи соғ-омон қутқарилди",
+"LAST::1796447359"
 ]
