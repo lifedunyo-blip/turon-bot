@@ -1,10 +1,4 @@
 [
-"TechCrunch::https://techcrunch.com/?p=3191990",
-"BBC News::https://www.bbc.co.uk/news/articles/cwkgr38l2g9yo#1",
-"The Guardian::https://www.theguardian.com/australia-news/2026/nov/27/hugh-jackman-woodside-gas-project-wa-reef-murray-watt",
-"Al Jazeera::https://www.aljazeera.com/?t=1795614007",
-"New York Times::https://www.nytimes.com/2026/11/25/arts/television/gordon-ramsay-top-gear-revival.html",
-"TechCrunch::https://techcrunch.com/?p=3192124",
 "BBC News::https://www.bbc.co.uk/news/articles/cqy7rn30v314o#1",
 "The Guardian::https://www.theguardian.com/australia-news/2026/nov/26/aged-care-home-support-program-algorithm-tool-inquiry-report",
 "Al Jazeera::https://www.aljazeera.com/?t=1795671408",
@@ -2998,5 +2992,11 @@
 "T::Trampning aytishicha, Hormuz bo‘g‘ozi yaqinida halokatga uchragan F-16 uchuvchisining sog‘lig‘i yaxshi",
 "KIND::pol",
 "D::1796444948::Trampning aytishicha, Hormuz bo‘g‘ozi yaqinida halokatga uchragan F-16 uchuvchisining sog‘lig‘i yaxshi",
-"LAST::1796444948"
+"LAST::1796444948",
+"BRKC::1796445069",
+"Foreign Policy::https://foreignpolicy.com/?p=1248780",
+"T::Ҳиндистон Россия билан алоқасини сақлаб, Европа билан муносабатларини кенгайтирмоқда",
+"KIND::pol",
+"D::1796445123::Ҳиндистон Россия билан алоқасини сақлаб, Европа билан муносабатларини кенгайтирмоқда",
+"BRK::1796445123"
 ]
