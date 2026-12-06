@@ -1,10 +1,4 @@
 [
-"Euronews::https://www.euronews.com/2026/11/25/balkan-to-the-future-the-long-and-winding-road-to-brussels",
-"Euronews::https://www.euronews.com/2026/11/25/colombia-security-forces-storm-supermarket-where-hostages-are-being-held",
-"Euronews::https://www.euronews.com/video/2026/11/25/teachers-clash-with-police-during-nationwide-strike-over-education-cuts-in-chile",
-"Euronews::https://www.euronews.com/video/2026/11/25/latest-news-bulletin-november-25th-2026-morning",
-"Euronews::https://www.euronews.com/2026/11/25/china-sends-first-foreign-astronaut-to-its-space-station-as-pakistani-joins-shenzhou-24-cr",
-"Euronews::https://www.euronews.com/2026/11/25/north-korea-expels-swiss-diplomat-and-orders-berns-new-pyongyang-office-to-close",
 "Euronews::https://www.euronews.com/2026/11/24/at-least-24-injured-after-car-bomb-detonates-in-central-colombia",
 "Euronews::https://www.euronews.com/2026/11/24/indonesia-names-former-police-chief-as-treason-suspect-in-presidential-wiretapping-case",
 "Reuters::CBMi0wFBVV95cUxPdlRFQ2E5TGktOUVrZlJQQmwtNjFXVnpkbmFUSUhOcExIZEIzNTJRcWFSOURzYkpONlJIQkhBN1NaemtMQi1oYmhWdTJkYUhIRmIyYjE5bjdSSXRpeUJWU2NhSFN6WTZybFJiQS1QSXpyLXdpekxlZ3VMem10R0dtbWs1alpndTRCMTVpOVVoZnFOdkFhb3owcXJYeXBQU01lUmhUQi1oa3ptTGFkUVFlUnRWSWZGVkNjOWRoSVN2elNHZ1dUSFM5WHdJQVRPRjJvVWtz",
@@ -2998,5 +2992,11 @@
 "LAST::1796548781",
 "BRKC::1796549264",
 "BRKC::1796549919",
-"BRKC::1796550573"
+"BRKC::1796550573",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/06/1418361-rossiya-prizvala-nato",
+"Bloomberg::TPL04WT9NJLX00",
+"T::MI6 раҳбари: Россия Европада дезинформация кампаниясини кенгайтиришни режалаштирмоқда",
+"KIND::war",
+"D::1796551296::MI6 раҳбари: Россия Европада дезинформация кампаниясини кенгайтиришни режалаштирмоқда",
+"LAST::1796551296"
 ]
