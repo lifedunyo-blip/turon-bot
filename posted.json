@@ -1,9 +1,4 @@
 [
-"Euronews::https://www.euronews.com/2026/11/25/russian-strikes-kill-seven-in-ukraine-as-kyiv-hits-three-refineries",
-"Euronews::https://www.euronews.com/2026/11/25/haftar-visits-ankara-as-erdogan-prepares-first-libya-trip-in-15-years",
-"Euronews::https://www.euronews.com/video/2026/11/25/puerto-ricos-jennifer-barreto-becomes-first-married-woman-to-win-miss-universe",
-"Euronews::https://www.euronews.com/video/2026/11/25/latest-news-bulletin-november-25th-2026-midday",
-"Euronews::https://www.euronews.com/video/2026/11/25/trump-pardons-thanksgiving-turkeys-freedom-and-feathers",
 "Euronews::https://www.euronews.com/2026/11/25/us-tells-citizens-to-leave-iran-warns-hostilities-could-escalate-fast",
 "Euronews::https://www.euronews.com/video/2026/11/25/watch-beaver-supermoon-lights-up-skies-around-the-world",
 "Euronews::https://www.euronews.com/video/2026/11/25/protesters-rally-outside-european-parliament-against-pesticide-bill",
@@ -2998,5 +2993,10 @@
 "BRKC::1796546590",
 "BRKC::1796547243",
 "BRKC::1796547895",
-"BRKC::1796548548"
+"BRKC::1796548548",
+"Kommersant::https://www.kommersant.ru/doc/9164606",
+"T::Россия НАТО'ни Марказий ва Шарқий Европадан қўшинларни олиб чиқишга чақирди",
+"KIND::war",
+"D::1796548781::Россия НАТО'ни Марказий ва Шарқий Европадан қўшинларни олиб чиқишга чақирди",
+"LAST::1796548781"
 ]
