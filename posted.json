@@ -1,9 +1,4 @@
 [
-"CNN::https://www.cnn.com/style/article/francois-prost-gentlemens-club/index.html",
-"CNN::https://www.cnn.com/travel/article/airplane-mode-reasons-why/index.html",
-"CNN::https://www.cnn.com/travel/article/hippo-attack-avoid-survive-paul-templer/index.html",
-"CNN::https://www.cnn.com/travel/article/couple-turned-abandoned-japanese-home-into-guest-house/index.html",
-"CNN::https://www.cnn.com/travel/article/mongolia-reasons-to-visit-2023/index.html",
 "CNN::https://www.cnn.com/travel/article/china-beautiful-great-wall-sections-cmd/index.html",
 "CNN::https://www.cnn.com/specials/travel-newsletter",
 "CNN::https://www.cnn.com/2022/12/11/us/cnn-heroes-all-star-tribute-hero-of-the-year/index.html",
@@ -2998,5 +2993,10 @@
 "T::Эрон посдорлари: беш танкер ёнмоқда; Бейрутда Ҳизбуллоҳ норозилик намойишлари",
 "KIND::war",
 "D::1796524908::Эрон посдорлари: беш танкер ёнмоқда; Бейрутда Ҳизбуллоҳ норозилик намойишлари",
-"BRK::1796524908"
+"BRK::1796524908",
+"Euronews::https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum",
+"T::Эрон ташқи ишлар вазири Аракчи: Теҳрон музокаралар орқали урушни тугатишга тайёр",
+"KIND::war",
+"D::1796526305::Эрон ташқи ишлар вазири Аракчи: Теҳрон музокаралар орқали урушни тугатишга тайёр",
+"LAST::1796526305"
 ]
