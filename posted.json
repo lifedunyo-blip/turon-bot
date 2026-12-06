@@ -1,10 +1,4 @@
 [
-"Foreign Affairs::1135764",
-"Foreign Affairs::1135765",
-"Foreign Affairs::1135757",
-"Foreign Affairs::1135757",
-"Foreign Affairs::1135762",
-"Gazeta.uz::CBMiVkFVX3lxTE9iQUFWZlhLTU5MTHFuOUgwUkh0MTRkTW85R1pubHk2WU1DTjdObGpOc2VGektFQlM3OGI1RUFWYjdnMkZYWFRIX1VmTnB1TWJtLTQ3eGFB",
 "Foreign Affairs::1135782",
 "The Diplomat::https://thediplomat.com/2026/11/moroccos-royal-industrial-vision-a-global-strategic-opportunity/",
 "Kun.uz::https://kun.uz/news/2026/11/26/prezident-fargona-viloyatini-iqtisodiy-rivojlantirishning-ustuvor-vazifalarini-belgiladi-62429",
@@ -2998,5 +2992,11 @@
 "T::Аракчи: Эрон АҚШ ҳужумларига қарамай музокаралардан воз кечмайди",
 "KIND::war",
 "D::1796589062::Аракчи: Эрон АҚШ ҳужумларига қарамай музокаралардан воз кечмайди",
-"BRK::1796589062"
+"BRK::1796589062",
+"BRKC::1796592682",
+"Al Jazeera::https://www.aljazeera.com/?t=1796560091",
+"T::Eyzenkotning aytishicha, Isroil favqulodda hukumati Netanyaxuni hokimiyatdan ag'darib tashlagan",
+"KIND::pol",
+"D::1796592753::Eyzenkotning aytishicha, Isroil favqulodda hukumati Netanyaxuni hokimiyatdan ag'darib tashlagan",
+"BRK::1796592753"
 ]
