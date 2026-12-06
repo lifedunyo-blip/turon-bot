@@ -1,13 +1,4 @@
 [
-"Euronews::https://www.euronews.com/2026/11/26/europes-2-trillion-punch-up-welcome-to-the-brussels-fight-club",
-"Euronews::https://www.euronews.com/video/2026/11/26/king-tides-and-powerful-waves-destroy-pier-and-flood-homes-in-california",
-"Euronews::https://www.euronews.com/video/2026/11/26/latest-news-bulletin-november-26th-2026-morning",
-"Euronews::https://www.euronews.com/2026/11/26/north-koreas-kim-vows-to-build-more-nuclear-weapons-after-ignoring-trumps-overture",
-"Euronews::https://www.euronews.com/2026/11/26/indonesia-rescuers-race-to-find-13-miners-trapped-in-flooded-illegal-gold-mine",
-"Euronews::https://www.euronews.com/2026/11/26/moment-fuel-truck-fire-engulfs-traffic-on-cairo-highway",
-"Euronews::https://www.euronews.com/2026/11/25/wrongly-deported-salvadoran-arrives-in-spain-after-us-legal-battle",
-"Euronews::https://www.euronews.com/2026/11/25/at-least-30-killed-in-highway-fire-in-cairo-district",
-"Euronews::https://www.euronews.com/2026/11/25/europe-tonight-russia-reportedly-prepares-nuclear-satellite-launch",
 "Euronews::https://www.euronews.com/video/2026/11/25/greece-14000-march-in-athens-against-rising-living-costs",
 "Euronews::https://www.euronews.com/video/2026/11/25/pakistan-emergency-teams-search-for-survivors-beneath-collapsed-building",
 "Euronews::https://www.euronews.com/video/2026/11/25/latest-news-bulletin-november-25th-2026-evening",
@@ -2998,5 +2989,14 @@
 "BRKC::1796543965",
 "BRKC::1796544619",
 "BRKC::1796545272",
-"BRKC::1796545920"
+"BRKC::1796545920",
+"Euronews::https://www.euronews.com/2026/12/06/israel-says-its-forces-targeted-head-of-hamas-military-wing-in-gaza",
+"IGP::20261206::1796546286",
+"IGS::20261206::1796546302",
+"RIA Novosti::https://ria.ru/20261206/kitaj-2136473530.html",
+"T::АҚШда Хитой биринчи марта ракетани коинотдан ушлаш синовини ўтказгани айтилди",
+"KIND::war",
+"TECH::20261206::1796546348",
+"D::1796546348::АҚШда Хитой биринчи марта ракетани коинотдан ушлаш синовини ўтказгани айтилди",
+"LAST::1796546348"
 ]
