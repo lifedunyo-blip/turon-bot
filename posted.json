@@ -1,10 +1,4 @@
 [
-"DW::80048537",
-"CNN::https://www.cnn.com/2023/04/13/success/tax-filing-tips/index.html",
-"CNN::https://www.cnn.com/2023/04/14/economy/march-retail-sales/index.html",
-"CNN::https://www.cnn.com/2023/04/14/media/fox-news-dominion-hnk-intl/index.html",
-"CNN::https://www.cnn.com/2023/04/13/business/silicon-valley-bank-entrepreneurs-of-color-reaj/index.html",
-"CNN::https://www.cnn.com/2022/03/21/us/lake-powell-capacity-shrinking-drought-climate/index.html",
 "CNN::https://www.cnn.com/2022/03/22/world/air-pollution-2021-iqair-report-climate/index.html",
 "CNN::https://www.cnn.com/2022/03/20/us/solar-power-on-big-box-store-rooftops-climate/index.html",
 "CNN::https://www.cnn.com/style/article/blackpink-coachella-2023-hanboks-lotw/index.html",
@@ -2998,5 +2992,11 @@
 "BRKC::1796522174",
 "SVC::2026-12-06-kurs",
 "BRKC::1796522830",
-"BRKC::1796523486"
+"BRKC::1796523486",
+"Kyiv Independent::6b14a19c95618a006999a178",
+"T::Тверь вилоятидаги рус кимё заводига Украина ракета ва дроналари ҳужум қилгани хабар қилинмоқда",
+"KIND::war",
+"TECH::20261206::1796523831",
+"D::1796523831::Тверь вилоятидаги рус кимё заводига Украина ракета ва дроналари ҳужум қилгани хабар қилинмоқда",
+"LAST::1796523831"
 ]
