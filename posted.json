@@ -1,9 +1,4 @@
 [
-"Politico::https://www.politico.eu/?post_type=pro&p=9395823",
-"Politico::https://www.politico.eu/?post_type=sponsored-content&p=9332712",
-"Politico::https://www.politico.eu/?post_type=article&p=9395316",
-"Politico::https://www.politico.eu/?post_type=article&p=9380538",
-"Politico::https://www.politico.eu/?post_type=pro-free&p=9395967",
 "Politico::https://www.politico.eu/?post_type=pro&p=9395763",
 "Euronews::https://www.euronews.com/video/2026/11/26/latest-news-bulletin-november-26th-2026-evening",
 "Euronews::https://www.euronews.com/video/2026/11/26/hong-kong-mourns-victims-of-deadly-wang-fuk-court-fire-one-year-on",
@@ -2998,5 +2993,10 @@
 "BRKC::1796536476",
 "BRKC::1796537128",
 "BRKC::1796537780",
-"BRKC::1796538434"
+"BRKC::1796538434",
+"France 24 (AFP)::a76cff5e-f13a-11f1-ba34-95ed5bee4381",
+"T::Исроил: Ғазодаги зарбада Ҳамос ҳарбий раҳбари ўлдирилганини маълум қилди",
+"KIND::war",
+"D::1796538792::Исроил: Ғазодаги зарбада Ҳамос ҳарбий раҳбари ўлдирилганини маълум қилди",
+"LAST::1796538792"
 ]
