@@ -1,5 +1,4 @@
 [
-"CNN::https://www.cnn.com/2022/03/22/world/air-pollution-2021-iqair-report-climate/index.html",
 "CNN::https://www.cnn.com/2022/03/20/us/solar-power-on-big-box-store-rooftops-climate/index.html",
 "CNN::https://www.cnn.com/style/article/blackpink-coachella-2023-hanboks-lotw/index.html",
 "CNN::https://www.cnn.com/style/article/old-masters-da-vinci-egg-yolk-painting-scn/index.html",
@@ -2998,5 +2997,6 @@
 "KIND::war",
 "TECH::20261206::1796523831",
 "D::1796523831::Тверь вилоятидаги рус кимё заводига Украина ракета ва дроналари ҳужум қилгани хабар қилинмоқда",
-"LAST::1796523831"
+"LAST::1796523831",
+"BRKC::1796524194"
 ]
