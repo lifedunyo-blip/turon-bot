@@ -1,10 +1,4 @@
 [
-"RIA Novosti::https://ria.ru/20261127/moskva-2134305553.html",
-"RIA Novosti::https://ria.ru/20261127/vsu-2134303938.html",
-"RIA Novosti::https://ria.ru/20261127/lyulin-2134301300.html",
-"RIA Novosti::https://ria.ru/20261127/sammit-2134299872.html",
-"RIA Novosti::https://ria.ru/20261127/bpla-2134295907.html",
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28361579",
 "TASS::https://tass.ru/ekonomika/28361565",
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28361563",
 "TASS::https://tass.ru/ekonomika/28361559",
@@ -2998,5 +2992,11 @@
 "BRKC::1796682626",
 "BRKC::1796683277",
 "BRKC::1796683929",
-"BRKC::1796684586"
+"BRKC::1796684586",
+"BRKC::1796685237",
+"Kommersant::https://www.kommersant.ru/doc/9165646",
+"T::Моджтаба Хаменеи АҚШ билан ядровий дастур бўйича музокараларни тақиқлади",
+"KIND::war",
+"D::1796685299::Моджтаба Хаменеи АҚШ билан ядровий дастур бўйича музокараларни тақиқлади",
+"BRK::1796685299"
 ]
