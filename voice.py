@@ -136,9 +136,27 @@ def _vl(path, key, body=None, extra=None):
         raise RuntimeError(f'VoiceLab {e.code}: {e.read()[:300]!r}')
 
 
+AISHA_OPT = {'speed': float(os.environ.get('AISHA_SPEED', '1.1')), 'tag': os.environ.get('AISHA_TAG', ''),
+             'commas': os.environ.get('AISHA_COMMAS', '0') == '1'}
+
+
+def _aisha_prep(t):
+    # vergul oldidagi so'z cho'zilib o'qilmasin: vergullarni olib tashlaymiz (gap oxiridagi nuqtalar qoladi)
+    if not AISHA_OPT['commas']:
+        t = re.sub(r'\s*[,;:]\s*', ' ', t)
+        t = re.sub(r'\s*[«»"“”]\s*', ' ', t)
+        t = re.sub(r'\s+—\s+', ' ', t)
+    if AISHA_OPT['tag']:
+        t = AISHA_OPT['tag'] + ' ' + t
+    return re.sub(r'  +', ' ', t).strip()
+
+
 def _aisha_chunk(text, key):
     import urllib.request, uuid
-    st, ct, data = _vl('/v1/tts', key, {'text': text, 'language': 'uz', 'voice_id': AISHA_VOICE},
+    body = {'text': _aisha_prep(text), 'language': 'uz', 'voice_id': AISHA_VOICE}
+    if AISHA_OPT['speed'] and AISHA_OPT['speed'] != 1:
+        body['speed'] = AISHA_OPT['speed']
+    st, ct, data = _vl('/v1/tts', key, body,
                        {'Idempotency-Key': 'turon-' + uuid.uuid4().hex})
     if st == 200 and 'audio' in ct:
         return data
