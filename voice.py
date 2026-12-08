@@ -1,0 +1,320 @@
+"""Sardor (uz-UZ-SardorNeural) ovozi bilan Instagram Reels / istoriya videosi.
+
+Yangilik matnini o'zbekcha sun'iy ovoz o'qiydi, ekranda yangilik rasmi,
+pastda o'qilayotgan so'zlar (kirillda) chiqib boradi, orqada "Urush rekviyemi" past ovozda.
+"""
+import asyncio, base64, html, io, json, os, re, subprocess, tempfile, time
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+
+VOICE = 'uz-UZ-SardorNeural'
+W, H, FPS = 1080, 1920, 30
+LEAD = 0.4
+HERE = os.path.dirname(os.path.abspath(__file__))
+RED = (200, 16, 46)
+
+_FONTS = ['/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf',
+          '/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf',
+          '/usr/share/fonts/truetype/montserrat/Montserrat-Bold.ttf',
+          '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf',
+          '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
+
+
+def _font(size):
+    for p in _FONTS:
+        if os.path.exists(p):
+            f = ImageFont.truetype(p, size)
+            if '[wght]' in p:
+                try:
+                    f.set_variation_by_name('ExtraBold')
+                except Exception:
+                    pass
+            return f
+    return ImageFont.load_default()
+
+
+# ---------- kirill -> lotin (ovoz uchun) ----------
+_C2L = {'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ж': 'j', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+        'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'x', 'ц': 's',
+        'ч': 'ch', 'ш': 'sh', 'щ': 'sh', 'ъ': '’', 'ь': '', 'ы': 'i', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'ё': 'yo',
+        'ў': 'o‘', 'қ': 'q', 'ғ': 'g‘', 'ҳ': 'h'}
+_VOW = 'аеёиоуўэюяaeiou'
+
+
+def to_latin(s):
+    out = []
+    for i, ch in enumerate(s):
+        lo = ch.lower()
+        up = ch != lo
+        if lo == 'е':
+            prev = s[i - 1].lower() if i else ' '
+            r = 'ye' if (not prev.isalpha() or prev in _VOW or prev in 'ъь') else 'e'
+        elif lo in _C2L:
+            r = _C2L[lo]
+        else:
+            out.append(ch)
+            continue
+        if up and r:
+            nxt = s[i + 1] if i + 1 < len(s) else ''
+            r = r.upper() if (nxt.isupper() and len(r) > 1) else r[0].upper() + r[1:]
+        out.append(r)
+    return ''.join(out)
+
+
+_L2C_MAP = dict(zip('abdfghijklmnopqrstuvxyz', 'абдфгҳижклмнопқрстувхйз'))
+_L2C_PAIRS = {'sh': 'ш', 'ch': 'ч', 'yo': 'ё', 'yu': 'ю', 'ya': 'я', 'ye': 'е'}
+_AP = "'‘’ʻʼ`"
+
+
+def to_cyr(w):
+    out, i = [], 0
+    while i < len(w):
+        ch = w[i]; nxt = w[i + 1] if i + 1 < len(w) else ''; lc = ch.lower(); up = ch.isupper()
+        c = (lambda x: x.upper()) if up else (lambda x: x)
+        if lc in 'og' and nxt and nxt in _AP:
+            out.append(c({'o': 'ў', 'g': 'ғ'}[lc])); i += 2; continue
+        if (ch + nxt).lower() in _L2C_PAIRS:
+            out.append(c(_L2C_PAIRS[(ch + nxt).lower()])); i += 2; continue
+        if lc == 'e':
+            prev = w[i - 1] if i else ''
+            out.append(c('э' if (not prev.isalpha() or prev in 'aeiouAEIOU') else 'е')); i += 1; continue
+        if ch in _AP:
+            out.append('ъ' if i and w[i - 1].isalpha() else ''); i += 1; continue
+        out.append(c(_L2C_MAP[lc]) if lc in _L2C_MAP else ch); i += 1
+    return ''.join(out)
+
+
+_EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d\u2B00-\u2BFF\u20E3]')
+
+
+def speech_from_post(text, limit=650):
+    """Telegram post matnidan o'qiladigan matn (emoji, xeshteg, imzosiz)."""
+    t = re.sub(r'<[^>]+>', '', text or '')
+    t = html.unescape(t)
+    lines = []
+    for ln in t.split('\n'):
+        ln = _EMOJI.sub('', ln).strip()
+        if not ln or '@turon_new' in ln or ln.startswith('#') or 't.me/' in ln or ln.startswith('👆'):
+            continue
+        if re.match(r'^Бу ҳақда .* хабар берди', ln):
+            continue
+        if not re.search(r'[.!?…:]$', ln):
+            ln += '.'
+        lines.append(ln)
+    s = ' '.join(lines)
+    s = re.sub(r'\s+', ' ', s).strip()
+    if len(s) > limit:
+        cut = s[:limit]
+        k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+        s = cut[:k + 1] if k > 150 else cut
+    return s
+
+
+# ---------- ovoz ----------
+def tts(text_cyr):
+    import edge_tts
+    lat = to_latin(text_cyr)
+    async def go():
+        try:
+            c = edge_tts.Communicate(lat, VOICE, rate='+5%', boundary='WordBoundary')
+        except TypeError:
+            c = edge_tts.Communicate(lat, VOICE, rate='+5%')
+        audio, words = bytearray(), []
+        async for ch in c.stream():
+            if ch['type'] == 'audio':
+                audio += ch['data']
+            elif ch['type'] == 'WordBoundary':
+                s = ch['offset'] / 1e7
+                words.append([ch['text'], s, s + ch['duration'] / 1e7])
+        return bytes(audio), words
+    audio, words = asyncio.run(go())
+    if len(audio) < 5000:
+        raise RuntimeError('ovoz chiqmadi')
+    # so'zlarni asl kirill matn tinish belgilari bilan moslash
+    toks = [t for t in lat.split() if re.sub(r'[^\w]', '', t)]
+    j = 0
+    for w in words:
+        disp = to_cyr(w[0])
+        if j < len(toks) and re.sub(r'[^\w]', '', toks[j]).lower().startswith(re.sub(r'[^\w]', '', w[0]).lower()[:3]):
+            if toks[j][-1] in '.,!?:;':
+                disp += toks[j][-1]
+            j += 1
+        w[0] = disp
+    return audio, words
+
+
+def _music(seconds, out):
+    md = os.path.join(HERE, 'music')
+    for f in sorted(os.listdir(md)) if os.path.isdir(md) else []:
+        fp = os.path.join(md, f)
+        data = open(fp, 'rb').read()
+        if f.endswith('.b64'):
+            data = base64.b64decode(data)
+        open(out, 'wb').write(data)
+        return True
+    return False
+
+
+# ---------- rasm ----------
+def _wrap(d, text, f, maxw):
+    lines, line = [], ''
+    for w in text.split():
+        t = (line + ' ' + w).strip()
+        if d.textlength(t, font=f) > maxw and line:
+            lines.append(line); line = w
+        else:
+            line = t
+    if line:
+        lines.append(line)
+    return lines
+
+
+def _chunks(words):
+    ch, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= 4 or w[0][-1:] in '.!?' or (w[0][-1:] in ',:;' and len(cur) >= 2):
+            ch.append(cur); cur = []
+    if cur:
+        ch.append(cur)
+    return ch
+
+
+def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True):
+    """1080x1920 video: yangilik rasmi + sarlavha + ovozga mos yozuv + musiqa."""
+    d0 = tempfile.mkdtemp()
+    vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
+    open(vo, 'wb').write(audio)
+    words = [[w[0], w[1] + LEAD, w[2] + LEAD] for w in words]
+    dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vo]))
+    total = LEAD + dur + 1.0
+
+    CW, CH, CX, CY = 1000, 562, 40, 470
+    big = None
+    if full_jpg:
+        base = Image.open(io.BytesIO(full_jpg)).convert('RGB').resize((W, H))
+        bg = base
+    elif img_data:
+        im = Image.open(io.BytesIO(img_data)).convert('RGB')
+        s = max(W / im.width, H / im.height)
+        bg = im.resize((int(im.width * s) + 1, int(im.height * s) + 1)).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(40))
+        bg = ImageEnhance.Brightness(bg).enhance(0.35)
+        r = CW / CH
+        if im.width / im.height > r:  # keng rasm: balandlikka moslab kesamiz
+            nh = im.height; nw = int(nh * r)
+            im = im.crop(((im.width - nw) // 2, 0, (im.width - nw) // 2 + nw, nh))
+        else:
+            nw = im.width; nh = int(nw / r)
+            im = im.crop((0, max(0, (im.height - nh) // 3), nw, max(0, (im.height - nh) // 3) + nh))
+        big = im.resize((int(CW * 1.25), int(CH * 1.25)), Image.LANCZOS)
+    else:
+        bg = Image.new('RGB', (W, H), (12, 20, 56))
+    mask = Image.new('L', (CW, CH), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, CW, CH), 28, fill=255)
+
+    fS, fT, fB, fL = _font(60), _font(34), _font(36), _font(56)
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    if not full_jpg:
+        d.text((60, 110), 'TURON', font=fL, fill=(255, 255, 255))
+        lab = (label or 'ЯНГИЛИК').lstrip('#').replace('_', ' ')
+        pw = d.textlength(lab, font=fT) + 50
+        d.rounded_rectangle((W - 60 - pw, 112, W - 60, 172), 30, fill=RED)
+        d.text((W - 60 - pw / 2, 142), lab, font=fT, fill='white', anchor='mm')
+        top, bot = 215, (CY - 25) if big else 900
+        size = 64
+        while size > 38:
+            fH = _font(size)
+            lines = _wrap(d, head, fH, W - 110)
+            if len(lines) * size * 1.22 <= bot - top:
+                break
+            size -= 4
+        lines = lines[:4]
+        y = top + (bot - top - len(lines) * size * 1.22) / 2
+        for ln in lines:
+            d.text((W / 2, y), ln, font=fH, fill='white', anchor='ma', stroke_width=2, stroke_fill=(0, 0, 0))
+            y += size * 1.22
+        txt = 'Батафсил: Telegram @turon_new'
+        pw = d.textlength(txt, font=fB) + 70
+        d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=RED)
+        d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
+    static = L
+    chunks = _chunks(words) if caption else []
+
+    def frame(t):
+        if full_jpg:
+            z = 1 + 0.004 * t
+            ww, hh = W / z, H / z
+            fr = bg.resize((W, H), Image.BILINEAR, box=((W - ww) / 2, (H - hh) / 2, (W + ww) / 2, (H + hh) / 2))
+        else:
+            fr = bg.copy()
+        if big is not None:
+            z = min(1 + 0.008 * t, 1.25)
+            ww, hh = big.width / z, big.height / z
+            box = ((big.width - ww) / 2, (big.height - hh) / 2, (big.width + ww) / 2, (big.height + hh) / 2)
+            fr.paste(big.resize((CW, CH), Image.BILINEAR, box=box), (CX, CY), mask)
+        fr.paste(static, (0, 0), static)
+        c = next((c for c in chunks if c[0][1] - 0.05 <= t <= c[-1][2] + 0.5), None)
+        if c:
+            dd = ImageDraw.Draw(fr)
+            lines, line, lw = [], [], 0
+            for w in c:
+                ww_ = dd.textlength(w[0] + ' ', font=fS)
+                if lw + ww_ > W - 100 and line:
+                    lines.append(line); line, lw = [], 0
+                line.append(w); lw += ww_
+            lines.append(line)
+            y = (1170 if big is not None else 1150) if len(lines) > 1 else (1220 if big is not None else 1200)
+            for ln in lines:
+                tw = sum(dd.textlength(w[0] + ' ', font=fS) for w in ln) - dd.textlength(' ', font=fS)
+                x = (W - tw) / 2
+                for w in ln:
+                    col = (255, 214, 0) if w[1] <= t <= w[2] + 0.05 else (255, 255, 255)
+                    dd.text((x, y), w[0], font=fS, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
+                    x += dd.textlength(w[0] + ' ', font=fS)
+                y += 82
+        return fr
+
+    has_m = _music(total, mu)
+    ms = int(LEAD * 1000)
+    fc = f"[1:a]adelay={ms}|{ms},loudnorm=I=-16:TP=-1.5,apad[v]"
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-i', vo]
+    if has_m:
+        cmd += ['-stream_loop', '-1', '-i', mu]
+        fc += f";[2:a]loudnorm=I=-32:TP=-8,afade=t=in:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]"
+    else:
+        fc += ';[v]anull[a]'
+    cmd += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast',
+            '-crf', '22', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        for k in range(int(total * FPS)):
+            p.stdin.write(frame(k / FPS).tobytes())
+    finally:
+        p.stdin.close()
+        p.wait(timeout=300)
+    if p.returncode:
+        raise RuntimeError('ffmpeg xato')
+    return open(out, 'rb').read()
+
+
+def news_video(post_text, head, label, img_data=None):
+    speech = speech_from_post(post_text)
+    if label and label.startswith('#'):
+        speech = 'Tezkor xabar. ' + speech if not speech.lower().startswith('тезкор') else speech
+    audio, words = tts(speech)
+    return render(audio, words, head, label, img_data=img_data)
+
+
+def digest_video(items, card_jpg):
+    parts = ['Kunning eng muhim yangiliklari.']
+    nums = ['Birinchi', 'Ikkinchi', 'Uchinchi', 'To‘rtinchi', 'Beshinchi']
+    for i, x in enumerate(items[:5]):
+        x = _EMOJI.sub('', x).strip()
+        x = re.sub(r'^[\W\d]+', '', x).strip()
+        if not re.search(r'[.!?]$', x):
+            x += '.'
+        parts.append(f'{nums[i]}. {x}')
+    parts.append('Turon bilan xabardor bo‘ling.')
+    audio, words = tts(' '.join(parts))
+    return render(audio, words, '', '', full_jpg=card_jpg, caption=False)
