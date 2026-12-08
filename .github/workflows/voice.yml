@@ -1,0 +1,19 @@
+name: voice
+on:
+  workflow_dispatch:
+  push:
+    paths: ['voice/job.json']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts
+      - run: python3 voice/make.py
+      - name: upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ig-media out/* --clobber -R ${{ github.repository }}
