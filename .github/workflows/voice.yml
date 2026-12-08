@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat >/dev/null
       - run: pip install edge-tts pillow
       - run: python3 voice/make.py
         env:
