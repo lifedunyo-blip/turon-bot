@@ -434,11 +434,7 @@ def maybe_digest(token, chat, seen_list):
        log('  Dayjest ovozli Reels: joylandi')
       except Exception as e:
        log(f'  Dayjest Reels xato: {e}')
-      if YT.enabled():
-       try:
-        log(f"  Dayjest YouTube Shorts: joylandi ({YT.upload(vm, 'Куннинг энг муҳим янгиликлари', IG.caption_from(text))})")
-       except Exception as e:
-        log(f'  Dayjest YouTube xato: {e}')
+      # Dayjest YouTube'ga chiqmaydi (foydalanuvchi so'rovi)
       IG.post_story_mp4(vm)
      else:
       try:
