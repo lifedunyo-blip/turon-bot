@@ -877,6 +877,8 @@ def _sync_state():
  (rebase to'qnashuvi va 'detached HEAD' holatida qolib ketmaslik uchun)."""
  try:
   mine = STATE_FILE.read_text(encoding='utf-8')
+  _uf = STATE_FILE.parent / 'voice_usage.json'
+  mine_u = _uf.read_text(encoding='utf-8') if _uf.exists() else None
   _git('rebase', '--abort')
   _git('merge', '--abort')
   f = _git('fetch', '-q', 'origin', 'main')
@@ -885,6 +887,9 @@ def _sync_state():
   _git('checkout', '-q', '-B', 'main', 'origin/main', '--force')
   STATE_FILE.write_text(mine, encoding='utf-8')
   _git('add', 'posted.json')
+  if mine_u:
+   _uf.write_text(mine_u, encoding='utf-8')
+   _git('add', 'voice_usage.json')
   if _git('diff', '--cached', '--quiet').returncode != 0:
    _git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m', 'posted.json yangilandi')
    p = _git('push', '-q', 'origin', 'HEAD:main')
