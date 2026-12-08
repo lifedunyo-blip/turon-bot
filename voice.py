@@ -40,8 +40,8 @@ _C2L = {'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ж': 'j', 'з': 
 _VOW = 'аеёиоуўэюяaeiou'
 
 
-def to_latin(s):
-    out = []
+def to_latin_map(s):
+    out, pos = [], []
     for i, ch in enumerate(s):
         lo = ch.lower()
         up = ch != lo
@@ -51,13 +51,18 @@ def to_latin(s):
         elif lo in _C2L:
             r = _C2L[lo]
         else:
-            out.append(ch)
-            continue
+            r = ch
+            up = False
         if up and r:
             nxt = s[i + 1] if i + 1 < len(s) else ''
             r = r.upper() if (nxt.isupper() and len(r) > 1) else r[0].upper() + r[1:]
         out.append(r)
-    return ''.join(out)
+        pos += [i] * len(r)
+    return ''.join(out), pos
+
+
+def to_latin(s):
+    return to_latin_map(s)[0]
 
 
 _L2C_MAP = dict(zip('abdfghijklmnopqrstuvxyz', 'абдфгҳижклмнопқрстувхйз'))
@@ -112,7 +117,7 @@ def speech_from_post(text, limit=650):
 # ---------- ovoz ----------
 def tts(text_cyr):
     import edge_tts
-    lat = to_latin(text_cyr)
+    lat, pos = to_latin_map(text_cyr)
     async def go():
         try:
             c = edge_tts.Communicate(lat, VOICE, rate='+5%', boundary='WordBoundary')
@@ -129,16 +134,19 @@ def tts(text_cyr):
     audio, words = asyncio.run(go())
     if len(audio) < 5000:
         raise RuntimeError('ovoz chiqmadi')
-    # so'zlarni asl kirill matn tinish belgilari bilan moslash
-    toks = [t for t in lat.split() if re.sub(r'[^\w]', '', t)]
-    j = 0
+    # har bir so'z ekranda asl matndagi ko'rinishida (kirill yoki lotin) chiqadi
+    low, cur = lat.lower(), 0
     for w in words:
-        disp = to_cyr(w[0])
-        if j < len(toks) and re.sub(r'[^\w]', '', toks[j]).lower().startswith(re.sub(r'[^\w]', '', w[0]).lower()[:3]):
-            if toks[j][-1] in '.,!?:;':
-                disp += toks[j][-1]
-            j += 1
-        w[0] = disp
+        k = low.find(w[0].lower(), cur)
+        if k < 0 or k - cur > 40 or not w[0]:
+            w[0] = to_cyr(w[0])
+            continue
+        e = k + len(w[0])
+        a, b = pos[k], pos[e - 1] + 1
+        while b < len(text_cyr) and text_cyr[b] in '.,!?:;»"':
+            b += 1
+        w[0] = text_cyr[a:b].strip()
+        cur = e
     return audio, words
 
 
