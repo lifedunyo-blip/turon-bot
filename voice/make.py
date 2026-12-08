@@ -1,9 +1,27 @@
 import json, asyncio, os, urllib.request
-import edge_tts
+import sys
 
 j = json.load(open('voice/job.json', encoding='utf-8'))
 os.makedirs('out', exist_ok=True)
 n = j['name']
+
+if j.get('engine') == 'aisha':
+    sys.path.insert(0, os.getcwd())
+    import voice as VO
+    key = os.environ.get('AISHA_API_KEY', '').strip()
+    print('AISHA key bor:', bool(key))
+    audio, words = VO.tts_aisha(j['text'], key)
+    open(f'out/{n}.mp3', 'wb').write(audio)
+    img = None
+    if j.get('images'):
+        r = urllib.request.Request(j['images'][0], headers={'User-Agent': 'Mozilla/5.0'})
+        img = urllib.request.urlopen(r, timeout=30).read()
+    mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True))
+    open(f'out/{n}.mp4', 'wb').write(mp4)
+    print(os.listdir('out'))
+    sys.exit(0)
+
+import edge_tts
 
 async def go():
     kw = dict(rate=j.get('rate', '+0%'))
