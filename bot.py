@@ -2,6 +2,7 @@ from core import *
 import instagram as IG
 import voice as VO
 import youtube as YT
+import stockimg as SI
 import random
 
 SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
@@ -697,6 +698,22 @@ def run_once():
    log('\n----- POST -----\n[media] ' + str(item.get('video') or item.get('image')) + '\n' + text)
   else:
    try:
+    # Yangilikda rasm/video bo'lmasa: mavzuga mos erkin rasm (Wikimedia Commons, muallifi ko'rsatiladi)
+    if not item.get('video') and not item.get('image'):
+     _u = None
+     try:
+      _u = None if 'news.google.com' in item['link'] else og_image(item['link'])
+     except Exception:
+      pass
+     if _u:
+      item['image'] = _u
+     else:
+      _st = SI.find(item['title'], item.get('summary', ''), ANTHROPIC_KEY, AI_MODEL, log)
+      if _st:
+       item['image'] = _st['url']
+       _cr = '\n\n📷 <i>' + _html.escape(_st['credit']) + '</i>'
+       if len(text) + len(_cr) <= CAPTION_LIMIT:
+        text = text.replace('\n\n' + SIGNATURE, _cr + '\n\n' + SIGNATURE, 1) if SIGNATURE in text else text + _cr
     send_post(token, chat, item, text)
     log(f"Joylandi: {item['title']}")
     if IG.enabled():
@@ -847,7 +864,7 @@ def _git(*a):
 def _code_sig():
  import hashlib
  h = hashlib.md5()
- for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py', 'youtube.py'):
+ for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py', 'youtube.py', 'stockimg.py'):
   try:
    h.update(open(f, 'rb').read())
   except Exception:
