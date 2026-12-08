@@ -28,9 +28,9 @@ jobs:
 
       - name: Kutubxonalar (rasm uchun)
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow edge-tts
           sudo apt-get update -qq || true
-          sudo apt-get install -y -qq --no-install-recommends fonts-dejavu-core fonts-dejavu-extra ffmpeg || true
+          sudo apt-get install -y -qq --no-install-recommends fonts-dejavu-core fonts-dejavu-extra fonts-montserrat ffmpeg || true
           ffmpeg -version | head -1 || echo "ffmpeg YO'Q"
 
       - name: Yangiliklarni joylash
