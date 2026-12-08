@@ -10,14 +10,16 @@ if j.get('engine') == 'aisha':
     import voice as VO
     key = os.environ.get('AISHA_API_KEY', '').strip()
     print('AISHA key bor:', bool(key))
-    audio, words = VO.tts_aisha(j['text'], key)
-    open(f'out/{n}.mp3', 'wb').write(audio)
     img = None
     if j.get('images'):
         r = urllib.request.Request(j['images'][0], headers={'User-Agent': 'Mozilla/5.0'})
         img = urllib.request.urlopen(r, timeout=30).read()
-    mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True))
-    open(f'out/{n}.mp4', 'wb').write(mp4)
+    for v in j.get('variants') or [{'suffix': '', 'opt': {}}]:
+        VO.AISHA_OPT.update(v.get('opt', {}))
+        audio, words = VO.tts_aisha(j['text'], key)
+        m = n + ('_' + v['suffix'] if v.get('suffix') else '')
+        mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True))
+        open(f'out/{m}.mp4', 'wb').write(mp4)
     print(os.listdir('out'))
     sys.exit(0)
 
