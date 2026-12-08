@@ -1,4 +1,4 @@
-"""Sardor (uz-UZ-SardorNeural) ovozi bilan Instagram Reels / istoriya videosi.
+"""O'z ovozi (Aisha, AISHA_API_KEY bo'lsa) yoki Sardor (uz-UZ-SardorNeural) ovozi bilan Instagram Reels / istoriya videosi.
 
 Yangilik matnini o'zbekcha sun'iy ovoz o'qiydi, ekranda yangilik rasmi,
 pastda o'qilayotgan so'zlar (kirillda) chiqib boradi, orqada "Urush rekviyemi" past ovozda.
@@ -114,8 +114,109 @@ def speech_from_post(text, limit=650):
     return s
 
 
-# ---------- ovoz ----------
+# ---------- ovoz: Aisha (o'z ovozi) ----------
+AISHA_BASE = 'https://back.aisha.group'
+AISHA_VOICE = os.environ.get('AISHA_VOICE_ID', 'voice_BGSOSe7mhfD4JhoJbWaz-FWO')
+LAST_ENGINE = ['']
+
+
+def _aisha_req(path, fields=None, key=None):
+    import urllib.request, uuid
+    if fields is None:
+        req = urllib.request.Request(AISHA_BASE + path, headers={'X-Api-Key': key})
+    else:
+        b = uuid.uuid4().hex
+        body = b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+                        for k, v in fields.items()) + f'--{b}--\r\n'.encode()
+        req = urllib.request.Request(AISHA_BASE + path, data=body, method='POST', headers={
+            'X-Api-Key': key, 'Content-Type': f'multipart/form-data; boundary={b}', 'Accept-Language': 'uz'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def _aisha_chunk(text, key):
+    import urllib.request
+    d = json.loads(_aisha_req('/api/v1/tts/post/', {'transcript': text, 'language': 'uz', 'voice_id': AISHA_VOICE}, key))
+    path = d.get('audio_path') or d.get('audio_url')
+    if not path and d.get('id'):
+        for _ in range(60):
+            time.sleep(2)
+            s = json.loads(_aisha_req(f"/api/v1/tts/status/{d['id']}/", key=key))
+            if s.get('status') == 'SUCCESS':
+                path = s.get('audio_path'); break
+            if s.get('status') == 'FAILED':
+                raise RuntimeError('aisha FAILED')
+    if not path:
+        raise RuntimeError('aisha: audio yo‘q ' + str(d)[:200])
+    url = path if path.startswith('http') else AISHA_BASE + path
+    with urllib.request.urlopen(url, timeout=120) as r:
+        return r.read()
+
+
+def _dur(path):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                          '-of', 'csv=p=0', path]))
+
+
+def tts_aisha(text_cyr, key):
+    """O'z ovozi (Aisha). So'z vaqtlari yo'q: gaplar bo'yicha bo'lib, ichida harf soniga qarab taqsimlaymiz."""
+    sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', text_cyr) if s.strip()]
+    groups, cur = [], ''
+    for s in sents:
+        if cur and len(to_latin(cur + ' ' + s)) > 900:
+            groups.append(cur); cur = s
+        else:
+            cur = (cur + ' ' + s).strip()
+    if cur:
+        groups.append(cur)
+    d0 = tempfile.mkdtemp()
+    parts, words, t0 = [], [], 0.0
+    for i, g in enumerate(groups):
+        raw = _aisha_chunk(to_latin(g), key)
+        src, wav = f'{d0}/r{i}', f'{d0}/p{i}.wav'
+        open(src, 'wb').write(raw)
+        # boshi/oxiridagi jimlikni kesamiz, 24 kHz mono
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af',
+                        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+                        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.25',
+                        '-ar', '24000', '-ac', '1', wav], check=True)
+        dur = _dur(wav)
+        toks = g.split()
+        wts = [len(w) + (4 if re.search(r'[.!?…]$', w) else 2 if re.search(r'[,;:]$', w) else 0) + 1 for w in toks]
+        tot, acc = sum(wts) or 1, 0.0
+        span = max(dur - 0.25, 0.5)
+        for w, k in zip(toks, wts):
+            s = t0 + span * acc / tot
+            acc += k
+            words.append([w, s, t0 + span * acc / tot])
+        parts.append(wav)
+        t0 += dur
+    lst = f'{d0}/l.txt'
+    open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    mp3 = f'{d0}/a.mp3'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                    '-c:a', 'libmp3lame', '-b:a', '128k', mp3], check=True)
+    audio = open(mp3, 'rb').read()
+    if len(audio) < 5000:
+        raise RuntimeError('aisha ovoz chiqmadi')
+    return audio, words
+
+
 def tts(text_cyr):
+    key = os.environ.get('AISHA_API_KEY', '').strip()
+    if key:
+        try:
+            r = tts_aisha(text_cyr, key)
+            LAST_ENGINE[0] = 'aisha'
+            return r
+        except Exception as e:
+            print('Aisha TTS xato, Sardorga o‘tdim:', str(e)[:300], flush=True)
+    LAST_ENGINE[0] = 'edge'
+    return tts_edge(text_cyr)
+
+
+# ---------- ovoz: Sardor (edge-tts, zaxira) ----------
+def tts_edge(text_cyr):
     import edge_tts
     lat, pos = to_latin_map(text_cyr)
     async def go():
@@ -309,7 +410,8 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
 
 
 def news_video(post_text, head, label, img_data=None):
-    speech = speech_from_post(post_text)
+    # o'z ovozi pullik (1 harf = 1 kredit): matnni qisqaroq o'qiymiz
+    speech = speech_from_post(post_text, limit=360 if os.environ.get('AISHA_API_KEY') else 650)
     if label and label.startswith('#'):
         speech = 'Tezkor xabar. ' + speech if not speech.lower().startswith('тезкор') else speech
     audio, words = tts(speech)
