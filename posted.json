@@ -1,12 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9131227",
-"Kommersant::https://www.kommersant.ru/doc/9131217",
-"Kommersant::https://www.kommersant.ru/doc/9131191",
-"Kommersant::https://www.kommersant.ru/doc/9131219",
-"Kommersant::https://www.kommersant.ru/doc/9131206",
-"Kommersant::https://www.kommersant.ru/doc/9131196",
-"Kommersant::https://www.kommersant.ru/doc/9131179",
-"Kommersant::https://www.kommersant.ru/doc/9131178",
 "Kommersant::https://www.kommersant.ru/doc/9131130",
 "Kommersant::https://www.kommersant.ru/doc/9131124",
 "Kommersant::https://www.kommersant.ru/doc/9131142",
@@ -2998,5 +2990,13 @@
 "BRKC::1796717307",
 "BRKC::1796717941",
 "BRKC::1796718605",
-"BRKC::1796719249"
+"BRKC::1796719249",
+"Bloomberg::TPOTTWKJH6V600",
+"Euronews::https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down",
+"IGP::20261208::1796719603",
+"Financial Times::aec0055d-9123-4885-a4b0-45ffb0521e34",
+"T::Рутте: АҚШ, Украина ва Европа Россия билан музокаралар бўйича келишган",
+"KIND::pol",
+"D::1796719619::Рутте: АҚШ, Украина ва Европа Россия билан музокаралар бўйича келишган",
+"LAST::1796719619"
 ]
