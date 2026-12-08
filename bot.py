@@ -232,7 +232,14 @@ def format_post(item):
 
 def load_state():
  if STATE_FILE.exists():
-  return (json.loads(STATE_FILE.read_text(encoding='utf-8')), False)
+  ids = json.loads(STATE_FILE.read_text(encoding='utf-8'))
+  try:  # qo'lda qo'shilgan belgilar (masalan, saqlanmay qolgan postlar) bir marta qo'shiladi
+   extra = json.loads((STATE_FILE.parent / 'seen_extra.json').read_text(encoding='utf-8'))
+   have = set(ids)
+   ids += [x for x in extra if x not in have]
+  except Exception:
+   pass
+  return (ids, False)
  return ([], True)
 
 def save_state(ids):
