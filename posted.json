@@ -1,12 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9131124",
-"Kommersant::https://www.kommersant.ru/doc/9131142",
-"Kommersant::https://www.kommersant.ru/doc/9131095",
-"Kommersant::https://www.kommersant.ru/doc/9131122",
-"Kommersant::https://www.kommersant.ru/doc/9131064",
-"Kommersant::https://www.kommersant.ru/doc/9131063",
-"Kommersant::https://www.kommersant.ru/doc/9131040",
-"Kommersant::https://www.kommersant.ru/doc/9131038",
 "Kommersant::https://www.kommersant.ru/doc/9131030",
 "Kommersant::https://www.kommersant.ru/doc/9131014",
 "Kommersant::https://www.kommersant.ru/doc/9130993",
@@ -2998,5 +2990,13 @@
 "KIND::pol",
 "D::1796719619::Рутте: АҚШ, Украина ва Европа Россия билан музокаралар бўйича келишган",
 "LAST::1796719619",
-"BRKC::1796719861"
+"BRKC::1796719861",
+"IGR::20261208::1796737815",
+"IGS::20261208::1796737938",
+"UNIAN (video)::uniannet/209206",
+"T::Зеленский: Трампнинг Путин унинг дўсти деган сўзлари артиллериядан ҳам кўп оғриқ келтирмоқда",
+"KIND::war",
+"TECH::20261208::1796737986",
+"D::1796737986::Зеленский: Трампнинг Путин унинг дўсти деган сўзлари артиллериядан ҳам кўп оғриқ келтирмоқда",
+"LAST::1796737986"
 ]
