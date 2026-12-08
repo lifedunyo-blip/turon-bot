@@ -115,42 +115,45 @@ def speech_from_post(text, limit=650):
 
 
 # ---------- ovoz: Aisha (o'z ovozi) ----------
-AISHA_BASE = 'https://back.aisha.group'
+AISHA_BASE = 'https://api.voicelab.uz'
 AISHA_VOICE = os.environ.get('AISHA_VOICE_ID', 'voice_BGSOSe7mhfD4JhoJbWaz-FWO')
 LAST_ENGINE = ['']
 
 
-def _aisha_req(path, fields=None, key=None):
-    import urllib.request, uuid
-    if fields is None:
-        req = urllib.request.Request(AISHA_BASE + path, headers={'X-Api-Key': key})
-    else:
-        b = uuid.uuid4().hex
-        body = b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
-                        for k, v in fields.items()) + f'--{b}--\r\n'.encode()
-        req = urllib.request.Request(AISHA_BASE + path, data=body, method='POST', headers={
-            'X-Api-Key': key, 'Content-Type': f'multipart/form-data; boundary={b}', 'Accept-Language': 'uz'})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+def _vl(path, key, body=None, extra=None):
+    import urllib.request, urllib.error
+    h = {'Authorization': 'Bearer ' + key, 'User-Agent': 'turon-bot/1.0'}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        h['Content-Type'] = 'application/json'
+    h.update(extra or {})
+    req = urllib.request.Request(AISHA_BASE + path if path.startswith('/') else path, data=data, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=150) as r:
+            return r.status, r.headers.get('Content-Type', ''), r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'VoiceLab {e.code}: {e.read()[:300]!r}')
 
 
 def _aisha_chunk(text, key):
-    import urllib.request
-    d = json.loads(_aisha_req('/api/v1/tts/post/', {'transcript': text, 'language': 'uz', 'voice_id': AISHA_VOICE}, key))
-    path = d.get('audio_path') or d.get('audio_url')
-    if not path and d.get('id'):
-        for _ in range(60):
-            time.sleep(2)
-            s = json.loads(_aisha_req(f"/api/v1/tts/status/{d['id']}/", key=key))
-            if s.get('status') == 'SUCCESS':
-                path = s.get('audio_path'); break
-            if s.get('status') == 'FAILED':
-                raise RuntimeError('aisha FAILED')
-    if not path:
-        raise RuntimeError('aisha: audio yo‘q ' + str(d)[:200])
-    url = path if path.startswith('http') else AISHA_BASE + path
-    with urllib.request.urlopen(url, timeout=120) as r:
-        return r.read()
+    import urllib.request, uuid
+    st, ct, data = _vl('/v1/tts', key, {'text': text, 'language': 'uz', 'voice_id': AISHA_VOICE},
+                       {'Idempotency-Key': 'turon-' + uuid.uuid4().hex})
+    if st == 200 and 'audio' in ct:
+        return data
+    j = json.loads(data)
+    url = j.get('status_url') or f"/v1/tts/generations/{j.get('id')}"
+    for _ in range(90):
+        time.sleep(2)
+        _, _, g = _vl(url, key)
+        g = json.loads(g)
+        if g.get('status') == 'completed':
+            with urllib.request.urlopen(g['audio_url'], timeout=120) as r:
+                return r.read()
+        if g.get('status') == 'failed':
+            raise RuntimeError('VoiceLab failed: ' + str(g.get('error'))[:200])
+    raise RuntimeError('VoiceLab: kutish vaqti tugadi')
 
 
 def _dur(path):
