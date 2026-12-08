@@ -441,6 +441,5 @@ def digest_video(items, card_jpg):
         if not re.search(r'[.!?]$', x):
             x += '.'
         parts.append(f'{nums[i]}. {x}')
-    parts.append('Turon bilan xabardor bo‘ling.')
     audio, words = tts(' '.join(parts))
     return render(audio, words, '', '', full_jpg=card_jpg, caption=False)
