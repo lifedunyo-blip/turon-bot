@@ -187,7 +187,7 @@ def _chunks(words):
     return ch
 
 
-def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True):
+def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True):
     """1080x1920 video: yangilik rasmi + sarlavha + ovozga mos yozuv + musiqa."""
     d0 = tempfile.mkdtemp()
     vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
@@ -223,11 +223,12 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(L)
     if not full_jpg:
-        d.text((60, 110), 'TURON', font=fL, fill=(255, 255, 255))
-        lab = (label or 'ЯНГИЛИК').lstrip('#').replace('_', ' ')
-        pw = d.textlength(lab, font=fT) + 50
-        d.rounded_rectangle((W - 60 - pw, 112, W - 60, 172), 30, fill=RED)
-        d.text((W - 60 - pw / 2, 142), lab, font=fT, fill='white', anchor='mm')
+        if brand:
+            d.text((60, 110), 'TURON', font=fL, fill=(255, 255, 255))
+            lab = (label or 'ЯНГИЛИК').lstrip('#').replace('_', ' ')
+            pw = d.textlength(lab, font=fT) + 50
+            d.rounded_rectangle((W - 60 - pw, 112, W - 60, 172), 30, fill=RED)
+            d.text((W - 60 - pw / 2, 142), lab, font=fT, fill='white', anchor='mm')
         top, bot = 215, (CY - 25) if big else 900
         size = 64
         while size > 38:
@@ -241,10 +242,11 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         for ln in lines:
             d.text((W / 2, y), ln, font=fH, fill='white', anchor='ma', stroke_width=2, stroke_fill=(0, 0, 0))
             y += size * 1.22
-        txt = 'Батафсил: Telegram @turon_new'
-        pw = d.textlength(txt, font=fB) + 70
-        d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=RED)
-        d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
+        if brand:
+            txt = 'Батафсил: Telegram @turon_new'
+            pw = d.textlength(txt, font=fB) + 70
+            d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=RED)
+            d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
     static = L
     chunks = _chunks(words) if caption else []
 
@@ -311,7 +313,18 @@ def news_video(post_text, head, label, img_data=None):
     if label and label.startswith('#'):
         speech = 'Tezkor xabar. ' + speech if not speech.lower().startswith('тезкор') else speech
     audio, words = tts(speech)
+    _LAST.clear()
+    _LAST.update(audio=audio, words=[list(w) for w in words], head=head, label=label, img=img_data)
     return render(audio, words, head, label, img_data=img_data)
+
+
+_LAST = {}
+
+
+def last_video_plain():
+    """Oxirgi yangilik videosi YouTube uchun: TURON, belgi va 'Batafsil' yozuvisiz (ovoz qayta yozilmaydi)."""
+    L = _LAST
+    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], brand=False)
 
 
 def digest_video(items, card_jpg):
