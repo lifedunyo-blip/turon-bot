@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130808",
-"Kommersant::https://www.kommersant.ru/doc/9130806",
-"Kommersant::https://www.kommersant.ru/doc/9130805",
-"Kommersant::https://www.kommersant.ru/doc/9130804",
-"Kommersant::https://www.kommersant.ru/doc/9130688",
-"Kommersant::https://www.kommersant.ru/doc/9130716",
 "Kommersant::https://www.kommersant.ru/doc/9130798",
 "Kommersant::https://www.kommersant.ru/doc/9130794",
 "Kommersant::https://www.kommersant.ru/doc/9130778",
@@ -2998,5 +2992,11 @@
 "BRKC::1796743029",
 "BRKC::1796743677",
 "BRKC::1796744327",
-"BRKC::1796744975"
+"BRKC::1796744975",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/08/trump-threatens-halt-ukraine-aid-withdraw-troops-case-shutdown/",
+"The Guardian::https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates",
+"T::Германиянинг Саксония-Анхальт ерида ўнг қанот партияси вакили биринчи марта ҳокимиятга келди",
+"KIND::war",
+"D::1796745479::Германиянинг Саксония-Анхальт ерида ўнг қанот партияси вакили биринчи марта ҳокимиятга келди",
+"LAST::1796745479"
 ]
