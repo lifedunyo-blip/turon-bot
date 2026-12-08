@@ -196,7 +196,7 @@ def say_numbers(t):
     t = re.sub(r'(\d+)\s*%', lambda m: _num(int(m.group(1))) + ' foiz', t)
     t = re.sub(r'(\d+)[.,](\d+)', lambda m: f"{_num(int(m.group(1)))} butun {_num(int(m.group(2)))}", t)
     t = re.sub(r'\b(\d+)-(?=[^\W\d])', lambda m: _ord(_num(int(m.group(1)))) + ' ', t)
-    t = re.sub(r'\b(\d+)-?\b', lambda m: _num(int(m.group(1))) if len(m.group(1)) <= 12 else m.group(1), t)
+    t = re.sub(r'(?<!\d)(\d{1,12})(?!\d)([^\W\d])?', lambda m: _num(int(m.group(1))) + (' ' + m.group(2) if m.group(2) else ''), t)
     return re.sub(r'  +', ' ', t)
 
 
