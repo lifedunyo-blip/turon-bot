@@ -31,13 +31,22 @@ def _clean(s):
     return re.sub(r'[<>]', '', s).strip()
 
 
+def _lat(s):
+    """YouTube uchun lotin yozuvi (o'zbek auditoriyasi)."""
+    import voice
+    s = re.sub(r'(?<=[аеёиоуўэюяАЕЁИОУЎЭЮЯ])ц', 'тс', s)
+    s = re.sub(r'(?<=[аеёиоуўэюяАЕЁИОУЎЭЮЯ])Ц', 'ТС', s)
+    s = voice.to_latin(s)
+    return re.sub(r'(\d) ming ta\b', r'\1 mingta', s)
+
+
 def upload(mp4, title, description):
     tok = _token()
-    title = _clean(title)
+    title = _lat(_clean(title))
     if len(title) > 90:
         title = title[:88].rsplit(' ', 1)[0] + '…'
     title += ' #shorts'
-    desc = _clean(description)[:4500]
+    desc = _lat(_clean(description))[:4500]
     meta = {'snippet': {'title': title, 'description': desc, 'tags': TAGS, 'categoryId': '25',
                         'defaultLanguage': 'uz', 'defaultAudioLanguage': 'uz'},
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
