@@ -2,6 +2,7 @@
 
 Kerakli GitHub Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 Kalitlar hech qachon logga yozilmaydi.
+Kalitlar qo'yildi: 2026-12-08
 """
 import json, os, re, urllib.request, urllib.parse
 
