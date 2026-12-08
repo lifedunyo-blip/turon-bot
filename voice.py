@@ -161,6 +161,45 @@ def _dur(path):
                                           '-of', 'csv=p=0', path]))
 
 
+_U = ['', 'bir', 'ikki', 'uch', 'to‘rt', 'besh', 'olti', 'yetti', 'sakkiz', 'to‘qqiz']
+_T = ['', 'o‘n', 'yigirma', 'o‘ttiz', 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', 'to‘qson']
+_BIG = [(10 ** 9, 'milliard'), (10 ** 6, 'million'), (1000, 'ming')]
+
+
+def _num(n):
+    """Butun son -> o'zbekcha so'z ('100' -> 'yuz', '1500' -> 'bir ming besh yuz')."""
+    if n == 0:
+        return 'nol'
+    out = []
+    for v, w in _BIG:
+        if n >= v:
+            q, n = divmod(n, v)
+            out.append(w if (q == 1 and v == 1000 and not out) else _num(q) + ' ' + w)
+    if n >= 100:
+        q, n = divmod(n, 100)
+        out.append('yuz' if q == 1 else _U[q] + ' yuz')
+    if n >= 10:
+        out.append(_T[n // 10]); n %= 10
+    if n:
+        out.append(_U[n])
+    return ' '.join(out)
+
+
+def _ord(words):
+    return words + ('nchi' if words[-1] in 'aeiou' else 'inchi')
+
+
+def say_numbers(t):
+    """Raqamlarni o'qiladigan so'zga aylantiradi (ovoz '100'ni 'bir yuz' demasligi uchun)."""
+    t = re.sub(r'(?<=\d)[ \u00a0](?=\d{3}\b)', '', t)          # 100 000 -> 100000
+    t = re.sub(r'(\d+)[.,](\d+)\s*%', lambda m: f"{_num(int(m.group(1)))} butun {_num(int(m.group(2)))} foiz", t)
+    t = re.sub(r'(\d+)\s*%', lambda m: _num(int(m.group(1))) + ' foiz', t)
+    t = re.sub(r'(\d+)[.,](\d+)', lambda m: f"{_num(int(m.group(1)))} butun {_num(int(m.group(2)))}", t)
+    t = re.sub(r'\b(\d+)-(?=[^\W\d])', lambda m: _ord(_num(int(m.group(1)))) + ' ', t)
+    t = re.sub(r'\b(\d+)-?\b', lambda m: _num(int(m.group(1))) if len(m.group(1)) <= 12 else m.group(1), t)
+    return re.sub(r'  +', ' ', t)
+
+
 def tts_aisha(text_cyr, key):
     """O'z ovozi (Aisha). So'z vaqtlari yo'q: gaplar bo'yicha bo'lib, ichida harf soniga qarab taqsimlaymiz."""
     sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', text_cyr) if s.strip()]
@@ -175,7 +214,7 @@ def tts_aisha(text_cyr, key):
     d0 = tempfile.mkdtemp()
     parts, words, t0 = [], [], 0.0
     for i, g in enumerate(groups):
-        raw = _aisha_chunk(to_latin(g), key)
+        raw = _aisha_chunk(say_numbers(to_latin(g)), key)
         src, wav = f'{d0}/r{i}', f'{d0}/p{i}.wav'
         open(src, 'wb').write(raw)
         # boshi/oxiridagi jimlikni kesamiz, 24 kHz mono
