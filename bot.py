@@ -1,6 +1,7 @@
 from core import *
 import instagram as IG
 import voice as VO
+import youtube as YT
 import random
 
 SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
@@ -433,6 +434,11 @@ def maybe_digest(token, chat, seen_list):
        log('  Dayjest ovozli Reels: joylandi')
       except Exception as e:
        log(f'  Dayjest Reels xato: {e}')
+      if YT.enabled():
+       try:
+        log(f"  Dayjest YouTube Shorts: joylandi ({YT.upload(vm, 'Куннинг энг муҳим янгиликлари', IG.caption_from(text))})")
+       except Exception as e:
+        log(f'  Dayjest YouTube xato: {e}')
       IG.post_story_mp4(vm)
      else:
       try:
@@ -755,6 +761,11 @@ def run_once():
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
+        if YT.enabled():
+         try:
+          log(f"  YouTube Shorts: joylandi ({YT.upload(_vmp4(), cl['title'], IG.caption_from(text))})")
+         except Exception as e:
+          log(f'  YouTube xato: {e}')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
       q = None if reel_done else _quota('IGP', 3, 3)
@@ -833,7 +844,7 @@ def _git(*a):
 def _code_sig():
  import hashlib
  h = hashlib.md5()
- for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py'):
+ for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py', 'youtube.py'):
   try:
    h.update(open(f, 'rb').read())
   except Exception:
