@@ -1,5 +1,6 @@
 from core import *
 import instagram as IG
+import voice as VO
 import random
 
 SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
@@ -421,11 +422,24 @@ def maybe_digest(token, chat, seen_list):
    if IG.enabled() and not DRY_RUN:
     try:
      dc = IG.digest_story_card(head, [uz_fix(x) for x in items])
+     vm = None
      try:
-      IG.post_story_video(dc, 'digest')
+      vm = VO.digest_video([uz_fix(x) for x in items], dc)
      except Exception as e:
-      log(f'  Video dayjest bo\'lmadi, rasm bilan ({e})')
-      IG.post_story(dc)
+      log(f'  Ovozli dayjest bo\'lmadi ({e})')
+     if vm:
+      try:
+       IG.post_reel_mp4(vm, text)
+       log('  Dayjest ovozli Reels: joylandi')
+      except Exception as e:
+       log(f'  Dayjest Reels xato: {e}')
+      IG.post_story_mp4(vm)
+     else:
+      try:
+       IG.post_story_video(dc, 'digest')
+      except Exception as e:
+       log(f'  Video dayjest bo\'lmadi, rasm bilan ({e})')
+       IG.post_story(dc)
      log('  Dayjest istoriyasi: joylandi')
     except Exception as e:
      log(f'  Dayjest istoriyasi xato: {e}')
@@ -724,21 +738,26 @@ def run_once():
       mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
       reel_done = False
       log(f'  IG: muhimlik={raw}, shov-shuvli={hot}')
-      q = None  # Reels hozircha to'xtatilgan (foydalanuvchi so'rovi)
-      if q:
+      # Kuniga: 3 ta Sardor ovozli Reels + 3 ta rasmli lenta posti; istoriya: 2 tasi ovozli video, 1 tasi rasm
+      _vm = {}
+      def _vmp4():
+       if 'm' not in _vm:
+        _vm['m'] = None
+        try:
+         _vm['m'] = VO.news_video(text, cl['title'], label, _img())
+        except Exception as e:
+         log(f'  IG: ovozli video bo\'lmadi ({e})')
+       return _vm['m']
+      q = _quota('IGR', 3, 4)
+      if q and _vmp4():
        try:
-        if _vid():
-         IG.post_reel_mp4(IG.video_vertical(_vid(), 90), text)
-        elif _img():
-         IG.post_reel(IG.vertical_image(_img()), text, mood)
-        else:
-         IG.post_reel(IG.story_card(cl['title'], label), text, mood)
+        IG.post_reel_mp4(_vmp4(), text)
         seen_list.append(q)
         reel_done = True
-        log('  Instagram Reels: joylandi')
+        log('  Instagram ovozli Reels: joylandi')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else _quota('IGP', 6, 2)
+      q = None if reel_done else _quota('IGP', 3, 3)
       if q:
        try:
         pc = None
@@ -758,7 +777,16 @@ def run_once():
       q = _quota('IGS', 3, 3)
       if q:
        try:
-        if True:
+        _day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+        _ns = len([s for s in seen_list if s.startswith('IGS::' + _day + '::')])
+        _sv = False
+        if _ns < 2 and _vmp4():
+         try:
+          IG.post_story_mp4(_vmp4())
+          _sv = True
+         except Exception as e:
+          log(f'  Ovozli istoriya bo\'lmadi ({e})')
+        if not _sv:
          sc = None
          if _img():
           try:
@@ -805,7 +833,7 @@ def _git(*a):
 def _code_sig():
  import hashlib
  h = hashlib.md5()
- for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py'):
+ for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py'):
   try:
    h.update(open(f, 'rb').read())
   except Exception:
