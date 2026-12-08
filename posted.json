@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130926",
-"Kommersant::https://www.kommersant.ru/doc/9130894",
-"Kommersant::https://www.kommersant.ru/doc/9130888",
-"Kommersant::https://www.kommersant.ru/doc/9130885",
-"Kommersant::https://www.kommersant.ru/doc/9130874",
-"Kommersant::https://www.kommersant.ru/doc/9130876",
 "Kommersant::https://www.kommersant.ru/doc/9130872",
 "Kommersant::https://www.kommersant.ru/doc/9130868",
 "Kommersant::https://www.kommersant.ru/doc/9130800",
@@ -2998,5 +2992,11 @@
 "T::Зеленский ҳамкор давлатларни Украина осмонида Россия ракеталарини уришга чақирди",
 "KIND::war",
 "D::1796740505::Зеленский ҳамкор давлатларни Украина осмонида Россия ракеталарини уришга чақирди",
-"LAST::1796740505"
+"LAST::1796740505",
+"UNIAN (video)::uniannet/209204",
+"T::Россия Чжухай кўргазмасида Ми-171Ш вертолётини ва бошқа қуролларни намойиш этди",
+"KIND::war",
+"TECH::20261208::1796742985",
+"D::1796742985::Россия Чжухай кўргазмасида Ми-171Ш вертолётини ва бошқа қуролларни намойиш этди",
+"LAST::1796742985"
 ]
