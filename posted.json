@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9131289",
-"Kommersant::https://www.kommersant.ru/doc/9131273",
-"Kommersant::https://www.kommersant.ru/doc/9131251",
-"Kommersant::https://www.kommersant.ru/doc/9131226",
-"Kommersant::https://www.kommersant.ru/doc/9131252",
-"Kommersant::https://www.kommersant.ru/doc/9131207",
 "Kommersant::https://www.kommersant.ru/doc/9131213",
 "Kommersant::https://www.kommersant.ru/doc/9131245",
 "Kommersant::https://www.kommersant.ru/doc/9131235",
@@ -2998,5 +2992,11 @@
 "BRKC::1796714685",
 "BRKC::1796715315",
 "BRKC::1796715942",
-"BRKC::1796716571"
+"BRKC::1796716571",
+"IGS::20261208::1796717114",
+"France 24 (AFP)::76d4722e-f283-11f1-9039-7f8a1242b565",
+"T::Зеленский: Россия жанг майдонида йиллардаги энг заиф ҳолатда",
+"KIND::war",
+"D::1796717186::Зеленский: Россия жанг майдонида йиллардаги энг заиф ҳолатда",
+"LAST::1796717186"
 ]
