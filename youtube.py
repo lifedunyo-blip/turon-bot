@@ -9,7 +9,7 @@ import json, os, re, urllib.request, urllib.parse
 TAGS = ['янгиликлар', 'дунё', 'сиёсат', 'ўзбекистон', 'turon_new', 'yangiliklar', 'shorts']
 
 
-PAUSED = True  # Vaqtincha: kalit boshqa kanalga ulangan, Fursat Media'ga qayta ulanguncha
+PAUSED = False  # Fursat Media (kun Yangiliklari brend hisobi) ga ulandi
 
 
 def enabled():
