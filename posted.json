@@ -1,9 +1,4 @@
 [
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28361429",
-"TASS::https://tass.ru/obschestvo/28360921",
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28361403",
-"TASS::https://tass.ru/politika/28361423",
-"TASS::https://tass.ru/politika/28361377",
 "TASS::https://tass.ru/ekonomika/28361409",
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28361375",
 "TASS::https://tass.ru/obschestvo/28361365",
@@ -2998,5 +2993,10 @@
 "T::Tramp Ukraina yordami bilan tahdid qilmoqda, demokratlar bilan byudjyet janjali ustidan harbiy siljish",
 "KIND::war",
 "D::1796690301::Tramp Ukraina yordami bilan tahdid qilmoqda, demokratlar bilan byudjyet janjali ustidan harbiy siljish",
-"BRK::1796690301"
+"BRK::1796690301",
+"Al Jazeera::https://www.aljazeera.com/?t=1796676130",
+"T::Эрон дипломати: Теҳрон АҚШ билан «ҳақиқий тинчлик» битимини истайди",
+"KIND::war",
+"D::1796691689::Эрон дипломати: Теҳрон АҚШ билан «ҳақиқий тинчлик» битимини истайди",
+"LAST::1796691689"
 ]
