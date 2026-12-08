@@ -848,13 +848,24 @@ def _code_sig():
  return h.hexdigest()
 
 def _sync_state():
- """posted.json ni har post'dan keyin GitHub'ga saqlaydi; yangi kod kelganini bildiradi."""
+ """posted.json ni har post'dan keyin GitHub'ga saqlaydi; yangi kod kelganini bildiradi.
+ Bot posted.json ning yagona egasi: avval GitHub'dagi eng oxirgi holatga o'tamiz, so'ng o'z ro'yxatimizni yozamiz
+ (rebase to'qnashuvi va 'detached HEAD' holatida qolib ketmaslik uchun)."""
  try:
+  mine = STATE_FILE.read_text(encoding='utf-8')
+  _git('rebase', '--abort')
+  _git('merge', '--abort')
+  f = _git('fetch', '-q', 'origin', 'main')
+  if f.returncode != 0:
+   raise RuntimeError('fetch: ' + (f.stderr or '')[:150])
+  _git('checkout', '-q', '-B', 'main', 'origin/main', '--force')
+  STATE_FILE.write_text(mine, encoding='utf-8')
   _git('add', 'posted.json')
   if _git('diff', '--cached', '--quiet').returncode != 0:
    _git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m', 'posted.json yangilandi')
-  _git('pull', '--rebase', '-q')
-  _git('push', '-q')
+   p = _git('push', '-q', 'origin', 'HEAD:main')
+   if p.returncode != 0:
+    raise RuntimeError('push: ' + (p.stderr or '')[:150])
  except Exception as e:
   log(f'  Holatni saqlab bo\'lmadi ({e})')
 
