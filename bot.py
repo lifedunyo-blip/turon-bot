@@ -763,7 +763,7 @@ def run_once():
         log('  Instagram ovozli Reels: joylandi')
         if YT.enabled():
          try:
-          log(f"  YouTube Shorts: joylandi ({YT.upload(_vmp4(), cl['title'], IG.caption_from(text))})")
+          log(f"  YouTube Shorts: joylandi ({YT.upload(VO.last_video_plain(), cl['title'], IG.caption_from(text))})")
          except Exception as e:
           log(f'  YouTube xato: {e}')
        except Exception as e:
