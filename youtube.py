@@ -9,8 +9,11 @@ import json, os, re, urllib.request, urllib.parse
 TAGS = ['янгиликлар', 'дунё', 'сиёсат', 'ўзбекистон', 'turon_new', 'yangiliklar', 'shorts']
 
 
+PAUSED = True  # Vaqtincha: kalit boshqa kanalga ulangan, Fursat Media'ga qayta ulanguncha
+
+
 def enabled():
-    return all(os.environ.get(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
+    return not PAUSED and all(os.environ.get(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
 
 
 def _token():
