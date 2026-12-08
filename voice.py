@@ -262,15 +262,84 @@ def tts_aisha(text_cyr, key):
     return audio, words
 
 
+# ---------- kredit hisobi va ogohlantirish ----------
+USAGE_FILE = os.path.join(HERE, 'voice_usage.json')
+MONTH_CREDITS = int(os.environ.get('AISHA_MONTH_CREDITS', '60000'))
+WARN_AT = float(os.environ.get('AISHA_WARN_AT', '0.8'))
+
+
+def _usage():
+    try:
+        return json.load(open(USAGE_FILE, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _usage_save(u):
+    try:
+        json.dump(u, open(USAGE_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
+def _month():
+    return time.strftime('%Y-%m', time.gmtime(time.time() + 5 * 3600))
+
+
+def alert(title, body):
+    """Egaga ogohlantirish: GitHub'da 'voicelab' belgili issue ochiladi (bir xil sarlavha bir marta)."""
+    import urllib.request
+    repo, tok = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
+    print('OGOHLANTIRISH:', title, flush=True)
+    if not (repo and tok):
+        return
+    h = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'User-Agent': 'turon-bot'}
+    try:
+        q = urllib.request.Request(f'https://api.github.com/repos/{repo}/issues?state=open&labels=voicelab&per_page=50', headers=h)
+        if any(i.get('title') == title for i in json.loads(urllib.request.urlopen(q, timeout=30).read())):
+            return
+        r = urllib.request.Request(f'https://api.github.com/repos/{repo}/issues', method='POST', headers=h,
+                                   data=json.dumps({'title': title, 'body': body, 'labels': ['voicelab']}).encode())
+        urllib.request.urlopen(r, timeout=30).read()
+    except Exception as e:
+        print('Ogohlantirish issue ochilmadi:', e, flush=True)
+
+
+def _count(chars):
+    u = _usage()
+    m = _month()
+    if u.get('month') != m:
+        u = {'month': m, 'chars': 0, 'warned': False}
+    u['chars'] = u.get('chars', 0) + chars
+    u['ok_at'] = time.strftime('%Y-%m-%d %H:%M', time.gmtime(time.time() + 5 * 3600))
+    if not u.get('warned') and u['chars'] >= MONTH_CREDITS * WARN_AT:
+        u['warned'] = True
+        alert(f'VoiceLab kreditlari {m}: {int(WARN_AT * 100)}% ishlatildi',
+              f"Bu oy taxminan {u['chars']} / {MONTH_CREDITS} kredit sarflandi. Kredit tugasa bot Sardor ovoziga o'tadi.")
+    _usage_save(u)
+
+
+def _fail(err):
+    u = _usage()
+    day = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 5 * 3600))
+    u['fail'] = err[:300]
+    u['fail_at'] = day
+    _usage_save(u)
+    if re.search(r'402|insufficient|credit|balance|plan|subscription|401|403', err, re.I):
+        alert(f'VoiceLab ishlamadi {day}: kredit/tolov', 'Ozingizning ovozingiz bilan video qilib bolmadi, bot Sardor ovoziga otdi.\n\nXato: ' + err[:300])
+
+
 def tts(text_cyr):
     key = os.environ.get('AISHA_API_KEY', '').strip()
     if key:
         try:
             r = tts_aisha(text_cyr, key)
             LAST_ENGINE[0] = 'aisha'
+            _count(len(say_numbers(to_latin(text_cyr))))
             return r
         except Exception as e:
             print('Aisha TTS xato, Sardorga o‘tdim:', str(e)[:300], flush=True)
+            _fail(str(e))
     LAST_ENGINE[0] = 'edge'
     return tts_edge(text_cyr)
 
