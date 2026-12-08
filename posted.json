@@ -1,5 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9131030",
 "Kommersant::https://www.kommersant.ru/doc/9131014",
 "Kommersant::https://www.kommersant.ru/doc/9130993",
 "Kommersant::https://www.kommersant.ru/doc/9130984",
@@ -2998,5 +2997,6 @@
 "KIND::war",
 "TECH::20261208::1796737986",
 "D::1796737986::Зеленский: Трампнинг Путин унинг дўсти деган сўзлари артиллериядан ҳам кўп оғриқ келтирмоқда",
-"LAST::1796737986"
+"LAST::1796737986",
+"BRKC::1796738108"
 ]
