@@ -11,8 +11,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install edge-tts
+      - run: pip install edge-tts pillow
       - run: python3 voice/make.py
+        env:
+          AISHA_API_KEY: ${{ secrets.AISHA_API_KEY }}
       - name: upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
