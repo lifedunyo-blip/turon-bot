@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: autopost
@@ -57,11 +58,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp posted.json /tmp/posted.json
+          [ -f voice_usage.json ] && cp voice_usage.json /tmp/voice_usage.json || true
           git rebase --abort 2>/dev/null || true
           git merge --abort 2>/dev/null || true
           git fetch -q origin main
           git checkout -q -B main origin/main --force
           cp /tmp/posted.json posted.json
           git add posted.json
+          if [ -f /tmp/voice_usage.json ]; then cp /tmp/voice_usage.json voice_usage.json; git add voice_usage.json; fi
           git diff --cached --quiet || git commit -m "posted.json yangilandi"
           git push origin HEAD:main
