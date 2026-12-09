@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9129920",
-"Kommersant::https://www.kommersant.ru/doc/9129893",
-"Kommersant::https://www.kommersant.ru/doc/9129875",
-"Kommersant::https://www.kommersant.ru/doc/9129863",
-"Kommersant::https://www.kommersant.ru/doc/9129866",
-"Kommersant::https://www.kommersant.ru/doc/9129860",
 "Kommersant::https://www.kommersant.ru/doc/9129851",
 "Kommersant::https://www.kommersant.ru/doc/9129845",
 "Kommersant::https://www.kommersant.ru/doc/9129763",
@@ -2998,5 +2992,11 @@
 "T::Эр-Риёддаги 99 қаватли Kingdom Center осмонўпар биносига снаряд тушди",
 "KIND::pol",
 "D::1796784836::Эр-Риёддаги 99 қаватли Kingdom Center осмонўпар биносига снаряд тушди",
-"BRK::1796784836"
+"BRK::1796784836",
+"The Guardian::https://www.theguardian.com/us-news/2026/dec/08/senate-trump-nuclear-saudi-arabia",
+"DW::80166675",
+"T::Pokiston mina loyihasiga qilingan terror hujumidan keyin Afg'oniston hududiga hujum qildi",
+"KIND::war",
+"D::1796785518::Pokiston mina loyihasiga qilingan terror hujumidan keyin Afg'oniston hududiga hujum qildi",
+"LAST::1796785518"
 ]
