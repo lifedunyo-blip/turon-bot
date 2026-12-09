@@ -576,7 +576,7 @@ def maybe_ytlong(seen_list):
  if DRY_RUN or not YT.enabled() or not (18 <= tl.tm_hour < 20):
   return
  last = max([int(s.split('::')[1]) for s in seen_list if s.startswith('YTL::')] or [0])
- if time.time() - last < 40 * 3600:
+ if time.time() - last < 64 * 3600:  # 3 kunda bir
   return
  seen_list.append('YTL::' + str(int(time.time())))  # bir urinish (xato bo'lsa ham kredit qayta sarflanmasin)
  save_state(seen_list)
@@ -790,7 +790,7 @@ def run_once():
       mood = 'breaking' if item.get('breaking') else ('war' if war else 'politics')
       reel_done = False
       log(f'  IG: muhimlik={raw}, shov-shuvli={hot}')
-      # Kuniga: 3 ta Sardor ovozli Reels + 3 ta rasmli lenta posti; istoriya: 2 tasi ovozli video, 1 tasi rasm
+      # Kuniga: 4 ta ovozli Reels + 2 ta rasmli lenta posti; istoriya: 2 tasi ovozli video, 1 tasi rasm
       _vm = {}
       def _vmp4():
        if 'm' not in _vm:
@@ -800,16 +800,17 @@ def run_once():
         except Exception as e:
          log(f'  IG: ovozli video bo\'lmadi ({e})')
        return _vm['m']
-      q = _quota('IGR', 3, 4)
+      q = _quota('IGR', 4, 3)
       if q and _vmp4():
        try:
         IG.post_reel_mp4(_vmp4(), text)
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
-        # YouTube: kuniga faqat 1 ta Shorts (kunning birinchi ovozli Reels'i)
+        # YouTube: 2 kunda 1 ta Shorts (bugun yoki kecha Shorts bo'lmasa)
         _yday = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
-        if YT.enabled() and not any(x.startswith('YTS::' + _yday) for x in seen_list):
+        _yest = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600 - 86400))
+        if YT.enabled() and not any(x.startswith('YTS::' + _yday) or x.startswith('YTS::' + _yest) for x in seen_list):
          try:
           seen_list.append('YTS::' + _yday)
           log(f"  YouTube Shorts: joylandi ({YT.upload(VO.last_video_plain(), cl['title'], IG.caption_from(text))})")
@@ -817,7 +818,7 @@ def run_once():
           log(f'  YouTube xato: {e}')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else _quota('IGP', 3, 3)
+      q = None if reel_done else _quota('IGP', 2, 4)
       if q:
        try:
         pc = None
