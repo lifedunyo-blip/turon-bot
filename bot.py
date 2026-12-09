@@ -290,6 +290,18 @@ def upload_video(token, chat, text, data):
 
 _core_send_post = send_post
 
+def edit_to_video(token, chat, mid, text, data):
+ """Kanaldagi rasmli postni o'sha xabarning ovozli videosiga almashtiradi (matn o'zgarmaydi)."""
+ boundary = '----turone' + str(int(_time.time() * 1000))
+ media = json.dumps({'type': 'video', 'media': 'attach://v', 'caption': text, 'parse_mode': 'HTML', 'supports_streaming': True}, ensure_ascii=False)
+ body = b''
+ for k, v in {'chat_id': chat, 'message_id': str(mid), 'media': media}.items():
+  body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+ body += f'--{boundary}\r\nContent-Disposition: form-data; name="v"; filename="turon.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode() + data + f'\r\n--{boundary}--\r\n'.encode()
+ req = _ur.Request(f'https://api.telegram.org/bot{token}/editMessageMedia', data=body, headers={'Content-Type': 'multipart/form-data; boundary=' + boundary})
+ with _ur.urlopen(req, timeout=120) as r:
+  return json.loads(r.read())
+
 def send_post(token, chat, item, text):
  """Video bo'lsa: avval havola orqali, bo'lmasa yuklab olib yuboriladi; aks holda rasm."""
  if item.get('video') and len(text) <= CAPTION_LIMIT:
@@ -740,7 +752,7 @@ def run_once():
        _cr = '\n\n📷 <i>' + _html.escape(_st['credit']) + '</i>'
        if len(text) + len(_cr) <= CAPTION_LIMIT:
         text = text.replace('\n\n' + SIGNATURE, _cr + '\n\n' + SIGNATURE, 1) if SIGNATURE in text else text + _cr
-    send_post(token, chat, item, text)
+    _tgr = send_post(token, chat, item, text)
     log(f"Joylandi: {item['title']}")
     if IG.enabled():
      # Instagram tartibi (kuniga): 3 ta Reels (eng shov-shuvli), 3 ta lenta posti, 3 ta istoriya + 21:00 dayjest
@@ -807,6 +819,17 @@ def run_once():
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
+        # Telegram: kuniga 1-2 ta ovozli video (rasmli post o'sha videoga almashtiriladi, oraliq kamida 5 soat)
+        try:
+         _td = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+         _tv = [int(x.rsplit('::', 1)[1]) for x in seen_list if x.startswith('TGV::' + _td + '::')]
+         _res = (_tgr or {}).get('result') or {}
+         if len(_tv) < 2 and (not _tv or time.time() - max(_tv) >= 5 * 3600) and _res.get('photo') and _res.get('message_id'):
+          edit_to_video(token, chat, _res['message_id'], text, _vmp4())
+          seen_list.append(f'TGV::{_td}::{int(time.time())}')
+          log('  Telegram: post ovozli videoga almashtirildi')
+        except Exception as e:
+         log(f'  Telegram video xato: {e}')
         # YouTube: 2 kunda 1 ta Shorts (bugun yoki kecha Shorts bo'lmasa)
         _yday = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
         _yest = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600 - 86400))
