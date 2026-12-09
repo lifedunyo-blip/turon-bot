@@ -1,9 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130167",
-"Kommersant::https://www.kommersant.ru/doc/9130146",
-"Kommersant::https://www.kommersant.ru/doc/9130138",
-"Kommersant::https://www.kommersant.ru/doc/9130115",
-"Kommersant::https://www.kommersant.ru/doc/9130094",
 "Kommersant::https://www.kommersant.ru/doc/9130083",
 "Kommersant::https://www.kommersant.ru/doc/9130064",
 "Kommersant::https://www.kommersant.ru/doc/9130054",
@@ -2998,5 +2993,10 @@
 "D::1796778184::Сенат Трампнинг АҚШ–Саудия ядро битимини тўсиш таклифини рад этди",
 "LAST::1796778184",
 "BRKC::1796779507",
-"BRKC::1796780151"
+"BRKC::1796780151",
+"Foreign Policy::https://foreignpolicy.com/?p=1249125",
+"T::Isroil Qatarga yangi dushman sifatida joylashmoqda",
+"KIND::pol",
+"D::1796780619::Isroil Qatarga yangi dushman sifatida joylashmoqda",
+"LAST::1796780619"
 ]
