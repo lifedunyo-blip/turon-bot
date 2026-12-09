@@ -3,6 +3,7 @@ import instagram as IG
 import voice as VO
 import youtube as YT
 import stockimg as SI
+import ytlong as YL
 import random
 
 SIGNATURE = "👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
@@ -569,6 +570,28 @@ def maybe_services(token, chat, seen_list):
 
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
+def maybe_ytlong(seen_list):
+ """YouTube: 2 kunda bir marta ~18:00 da 2 daqiqalik katta video (oxirgi 2 kunning eng shov-shuvli 3 xabari)."""
+ tl = time.gmtime(time.time() + 5 * 3600)
+ if DRY_RUN or not YT.enabled() or not (18 <= tl.tm_hour < 20):
+  return
+ last = max([int(s.split('::')[1]) for s in seen_list if s.startswith('YTL::')] or [0])
+ if time.time() - last < 40 * 3600:
+  return
+ seen_list.append('YTL::' + str(int(time.time())))  # bir urinish (xato bo'lsa ham kredit qayta sarflanmasin)
+ save_state(seen_list)
+ try:
+  posts = YL.recent_posts('turon_new', days=2)
+  log(f'YouTube katta video: {len(posts)} ta post topildi')
+  if len(posts) < 3:
+   return
+  top = YL.pick3(posts, ANTHROPIC_KEY, AI_MODEL, log)
+  mp4, heads = YL.build(top, log)
+  title, desc = YL.title_and_desc(heads)
+  log(f'YouTube katta video: joylandi ({YT.upload(mp4, title, desc, shorts=False)})')
+ except Exception as e:
+  log(f'YouTube katta video xato: {e}')
+
 def run_once():
  token = os.environ.get('TELEGRAM_BOT_TOKEN', '')
  chat = os.environ.get('TELEGRAM_CHANNEL', '')
@@ -578,6 +601,7 @@ def run_once():
  seen_list, first_run = load_state()
  maybe_digest(token, chat, seen_list)
  maybe_services(token, chat, seen_list)
+ maybe_ytlong(seen_list)
  # Har 10 daqiqada ishga tushadi, lekin oxirgi postdan MIN_GAP daqiqa o'tmagan bo'lsa kutadi
  gap = int(os.environ.get('MIN_GAP_MINUTES', '28'))
  last = max([int(s[6:]) for s in seen_list if s.startswith('LAST::')] or [0])
@@ -782,8 +806,11 @@ def run_once():
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
-        if YT.enabled():
+        # YouTube: kuniga faqat 1 ta Shorts (kunning birinchi ovozli Reels'i)
+        _yday = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
+        if YT.enabled() and not any(x.startswith('YTS::' + _yday) for x in seen_list):
          try:
+          seen_list.append('YTS::' + _yday)
           log(f"  YouTube Shorts: joylandi ({YT.upload(VO.last_video_plain(), cl['title'], IG.caption_from(text))})")
          except Exception as e:
           log(f'  YouTube xato: {e}')
@@ -865,7 +892,7 @@ def _git(*a):
 def _code_sig():
  import hashlib
  h = hashlib.md5()
- for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py', 'youtube.py', 'stockimg.py'):
+ for f in ('bot.py', 'core.py', 'instagram.py', 'cards.py', 'voice.py', 'youtube.py', 'stockimg.py', 'ytlong.py'):
   try:
    h.update(open(f, 'rb').read())
   except Exception:
