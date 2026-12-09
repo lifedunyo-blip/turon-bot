@@ -40,14 +40,15 @@ def _lat(s):
     return re.sub(r'(\d) ming ta\b', r'\1 mingta', s)
 
 
-def upload(mp4, title, description):
+def upload(mp4, title, description, shorts=True):
     tok = _token()
     title = _lat(_clean(title))
     if len(title) > 90:
         title = title[:88].rsplit(' ', 1)[0] + '…'
-    title += ' #shorts'
+    if shorts:
+        title += ' #shorts'
     desc = _lat(_clean(description))[:4500]
-    meta = {'snippet': {'title': title, 'description': desc, 'tags': TAGS, 'categoryId': '25',
+    meta = {'snippet': {'title': title, 'description': desc, 'tags': TAGS if shorts else [t for t in TAGS if t != 'shorts'], 'categoryId': '25',
                         'defaultLanguage': 'uz', 'defaultAudioLanguage': 'uz'},
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
     req = urllib.request.Request(
