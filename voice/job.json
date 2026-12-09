@@ -1,32 +1,8 @@
 {
- "name": "ovoz",
- "engine": "aisha",
- "head": "Германиянинг Саксония-Анхальт ерида ўнг қанот партияси вакили биринчи марта ҳокимиятга келди",
- "label": "СИЁСАТ",
- "text": "Германиянинг Саксония-Анхальт ерида ўнг қанот партияси вакили биринчи марта ҳокимиятга келди. Германиянинг Саксония-Анхальт ерида «Альтернатива для Германия» партияси вакили Ульрих Зигмунд ер премьери этиб сайланди. Бу 1945 йилдан буён немис ерларидан бирида ўнг қанот сиёсатчисининг биринчи марта раҳбарлик қилиши ҳисобланади.",
+ "name": "katta_test1",
+ "engine": "ytlong",
+ "text": "🇸🇦🇾🇪⚡️ Ҳусийлар Риёддаги Кингдом Тауэр бинисига ҳужум қилди\n\nҲусийлар томонидан отилган снаряд Риёддаги Кингдом Тауэр бинисига тегиб, 13 киши жароҳатланди. Саудия Арабистони фуқаро мудофаа ҳузурининг хабарига кўра, жароҳатланганлар орасида 7 нафар Саудия фуқароси ва 6 нафар доимий яшовчи бор.\n\nҲодиса чоршанба куни эрталаб содир бўлди. Бу сўнгги бир ҳафта ичида Риёддаги йирик бинога қаратилган учинчи ҳужум бўлиб, ҳудуднинг ўзида «моддий зарар» ҳам етказилган. Снаряднинг тури ҳали аниқланмоқда.\n\nҲусийлар сешанба куни бинога эвакуация огоҳлантириши берган ва уни «қонуний нишон» деб атаган. Бино эгаси Валид бин Талал X тармоғидаги постида зарарни «эртадан»…\n\nБу ҳақда The Guardian хабар берди.\n\n👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!",
  "images": [
-  "https://cdn4.telesco.pe/file/X2hXPj55mJ2z6pbt2zAmAPugeaMqzbKAtxjx4U9YOvGHC99lXCT4RgrsrWDYNlWoBFyKNoTWv6REu0FsTkAf2uwMjP1LLjeB_OET0kVOpb7UI0sAEj9dKlaA9hmetsK4eD-XqF8LrK-5xiRtjHLwmVMNim6THOBJJH9bv2gYQhjnqAFXIzO6jeVDrzh4JoRLWYa1PmKl4HEAm4wqgsWIoF8eVep9llNeoHd04qHrVfPCodRxUVF_3yojOdnU7-mqLYWTxzbDais64NIskMzaeOlWh36MuFmMF_Kwrt6TsucERxBsHpjZL0KWbrF-8luWLD4UR3CxQg4mPspgrYXw3w.jpg"
- ],
- "variants": [
-  {
-   "suffix": "Akmal",
-   "voice": "voice_rDAm8_FdJNErwRih_4-rF7oc"
-  },
-  {
-   "suffix": "Kamol",
-   "voice": "voice_Pqif71JvXpr-ERb7IlM9y7JT"
-  },
-  {
-   "suffix": "Farruh",
-   "voice": "voice_nAjmViMRQm1qQxVuYSdHeuKk"
-  },
-  {
-   "suffix": "Asilbek",
-   "voice": "voice_P8YOhu4wkd-c7-ZSu9mzQgtC"
-  },
-  {
-   "suffix": "Mirjalol",
-   "voice": "voice_EDoOPXB1GQ_XB4dmX0TlE5lT"
-  }
+  "https://cdn4.telesco.pe/file/XZ9-n91AqPeGjOc2nL95_pol5Werl3zd86Vrvb_ntT3B5hLXID8BaM2g_XxhHJI5ipfFZ-cneXQYLF2zuY9bMCjfQZGsIgkzKbRXA5-glKnljDD6rxeKyV6Kdz5eRYirTI9QPcZhbKBXtwTSDwxZ8hSdXvkiAmkze4sYOo0q9xuchqS9B7qHpKiurBLpD9_AJ2BUpm4pAs6GpDDVJbgK-zWvmXQKLfVcf7ErM2kHNOggGtWVYlTNLFr0oX45hWXKvTADg1SaN2bthTkFFXor78Kqf1zaoo1FsM-MN2oMP3Pj_fYjMW7aNVUZsHqTQtvmpfCRCwBMTnULxpQKpx2W_w.jpg"
  ]
 }
