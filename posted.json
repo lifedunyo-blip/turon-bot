@@ -1,11 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130259",
-"Kommersant::https://www.kommersant.ru/doc/9130265",
-"Kommersant::https://www.kommersant.ru/doc/9130255",
-"Kommersant::https://www.kommersant.ru/doc/9130191",
-"Kommersant::https://www.kommersant.ru/doc/9130187",
-"Kommersant::https://www.kommersant.ru/doc/9130197",
-"Kommersant::https://www.kommersant.ru/doc/9130194",
 "Kommersant::https://www.kommersant.ru/doc/9130177",
 "Kommersant::https://www.kommersant.ru/doc/9130170",
 "Kommersant::https://www.kommersant.ru/doc/9130167",
@@ -2998,5 +2991,12 @@
 "T::АҚШ Эронга янги санкциялар жорий қилди, Ҳуситлар Риёддаги минорага ракета урди",
 "KIND::war",
 "D::1796775818::АҚШ Эронга янги санкциялар жорий қилди, Ҳуситлар Риёддаги минорага ракета урди",
-"BRK::1796775818"
+"BRK::1796775818",
+"France 24 (AFP)::4025a3dc-f347-11f1-af93-f5a6aaf44ac7",
+"The Guardian::https://www.theguardian.com/world/2026/dec/08/zelenskyy-us-troops-europe-trump-withdrawal-threat-ukraine-russia",
+"Al Jazeera::https://www.aljazeera.com/?t=1796738836",
+"T::Сенат Трампнинг АҚШ–Саудия ядро битимини тўсиш таклифини рад этди",
+"KIND::war",
+"D::1796778184::Сенат Трампнинг АҚШ–Саудия ядро битимини тўсиш таклифини рад этди",
+"LAST::1796778184"
 ]
