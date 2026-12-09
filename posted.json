@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130305",
-"Kommersant::https://www.kommersant.ru/doc/9130304",
-"Kommersant::https://www.kommersant.ru/doc/9130285",
-"Kommersant::https://www.kommersant.ru/doc/9130297",
-"Kommersant::https://www.kommersant.ru/doc/9130296",
-"Kommersant::https://www.kommersant.ru/doc/9130288",
 "Kommersant::https://www.kommersant.ru/doc/9130259",
 "Kommersant::https://www.kommersant.ru/doc/9130265",
 "Kommersant::https://www.kommersant.ru/doc/9130255",
@@ -2998,5 +2992,11 @@
 "BRKC::1796773195",
 "BRKC::1796773840",
 "BRKC::1796774484",
-"BRKC::1796775127"
+"BRKC::1796775127",
+"BRKC::1796775767",
+"Al Jazeera::https://www.aljazeera.com/?t=1796771390",
+"T::АҚШ Эронга янги санкциялар жорий қилди, Ҳуситлар Риёддаги минорага ракета урди",
+"KIND::war",
+"D::1796775818::АҚШ Эронга янги санкциялар жорий қилди, Ҳуситлар Риёддаги минорага ракета урди",
+"BRK::1796775818"
 ]
