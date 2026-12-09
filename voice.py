@@ -116,7 +116,7 @@ def speech_from_post(text, limit=650):
 
 # ---------- ovoz: Aisha (o'z ovozi) ----------
 AISHA_BASE = 'https://api.voicelab.uz'
-AISHA_VOICE = os.environ.get('AISHA_VOICE_ID', 'voice_BGSOSe7mhfD4JhoJbWaz-FWO')
+AISHA_VOICE = os.environ.get('AISHA_VOICE_ID', 'voice_nAjmViMRQm1qQxVuYSdHeuKk')  # Farruh
 LAST_ENGINE = ['']
 
 
