@@ -102,6 +102,12 @@ def speech_from_post(text, limit=650):
             continue
         if re.match(r'^Бу ҳақда .* хабар берди', ln):
             continue
+        # Telegram matni qisqartirilib '…' bilan tugagan bo'lsa — chala gapni o'qimaymiz
+        if re.search(r'(…|\.\.\.)\s*[»"]?$', ln):
+            k = max(ln.rfind('. '), ln.rfind('! '), ln.rfind('? '))
+            if k <= 0:
+                continue
+            ln = ln[:k + 1]
         if not re.search(r'[.!?…:]$', ln):
             ln += '.'
         lines.append(ln)
