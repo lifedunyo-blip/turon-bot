@@ -366,7 +366,7 @@ def ai_is_dup(title, recent):
   return False
  try:
   lines = '\n'.join('- ' + r[:200] for r in recent)
-  body = json.dumps({'model': AI_MODEL, 'max_tokens': 50, 'messages': [{'role': 'user', 'content': DUP_PROMPT % (lines, title[:250])}]}).encode()
+  body = json.dumps({'model': AI_MODEL, 'max_tokens': 1000, 'messages': [{'role': 'user', 'content': DUP_PROMPT % (lines, title[:250])}]}).encode()
   req = _ur.Request('https://api.anthropic.com/v1/messages', data=body, headers={'x-api-key': ANTHROPIC_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
   with _ur.urlopen(req, timeout=40) as r:
    out = json.loads(r.read())
