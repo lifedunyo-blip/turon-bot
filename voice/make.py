@@ -16,6 +16,8 @@ if j.get('engine') == 'aisha':
         img = urllib.request.urlopen(r, timeout=30).read()
     for v in j.get('variants') or [{'suffix': '', 'opt': {}}]:
         VO.AISHA_OPT.update(v.get('opt', {}))
+        if v.get('voice'):
+            VO.AISHA_VOICE = v['voice']
         audio, words = VO.tts_aisha(j['text'], key)
         m = n + ('_' + v['suffix'] if v.get('suffix') else '')
         mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True))
