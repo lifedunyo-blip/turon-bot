@@ -1,9 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130028",
-"Kommersant::https://www.kommersant.ru/doc/9129991",
-"Kommersant::https://www.kommersant.ru/doc/9130015",
-"Kommersant::https://www.kommersant.ru/doc/9130004",
-"Kommersant::https://www.kommersant.ru/doc/9130010",
 "Kommersant::https://www.kommersant.ru/doc/9129988",
 "Kommersant::https://www.kommersant.ru/doc/9129987",
 "Kommersant::https://www.kommersant.ru/doc/9129973",
@@ -2998,5 +2993,10 @@
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28397279",
 "SVC::2026-12-09-kurs",
 "BRKC::1796782157",
-"BRKC::1796782799"
+"BRKC::1796782799",
+"Kyiv Independent::6b184e3c93ae29006a255fb3",
+"T::Украина: сунъий интеллект бошқарадиган дрон рус реактив «Геран-5» дронини туширди",
+"KIND::war",
+"D::1796783018::Украина: сунъий интеллект бошқарадиган дрон рус реактив «Геран-5» дронини туширди",
+"LAST::1796783018"
 ]
