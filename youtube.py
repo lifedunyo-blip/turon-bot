@@ -50,7 +50,7 @@ def upload(mp4, title, description, shorts=True):
     desc = _lat(_clean(description))[:4500]
     meta = {'snippet': {'title': title, 'description': desc, 'tags': TAGS if shorts else [t for t in TAGS if t != 'shorts'], 'categoryId': '25',
                         'defaultLanguage': 'uz', 'defaultAudioLanguage': 'uz'},
-            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
+            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False}}
     req = urllib.request.Request(
         'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
         data=json.dumps(meta).encode(), method='POST',
