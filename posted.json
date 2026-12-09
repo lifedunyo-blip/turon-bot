@@ -1,5 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9130047",
 "Kommersant::https://www.kommersant.ru/doc/9130017",
 "Kommersant::https://www.kommersant.ru/doc/9130022",
 "Kommersant::https://www.kommersant.ru/doc/9130028",
@@ -2998,5 +2997,6 @@
 "LAST::1796780619",
 "BRKC::1796780861",
 "BRKC::1796781503",
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28397279"
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28397279",
+"SVC::2026-12-09-kurs"
 ]
