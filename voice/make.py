@@ -5,6 +5,15 @@ j = json.load(open('voice/job.json', encoding='utf-8'))
 os.makedirs('out', exist_ok=True)
 n = j['name']
 
+if j.get('engine') == 'ytlong':
+    sys.path.insert(0, os.getcwd())
+    import ytlong as YL
+    print('AISHA key bor:', bool(os.environ.get('AISHA_API_KEY')))
+    mp4, head = YL.build({'text': j['text'], 'img': (j.get('images') or [None])[0]}, print)
+    open(f'out/{n}.mp4', 'wb').write(mp4)
+    print(os.listdir('out'))
+    sys.exit(0)
+
 if j.get('engine') == 'aisha':
     sys.path.insert(0, os.getcwd())
     import voice as VO
