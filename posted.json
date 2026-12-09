@@ -1,5 +1,4 @@
 [
-"Bloomberg::TP402UKGIFPF00",
 "Bloomberg::TOYE0YT96OSM00",
 "Bloomberg::TOXHYNT9NJLT00",
 "Bloomberg::TP3V49KK3NY800",
@@ -2998,5 +2997,6 @@
 "KIND::war",
 "TECH::20261209::1796798154",
 "D::1796798154::Хитой янги реактив ҳужум дронларини намойиш этди",
-"LAST::1796798154"
+"LAST::1796798154",
+"BRKC::1796798275"
 ]
