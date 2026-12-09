@@ -571,7 +571,7 @@ def maybe_services(token, chat, seen_list):
 HOT = _re.compile(r"(trump|putin|zelensk|xi jinping|netanyahu|khamenei|erdogan|erdoğan|macron|starmer|merz|modi|kim jong|iran|israel|gaza|ukrain|russia|china|taiwan|nato|white house|kremlin|pentagon|nuclear|трамп|путин|зеленск|иран|израил|газа|украин|китай|нато|кремл|ядерн|ilon|tramp|eron|isroil|g'azo|xitoy|rossiya)", _re.I)
 
 def maybe_ytlong(seen_list):
- """YouTube: 2 kunda bir marta ~18:00 da 2 daqiqalik katta video (oxirgi 2 kunning eng shov-shuvli 3 xabari)."""
+ """YouTube: 2 kunda bir marta ~18:00 da katta video (oxirgi 2 kunning eng shov-shuvli bitta xabari)."""
  tl = time.gmtime(time.time() + 5 * 3600)
  if DRY_RUN or not YT.enabled() or not (18 <= tl.tm_hour < 20):
   return
@@ -583,11 +583,12 @@ def maybe_ytlong(seen_list):
  try:
   posts = YL.recent_posts('turon_new', days=2)
   log(f'YouTube katta video: {len(posts)} ta post topildi')
-  if len(posts) < 3:
+  if not posts:
    return
-  top = YL.pick3(posts, ANTHROPIC_KEY, AI_MODEL, log)
-  mp4, heads = YL.build(top, log)
-  title, desc = YL.title_and_desc(heads)
+  top = YL.pick1(posts, ANTHROPIC_KEY, AI_MODEL, log)
+  log('YouTube katta video: ' + YL.headline(top['text']))
+  mp4, head = YL.build(top, log)
+  title, desc = YL.title_and_desc(head, top['text'])
   log(f'YouTube katta video: joylandi ({YT.upload(mp4, title, desc, shorts=False)})')
  except Exception as e:
   log(f'YouTube katta video xato: {e}')
