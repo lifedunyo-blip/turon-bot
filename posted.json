@@ -1,10 +1,4 @@
 [
-"Anadolu Ajansi::4140095",
-"New York Times::https://www.nytimes.com/2026/11/26/world/middleeast/italians-killed-iran-drone-attack-kuwait.html",
-"CNN::CBMijAFBVV95cUxQNUdlenhjamNKTzFaUG9EMVdzb0wwbmlNd1dYLU15Q2xDWDVuYVN6cWtrZlUyRTMxeGdKbVMzaXh0SXNRS1RGUUd1bnhIS3dtYXpLTi1BQkJjSm5SaUhWcENBTlRyZ2dlNEFnbUFOWkdxYlBYUC1sN2NUR0pDc2hDNjR3SF91ODVpOHRCUw",
-"Interfaks::CBMiT0FVX3lxTE5sTUt3MW1TRzNxdEVtdzNsVjlvVG1Ia29fbXBzTDRRdjhjYW9nVkRuN1pzV3RlNkx4dVhfdzM5VUxMd2g2NWFqdHAwN2tidXfSAUtBVV95cUxQVFFxVGRPMDROTkhoamZGS050YTZqMGxoUmZxaFE4MXpFa2JlYjdQcVZpZkJueUdMdFpYQk9MMzlFeWNxaXdZQmx3Y3M",
-"Interfaks::CBMiTkFVX3lxTE9wbTlPeHNaaTZrWktRX1EyLUd3X3VpdWEyZmd6ejVnUmIzVlB1ZmhGXzJkWHdWNHEyTUIxcVd4cUVHTE1TWk5YbE9nWHV5UdIBS0FVX3lxTFBoNk5rOFVMRHpSWWYxU2t0NU1sQnI2QzB6UEUwaUxqOUxPSk53cWRXSlozQWozTmRFR0xqRnotV1VNTnVmWEcxU2RFVQ",
-"Interfaks::CBMiT0FVX3lxTE9XVGhFZlMyYzFBTDZ3dFUtczhmamt6NWJraWhZQUlNdWdZR3FoTzBqMXEtNF9HMDZoQ3FvQXdyeVl1MVIxeWIwNlBSRTB1TlnSAUtBVV95cUxNZFRRN1lla0V4cnRzLUtZMFVTSldTa1JxZGxLQUhieVI0TUxYaU5zRUczREcxZFVCSGhDaUpyX1F3cE1QTEFoYlUwV3M",
 "Interfaks::CBMiTkFVX3lxTE1tdFV3RWg3X2RHcC1pNWg3bWtlU0YzcFotSFJWdWd3S0RXRGlYYkNZajBJaE1yTWlKRC1PNGJ1VDF5REwwNFU4SDR2d25jUdIBS0FVX3lxTE1OMVNRR0szdVU4aEljNmlTak9pN21nUms3Wi1rQ2tESlhWYWVOMk9rYnpybTVLcV90NzJsTEl0R1lmd3JhR1hrVFRlaw",
 "Interfaks::CBMiTkFVX3lxTE1QTmgzNUFFb05kMHJHNW9xUzh0Ry03WTBXM20tSE1LY05ONTR2NnN3OWt2UlhnTVN0RWZURGJqRF9TVGdlUGQ2ZVhCSDN3QdIBS0FVX3lxTFBjcmRJVGoycEpyRnR3TjVURnZnQV96OUFDSzlEYnhReDRRZG9LQ3dHd1pPUngwSDViN2ZkWlhZbHdnWHNnWnZVTTctbw",
 "Interfaks::CBMiTkFVX3lxTFB2aFZvZFVVRzJxNDMtZE9xazlOdW1SeFNNWkNiNmozN3NSc2E0U2dRSVZENmVoaVJMZ1FCc1FiMWlZamFMUDJueDFPalljZ9IBS0FVX3lxTE43RklxaVZGZDJWdVlkYzNMaDJ5d0trMWRFRUZhM2tURHNzb3hLMzF1MXB2TEZfZ0Q5WGtKcGVzSjVsU2pzbWZrX2s3NA",
@@ -2998,5 +2992,11 @@
 "T::АҚШ иқтисодий босим орқали Эронни Ҳормуз бўғозидаги қатновни тиклашга мажбурлашга умид қилмоқда",
 "KIND::war",
 "D::1796830699::АҚШ иқтисодий босим орқали Эронни Ҳормуз бўғозидаги қатновни тиклашга мажбурлашга умид қилмоқда",
-"LAST::1796830699"
+"LAST::1796830699",
+"BRKC::1796831182",
+"RIA Novosti::https://ria.ru/20261209/mid-2137323280.html",
+"T::Ташқи ишлар вазирлиги: Россия агрессия ҳолида ядро жавоби бериш ҳуқуқини сақлаб қолади",
+"KIND::war",
+"D::1796831248::Ташқи ишлар вазирлиги: Россия агрессия ҳолида ядро жавоби бериш ҳуқуқини сақлаб қолади",
+"BRK::1796831248"
 ]
