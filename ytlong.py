@@ -1,8 +1,8 @@
-"""YouTube uchun 2 kunda bir katta (gorizontal 16:9, ~2 daqiqa) video: oxirgi 2 kunning eng shov-shuvli 3 ta xabari.
+"""YouTube uchun 2 kunda bir katta (gorizontal 16:9) video: oxirgi 2 kunning eng shov-shuvli BITTA xabari.
 
-Har 2 kunda ~18:00 (Toshkent) bot @turon_new kanalining oxirgi 2 kunlik postlarini o'qiydi, AI eng shov-shuvli 3 tasini
-tanlaydi, har birini ovoz (Farruh / zaxira Sardor) bilan o'qitib, rasmi bilan 1920x1080 video qiladi va YouTube'ga
-oddiy video (Shorts emas) sifatida yuklaydi.
+Har 2 kunda ~18:00 (Toshkent) bot @turon_new kanalining oxirgi 2 kunlik postlarini o'qiydi, AI eng shov-shuvlisini
+tanlaydi, uni to'liq ovoz (Farruh / zaxira Sardor) bilan o'qitib, rasmi bilan 1920x1080 video qiladi va YouTube'ga
+oddiy video (Shorts emas) sifatida yuklaydi. Boshlovchi "eng shov-shuvli" demaydi, raqamlar yo'q.
 """
 import html, io, json, os, re, subprocess, tempfile, time, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
@@ -73,32 +73,32 @@ def headline(text):
 
 
 PICK_PROMPT = """Below are the posts of the last 2 days from our Uzbek news Telegram channel (numbered).
-Choose the 3 MOST sensational and important stories for a YouTube evening video: world politics, war and big events first.
-They must be 3 DIFFERENT events (no duplicates). Return ONLY JSON: {"pick": [n1, n2, n3]} ordered from most to least sensational.
+Choose the ONE most sensational and important story for a YouTube evening video: world politics, war and big events first.
+Return ONLY JSON: {"pick": n}
 
 %s"""
 
 
-def pick3(posts, key, model, log=print):
-    if len(posts) <= 3:
-        return posts
-    if key:
+def pick1(posts, key, model, log=print):
+    if not posts:
+        return None
+    if key and len(posts) > 1:
         try:
             lines = '\n'.join(f'{i}. {headline(p["text"])[:200]}' for i, p in enumerate(posts))
-            body = json.dumps({'model': model, 'max_tokens': 100,
+            body = json.dumps({'model': model, 'max_tokens': 60,
                                'messages': [{'role': 'user', 'content': PICK_PROMPT % lines}]}).encode()
             req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={
                 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
             with urllib.request.urlopen(req, timeout=60) as r:
                 out = json.loads(r.read())
             t = ''.join(p.get('text', '') for p in out.get('content', []))
-            idx = [int(i) for i in json.loads(t[t.index('{'):t.rindex('}') + 1])['pick'] if 0 <= int(i) < len(posts)]
-            idx = list(dict.fromkeys(idx))[:3]
-            if len(idx) == 3:
-                return [posts[i] for i in idx]
+            i = int(json.loads(t[t.index('{'):t.rindex('}') + 1])['pick'])
+            if 0 <= i < len(posts):
+                return posts[i]
         except Exception as e:
             log(f'  YouTube katta video: AI tanlov ishlamadi ({e})')
-    return sorted(posts, key=lambda p: len(p['text']), reverse=True)[:3]
+    withimg = [p for p in posts if p.get('img')] or posts
+    return max(withimg, key=lambda p: len(p['text']))
 
 
 # ---------- chizish ----------
@@ -109,137 +109,113 @@ def _cover(im, w, h):
     return im.crop((x, y, x + w, y + h))
 
 
-def _seg_static(head, num, img, date_txt):
-    """Bitta xabar uchun fon, katta rasm va o'ng paneldagi sarlavha."""
-    if img:
-        bg = _cover(img, W, H).filter(ImageFilter.GaussianBlur(45))
-        bg = ImageEnhance.Brightness(bg).enhance(0.32)
-    else:
-        bg = Image.new('RGB', (W, H), (12, 20, 56))
-    CW, CH = 1120, 630
-    big = _cover(img, int(CW * 1.2), int(CH * 1.2)) if img else None
-    L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(L)
-    x0 = 60 + CW + 50 if big else 120
-    maxw = W - x0 - 70
-    # raqam belgisi
-    fN, fD = VO._font(46), VO._font(30)
-    d.rounded_rectangle((x0, 110, x0 + 150, 180), 35, fill=RED)
-    d.text((x0 + 75, 145), f'{num}/3', font=fN, fill='white', anchor='mm')
-    d.text((x0 + 175, 145), date_txt, font=fD, fill=(220, 220, 220), anchor='lm')
-    size = 58
-    while size > 34:
-        fH = VO._font(size)
-        lines = VO._wrap(d, head, fH, maxw)
-        if len(lines) * size * 1.25 <= 520:
-            break
-        size -= 4
-    y = 230
-    for ln in lines[:8]:
-        d.text((x0, y), ln, font=fH, fill='white', stroke_width=2, stroke_fill=(0, 0, 0))
-        y += size * 1.25
-    mask = Image.new('L', (CW, CH), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, CW, CH), 26, fill=255)
-    return bg, big, (CW, CH, 60, 110), mask, L
-
-
-def _intro(date_txt):
-    bg = Image.new('RGB', (W, H), (10, 16, 44))
-    d = ImageDraw.Draw(bg)
-    for i in range(H):  # yengil gradient
-        c = int(10 + 30 * i / H)
-        d.line([(0, i), (W, i)], fill=(c, 16 + c // 3, 44 + c))
-    f1, f2, f3 = VO._font(96), VO._font(56), VO._font(40)
-    d.text((W / 2, 380), 'ЭНГ ШОВ-ШУВЛИ', font=f1, fill='white', anchor='mm')
-    d.rounded_rectangle((W / 2 - 330, 470, W / 2 + 330, 580), 55, fill=RED)
-    d.text((W / 2, 525), '3 ХАБАРИ', font=f2, fill='white', anchor='mm')
-    d.text((W / 2, 680), date_txt, font=f3, fill=(210, 210, 210), anchor='mm')
-    return bg
-
-
-def build(items, log=print):
-    """items: [{'text','img'}] (3 ta). Qaytaradi: (mp4_bytes, [sarlavhalar])."""
+def build(item, log=print):
+    """Bitta xabar: to'liq ekranli rasm (sekin harakat), pastda sarlavha paneli va ovozga mos yozuv. -> (mp4, sarlavha)"""
     tl = time.gmtime(time.time() + 5 * 3600)
     date_txt = f'{tl.tm_mday}-{UZ_MONTHS[tl.tm_mon - 1]}, {tl.tm_year}'
     d0 = tempfile.mkdtemp()
-    # ovozlar
-    INTRO = 3.0
-    parts, segs, t = [], [], INTRO
-    heads = []
-    for n, it in enumerate(items, 1):
-        head = headline(it['text'])
-        heads.append(head)
-        speech = VO.speech_from_post(it['text'], limit=int(os.environ.get('YT_LONG_CHARS', '480')))
-        audio, words = VO.tts(speech)
-        p = f'{d0}/a{n}.mp3'
-        open(p, 'wb').write(audio)
-        dur = VO._dur(p)
-        img = None
-        if it.get('img'):
-            try:
-                img = Image.open(io.BytesIO(_get(it['img']))).convert('RGB')
-            except Exception as e:
-                log(f'  YouTube katta video: rasm yuklanmadi ({e})')
-        st = _seg_static(head, n, img, date_txt)
-        segs.append({'t0': t, 't1': t + dur + 0.8, 'words': [[w[0], w[1] + t, w[2] + t] for w in words], 'st': st})
-        parts.append((p, t))
-        t += dur + 0.8
-    total = t + 1.0
-    # audio: har bir qism o'z vaqtida
-    vo = f'{d0}/voice.wav'
-    ins = sum([['-i', p] for p, _ in parts], [])
-    fc = ';'.join(f'[{i}:a]adelay={int(s * 1000)}|{int(s * 1000)},loudnorm=I=-16:TP=-1.5[a{i}]' for i, (_, s) in enumerate(parts))
-    fc += ';' + ''.join(f'[a{i}]' for i in range(len(parts))) + f'amix=inputs={len(parts)}:normalize=0,apad=whole_dur={total:.2f}[o]'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + ins + ['-filter_complex', fc, '-map', '[o]', '-t', f'{total:.2f}', vo], check=True)
+    head = headline(item['text'])
+    speech = VO.speech_from_post(item['text'], limit=int(os.environ.get('YT_LONG_CHARS', '1000')))
+    audio, words = VO.tts(speech)
+    LEAD = 2.5  # boshida 2.5 s sarlavha (ovozsiz)
+    vo = f'{d0}/v.mp3'
+    open(vo, 'wb').write(audio)
+    dur = VO._dur(vo)
+    words = [[w[0], w[1] + LEAD, w[2] + LEAD] for w in words]
+    total = LEAD + dur + 2.0
 
-    intro = _intro(date_txt)
+    img = None
+    if item.get('img'):
+        try:
+            img = Image.open(io.BytesIO(_get(item['img']))).convert('RGB')
+        except Exception as e:
+            log(f'  YouTube katta video: rasm yuklanmadi ({e})')
+    if img is None:
+        img = Image.new('RGB', (W, H), (12, 20, 56))
+    big = _cover(img, int(W * 1.18), int(H * 1.18))
+    # pastki qoraytirish (gradient)
+    shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H // 2, H):
+        a = int(215 * ((y - H / 2) / (H / 2)) ** 1.4)
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, a))
+    # sarlavha paneli
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L)
+    fD = VO._font(30)
+    size = 60
+    while size > 36:
+        fH = VO._font(size)
+        lines = VO._wrap(d, head, fH, W - 260)
+        if len(lines) <= 2:
+            break
+        size -= 4
+    lines = lines[:2]
+    box_h = int(len(lines) * size * 1.22 + 40)
+    y0 = H - 70 - box_h
+    d.rectangle((90, y0, 100, y0 + box_h), fill=RED)
+    pw = d.textlength(date_txt, font=fD) + 40
+    d.rounded_rectangle((90, y0 - 62, 90 + pw, y0 - 14), 24, fill=RED)
+    d.text((90 + pw / 2, y0 - 38), date_txt, font=fD, fill='white', anchor='mm')
+    y = y0 + 20
+    for ln in lines:
+        d.text((130, y), ln, font=fH, fill='white', stroke_width=2, stroke_fill=(0, 0, 0))
+        y += size * 1.22
+    cap_y = y0 - 190
+    # kirish: katta sarlavha markazda
+    I = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    di = ImageDraw.Draw(I)
+    fI = VO._font(78)
+    il = VO._wrap(di, head, fI, W - 300)[:4]
+    yy = H / 2 - len(il) * 78 * 1.2 / 2
+    for ln in il:
+        di.text((W / 2, yy), ln, font=fI, fill='white', anchor='ma', stroke_width=3, stroke_fill=(0, 0, 0))
+        yy += 78 * 1.2
     fS = VO._font(54)
-    chunks = [(s, VO._chunks(s['words'])) for s in segs]
+    chunks = VO._chunks(words)
 
     def frame(tt):
-        if tt < INTRO:
-            z = 1 + 0.02 * tt
-            ww, hh = W / z, H / z
-            return intro.resize((W, H), Image.BILINEAR, box=((W - ww) / 2, (H - hh) / 2, (W + ww) / 2, (H + hh) / 2))
-        s = next((s for s in segs if s['t0'] <= tt < s['t1']), segs[-1])
-        bg, big, (CW, CH, CX, CY), mask, L = s['st']
-        fr = bg.copy()
-        lt = tt - s['t0']
-        if big is not None:
-            z = min(1 + 0.006 * lt, 1.2)
-            ww, hh = big.width / z, big.height / z
-            box = ((big.width - ww) / 2, (big.height - hh) / 2, (big.width + ww) / 2, (big.height + hh) / 2)
-            fr.paste(big.resize((CW, CH), Image.BILINEAR, box=box), (CX, CY), mask)
+        # sekin yaqinlashish + biroz suzish (Ken Burns)
+        z = 1 + 0.12 * min(tt / total, 1)
+        ww, hh = big.width / (z * 1.0), big.height / (z * 1.0)
+        ww, hh = min(ww, big.width), min(hh, big.height)
+        cx = big.width / 2 + (tt / total - 0.5) * (big.width - ww) * 0.8
+        cy = big.height / 2
+        box = (cx - ww / 2, cy - hh / 2, cx + ww / 2, cy + hh / 2)
+        fr = big.resize((W, H), Image.BILINEAR, box=box)
+        if tt < LEAD + 0.4:
+            k = 1 if tt < LEAD else max(0, 1 - (tt - LEAD) / 0.4)
+            dark = Image.new('RGB', (W, H))
+            fr = Image.blend(fr, dark, 0.55 * k)
+            fr.paste(I, (0, 0), I if k == 1 else Image.eval(I.getchannel('A'), lambda a: int(a * k)))
+            if tt < 0.5:
+                fr = Image.blend(Image.new('RGB', (W, H)), fr, tt / 0.5)
+            if k == 1:
+                return fr
+        fr.paste(shade, (0, 0), shade)
         fr.paste(L, (0, 0), L)
-        # pastki yozuv (karaoke)
-        cs = next((c for ss, c in chunks if ss is s), [])
-        c = next((c for c in cs if c[0][1] - 0.05 <= tt <= c[-1][2] + 0.5), None)
+        c = next((c for c in chunks if c[0][1] - 0.05 <= tt <= c[-1][2] + 0.5), None)
         if c:
             dd = ImageDraw.Draw(fr)
-            line = ' '.join(w[0] for w in c)
-            tw = dd.textlength(line, font=fS)
+            tw = dd.textlength(' '.join(w[0] for w in c), font=fS)
             x = (W - tw) / 2
-            y = 900
             for w in c:
                 col = YELLOW if w[1] <= tt <= w[2] + 0.05 else (255, 255, 255)
-                dd.text((x, y), w[0], font=fS, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
+                dd.text((x, cap_y), w[0], font=fS, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
                 x += dd.textlength(w[0] + ' ', font=fS)
-        # ilg'or chiziq
-        dd = ImageDraw.Draw(fr)
-        dd.rectangle((0, H - 8, int(W * tt / total), H), fill=RED)
-        # o'tish: har qismning boshida 0.35 s qorayishdan chiqish
-        if lt < 0.35:
-            fr = Image.blend(Image.new('RGB', (W, H)), fr, lt / 0.35)
+        if tt > total - 1.0:
+            fr = Image.blend(Image.new('RGB', (W, H)), fr, max(0, (total - tt)))
         return fr
 
     mu, out = f'{d0}/m.ogg', f'{d0}/o.mp4'
     has_m = VO._music(total, mu)
+    ms = int(LEAD * 1000)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
            '-i', '-', '-i', vo]
-    fc = '[1:a]anull[v]'
+    fc = f'[1:a]adelay={ms}|{ms},loudnorm=I=-16:TP=-1.5,apad[v]'
     if has_m:
         cmd += ['-stream_loop', '-1', '-i', mu]
-        fc += f";[2:a]loudnorm=I=-32:TP=-8,afade=t=in:d=1,afade=t=out:st={total - 2:.2f}:d=2[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
+        fc += f";[2:a]loudnorm=I=-30:TP=-8,afade=t=in:d=1,afade=t=out:st={total - 2:.2f}:d=2[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]"
     else:
         fc += ';[v]anull[a]'
     cmd += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast',
@@ -253,12 +229,11 @@ def build(items, log=print):
         p.wait(timeout=600)
     if p.returncode:
         raise RuntimeError('ffmpeg xato')
-    return open(out, 'rb').read(), heads
+    return open(out, 'rb').read(), head
 
 
-def title_and_desc(heads):
-    tl = time.gmtime(time.time() + 5 * 3600)
-    title = f'Eng shov-shuvli 3 xabar | {tl.tm_mday}-{LAT_MONTHS[tl.tm_mon - 1]}'
-    desc = 'So‘nggi 2 kunning eng muhim va shov-shuvli yangiliklari:\n\n' + '\n'.join(f'{i}. {h}' for i, h in enumerate(heads, 1))
-    desc += '\n\n📲 Telegram: t.me/turon_new'
-    return title, desc
+def title_and_desc(head, text):
+    """Sarlavha = xabar sarlavhasi; tavsif = post matni (Telegram imzosisiz) + kanal havolasi."""
+    body = re.sub(r'👆.*', '', text, flags=re.S).strip()
+    body = '\n'.join(l for l in body.split('\n') if not l.strip().startswith('#'))
+    return head, body.strip() + '\n\n📲 Telegram: t.me/turon_new'
