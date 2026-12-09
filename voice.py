@@ -198,7 +198,7 @@ def _num(n):
     for v, w in _BIG:
         if n >= v:
             q, n = divmod(n, v)
-            out.append(w if (q == 1 and v == 1000 and not out) else _num(q) + ' ' + w)
+            out.append(_num(q) + ' ' + w)  # 1945 -> 'bir ming ...' (foydalanuvchi so'rovi)
     if n >= 100:
         q, n = divmod(n, 100)
         out.append('yuz' if q == 1 else _U[q] + ' yuz')
