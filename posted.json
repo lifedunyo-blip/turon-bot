@@ -1,10 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9129973",
-"Kommersant::https://www.kommersant.ru/doc/9129953",
-"Kommersant::https://www.kommersant.ru/doc/9129919",
-"Kommersant::https://www.kommersant.ru/doc/9129950",
-"Kommersant::https://www.kommersant.ru/doc/9129936",
-"Kommersant::https://www.kommersant.ru/doc/9129917",
 "Kommersant::https://www.kommersant.ru/doc/9129920",
 "Kommersant::https://www.kommersant.ru/doc/9129893",
 "Kommersant::https://www.kommersant.ru/doc/9129875",
@@ -2998,5 +2992,11 @@
 "D::1796783018::Украина: сунъий интеллект бошқарадиган дрон рус реактив «Геран-5» дронини туширди",
 "LAST::1796783018",
 "BRKC::1796783500",
-"BRKC::1796784141"
+"BRKC::1796784141",
+"BRKC::1796784786",
+"RIA Novosti (video)::rian_ru/351224",
+"T::Эр-Риёддаги 99 қаватли Kingdom Center осмонўпар биносига снаряд тушди",
+"KIND::pol",
+"D::1796784836::Эр-Риёддаги 99 қаватли Kingdom Center осмонўпар биносига снаряд тушди",
+"BRK::1796784836"
 ]
