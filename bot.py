@@ -834,7 +834,11 @@ def run_once():
         log('  Instagram lenta: joylandi')
        except Exception as e:
         log(f'  Instagram lenta xato: {e}')
-      q = _quota('IGS', 3, 3)
+      # Istoriya: kuniga 1 ta, kechqurun 19:00-21:00 oralig'ida, ovozli (foydalanuvchi so'rovi, 09.12.2026)
+      _tls = time.gmtime(time.time() + 5 * 3600)
+      _dys = time.strftime('%Y%m%d', _tls)
+      q = (f'IGS::{_dys}::{int(time.time())}' if 19 <= _tls.tm_hour < 21
+           and not any(s.startswith('IGS::' + _dys + '::') for s in seen_list) else None)
       if q:
        try:
         _day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
