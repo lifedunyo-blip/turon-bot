@@ -220,6 +220,11 @@ def say_numbers(t):
     t = re.sub(r'(\d+)\s*%', lambda m: _num(int(m.group(1))) + ' foiz', t)
     t = re.sub(r'(\d+)[.,](\d+)', lambda m: f"{_num(int(m.group(1)))} butun {_num(int(m.group(2)))}", t)
     t = re.sub(r'\b(\d+)-(?=[^\W\d])', lambda m: _ord(_num(int(m.group(1)))) + ' ', t)
+    # yil (1000+) va oy nomlaridan oldingi son tartib son bo'lib o'qiladi: '2025 yilda' -> 'ikki ming yigirma beshinchi yilda'
+    t = re.sub(r'\b(\d{4})\s+(?=yil(?!lik))', lambda m: _ord(_num(int(m.group(1)))) + ' ', t, flags=re.I)
+    t = re.sub(r'\b([1-9]|[12]\d|3[01])\s+(?=(yanvar|fevral|mart|aprel|may|iyun|iyul|avgust|sentabr|oktabr|noyabr|dekabr)\w*)',
+               lambda m: _ord(_num(int(m.group(1)))) + ' ', t, flags=re.I)
+    t = re.sub(r'\b(\d{1,2})\s+(?=asr)', lambda m: _ord(_num(int(m.group(1)))) + ' ', t, flags=re.I)
     t = re.sub(r'(?<!\d)(\d{1,12})(?!\d)([^\W\d])?', lambda m: _num(int(m.group(1))) + (' ' + m.group(2) if m.group(2) else ''), t)
     return re.sub(r'  +', ' ', t)
 
