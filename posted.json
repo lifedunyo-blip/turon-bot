@@ -1,6 +1,4 @@
 [
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415734-vstrecha-putina",
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415739-vovlechennost-nato",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415726-armiya-rossii-porazila",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415723-perspektiv-dialoga",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415706-ataka-bpla",
@@ -2998,5 +2996,7 @@
 "LAST::1796790619",
 "BRKC::1796790661",
 "BRKC::1796791337",
-"BRKC::1796792011"
+"BRKC::1796792011",
+"BRKC::1796792688",
+"The Guardian::https://www.theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia"
 ]
