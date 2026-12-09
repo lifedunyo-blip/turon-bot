@@ -1,10 +1,4 @@
 [
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415471-pyat-chelovek",
-"Bloomberg::TP5HWER24U8O00",
-"Bloomberg::TP5G6FKIP3I800",
-"Bloomberg::TP4FC6RKV2UL00",
-"Bloomberg::TP08O0KK3NY800",
-"Bloomberg::TP5D1LVTTCZM00",
 "Bloomberg::TP402UKGIFPF00",
 "Bloomberg::TOYE0YT96OSM00",
 "Bloomberg::TOXHYNT9NJLT00",
@@ -2998,5 +2992,11 @@
 "LAST::1796795640",
 "BRKC::1796796123",
 "BRKC::1796796778",
-"BRKC::1796797430"
+"BRKC::1796797430",
+"The War Zone::https://www.twz.com/?p=6614423",
+"T::Хитой янги реактив ҳужум дронларини намойиш этди",
+"KIND::war",
+"TECH::20261209::1796798154",
+"D::1796798154::Хитой янги реактив ҳужум дронларини намойиш этди",
+"LAST::1796798154"
 ]
