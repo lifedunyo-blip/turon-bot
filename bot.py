@@ -428,7 +428,8 @@ def maybe_digest(token, chat, seen_list):
    seen_list.append(tag)
    save_state(seen_list)
    log('Dayjest joylandi: ' + head)
-   if IG.enabled() and not DRY_RUN:
+   # Dayjest Instagram'ga (Reels ham, istoriya ham) chiqmaydi - foydalanuvchi so'rovi, 09.12.2026
+   if False and IG.enabled() and not DRY_RUN:
     try:
      dc = IG.digest_story_card(head, [uz_fix(x) for x in items])
      vm = None
