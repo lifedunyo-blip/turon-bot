@@ -85,7 +85,7 @@ def pick1(posts, key, model, log=print):
     if key and len(posts) > 1:
         try:
             lines = '\n'.join(f'{i}. {headline(p["text"])[:200]}' for i, p in enumerate(posts))
-            body = json.dumps({'model': model, 'max_tokens': 60,
+            body = json.dumps({'model': model, 'max_tokens': 1000,
                                'messages': [{'role': 'user', 'content': PICK_PROMPT % lines}]}).encode()
             req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=body, headers={
                 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
