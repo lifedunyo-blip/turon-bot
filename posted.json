@@ -1,5 +1,4 @@
 [
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415669-datu-viborov",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415653-vserossiiskom-dne",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415646-parlament-frantsii",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/11/26/1415623-proveli-obmen",
@@ -2998,5 +2997,6 @@
 "KIND::pol",
 "D::1796793199::Москва Украина бўйича учтомонлама музокаралар форматини давом эттиришга очиқ",
 "LAST::1796793199",
-"BRKC::1796793321"
+"BRKC::1796793321",
+"BRKC::1796794023"
 ]
