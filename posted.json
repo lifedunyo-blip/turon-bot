@@ -1,9 +1,4 @@
 [
-"LAST::1795951398",
-"BRKC::1795951638",
-"BRKC::1795952286",
-"BRKC::1795952947",
-"Daryo.uz::https://daryo.uz/2026/11/29/zelenskiy-ukraina-front-chizigida-ot-ochishni-toxtatishga-tayyorligini-aytdi/",
 "Euronews::https://www.euronews.com/2026/11/29/pakistan-sends-its-troops-to-help-defend-saudi-arabia-as-houthis-ramp-up-attacks",
 "Washington Post::https://www.washingtonpost.com/world/2026/11/29/cusp-forming-new-israeli-government-eisenkot-meets-with-netanyahu/",
 "AP News::CBMisAFBVV95cUxNbEN2eWpEYnUtZ2NrX1RpUU8xRGc1ckpRQzBhdElncEpiLTNZeGFLeVlwUS10Y2p4eEdKYW5IWXFsQ0c4cHlkckxVM09qVW1tcURfRW9xYmg5b3U4dkpkRmEzZU5KMDVld29ycjM3Rms2aTFqcnVFUDJXM3JsZ0ZxNW5VcXJfQUhPT05mQm13SDNFcWFsdjZZLXFlUkFudEJxN0NScjdmbWxHUFE1bGpOcA",
@@ -2998,5 +2993,10 @@
 "T::Путин Россия Европага ҳужум қилишни режалаштирмаётганини айтди",
 "KIND::pol",
 "D::1796900152::Путин Россия Европага ҳужум қилишни режалаштирмаётганини айтди",
-"LAST::1796900152"
+"LAST::1796900152",
+"Kyiv Independent::6b1a6934387329006a8be2c2",
+"T::Россия ҳужумлари Украинада 5 киши ҳалок бўлди, 60 киши жароҳатланди",
+"KIND::war",
+"D::1796902624::Россия ҳужумлари Украинада 5 киши ҳалок бўлди, 60 киши жароҳатланди",
+"LAST::1796902624"
 ]
