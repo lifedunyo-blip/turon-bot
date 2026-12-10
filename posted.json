@@ -1,8 +1,4 @@
 [
-"KIND::war",
-"D::1795988739::Россия бир ҳафтада Украинага 3500 дан ортиқ дрон, бомба ва ракета билан ҳужум қилди",
-"BRK::1795988739",
-"BRKC::1795992437",
 "BRKC::1795993082",
 "BRKC::1795993727",
 "BRKC::1795994371",
@@ -2998,5 +2994,9 @@
 "Al Jazeera::https://www.aljazeera.com/?t=1796909838",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/10/1419924-aizenkot-smenil-netanyahu",
 "RBK::rssexport.rbc.ru:politics:6b1b092f625baf0177d80160",
-"BRKC::1796939608"
+"BRKC::1796939608",
+"BRKC::1796940261",
+"Financial Times::d4c838ac-6443-4d6e-ad47-88dd5a71d62d",
+"Bloomberg::TPUKREVTTD0400",
+"Al Jazeera::https://www.aljazeera.com/?t=1796935443"
 ]
