@@ -1,11 +1,4 @@
 [
-"RBK::rssexport.rbc.ru:politics:6b0b15e4d561dba2df866fe8",
-"T::Виткофф АҚШ Сенати қўмитасида Украина бўйича ёпиқ брифинг ўтказади",
-"D::1795904418::Виткофф АҚШ Сенати қўмитасида Украина бўйича ёпиқ брифинг ўтказади",
-"LAST::1795904418",
-"Kyiv Independent::6b0b39e3abb9e9006ae8d99a",
-"T::Россия Одесса вилоятидаги дон омборига ҳужум қилди, донлар нобуд бўлди",
-"D::1795907406::Россия Одесса вилоятидаги дон омборига ҳужум қилди, донлар нобуд бўлди",
 "New York Times::https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
 "France 24 (AFP)::1d115e88-eb57-11f1-9953-5dd1337c11fb",
 "T::Украина Россия зарбалари оқибатлари ҳақидаги хабарларга чеклов қўяди",
@@ -2998,5 +2991,12 @@
 "RBK::rssexport.rbc.ru:politics:6b19ff5f9853db36a62b261c",
 "BRKC::1796875959",
 "Euronews::https://www.euronews.com/2026/12/10/drone-attack-on-colombian-president-de-la-espriellas-helicopter-kills-one",
-"BRKC::1796876621"
+"BRKC::1796876621",
+"IGR::20261210::1796876846",
+"TGV::20261210::1796876914",
+"Foreign Policy::https://foreignpolicy.com/?p=1249396",
+"T::Modining Kanadadagi aylanma yo'li diplomatik burilishni aks ettiradi",
+"KIND::pol",
+"D::1796876917::Modining Kanadadagi aylanma yo'li diplomatik burilishni aks ettiradi",
+"LAST::1796876917"
 ]
