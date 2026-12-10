@@ -1,11 +1,4 @@
 [
-"RBK::rssexport.rbc.ru:politics:6b0bf8ed3eca57a55b6d9f2c",
-"T::Песков Германия ташқи ишлар вазирининг Россия билан тинчлик ҳақидаги сўзларини баҳолади",
-"D::1795949625::Песков Германия ташқи ишлар вазирининг Россия билан тинчлик ҳақидаги сўзларини баҳолади",
-"LAST::1795949625",
-"BRKC::1795949745",
-"BRKC::1795950385",
-"Urushlar (dunyo)::CBMirAFBVV95cUxQR3dkZzRLbnl1WVFlalNDRjhldWdzYjJjZnBUQUdzSkptZU9KU0EtQnVWbjkyWXM1aEVOUUIzM3QxeFV2M3hFZzk5bGduZV9Ka0ZDYW9QMVpvR25jUVViX3JFRFNUM25TdlAwRkdzcnNEOVNId0Q0b0lnNktGcDJ4eGdXM3hGZVJTQXNTYm4xQS1xdEtzb1Bxb0gxVzRlTTRYbXEtZnF4NGRRcnBs",
 "BRKC::1795951031",
 "France 24 (AFP)::fd6dee64-ebda-11f1-9397-3f53d20cad79",
 "T::Yaman hutiylari Qizil dengiz portlariga tahdid solayotgan bir paytda Pokiston Saudiya Arabistoniga qo‘shin yubormoqda",
@@ -2998,5 +2991,12 @@
 "T::Путин: Россиянинг тактик ядровий арсенали НАТО потенциалидан бир неча баравар катта",
 "KIND::war",
 "D::1796897672::Путин: Россиянинг тактик ядровий арсенали НАТО потенциалидан бир неча баравар катта",
-"LAST::1796897672"
+"LAST::1796897672",
+"BRKC::1796899754",
+"Kommersant::https://www.kommersant.ru/doc/9167927",
+"Bloomberg::TPQGV2T9NJLX00",
+"T::Путин Калининград мудофаасини кучайтиришни буюрди",
+"KIND::war",
+"D::1796899826::Путин Калининград мудофаасини кучайтиришни буюрди",
+"BRK::1796899826"
 ]
