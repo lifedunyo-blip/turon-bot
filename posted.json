@@ -1,11 +1,4 @@
 [
-"BRKC::1795951031",
-"France 24 (AFP)::fd6dee64-ebda-11f1-9397-3f53d20cad79",
-"T::Yaman hutiylari Qizil dengiz portlariga tahdid solayotgan bir paytda Pokiston Saudiya Arabistoniga qo‘shin yubormoqda",
-"D::1795951384::Yaman hutiylari Qizil dengiz portlariga tahdid solayotgan bir paytda Pokiston Saudiya Arabistoniga qo‘shin yubormoqda",
-"UNIAN (video)::uniannet/208416",
-"T::Украина кредит маблағларини фақат Россия репарация тўлагач қайтаради — фон дер Ляйен",
-"D::1795951398::Украина кредит маблағларини фақат Россия репарация тўлагач қайтаради — фон дер Ляйен",
 "LAST::1795951398",
 "BRKC::1795951638",
 "BRKC::1795952286",
@@ -2998,5 +2991,12 @@
 "T::Путин Калининград мудофаасини кучайтиришни буюрди",
 "KIND::war",
 "D::1796899826::Путин Калининград мудофаасини кучайтиришни буюрди",
-"BRK::1796899826"
+"BRK::1796899826",
+"New York Times::https://www.nytimes.com/2026/12/10/world/europe/putin-news-conference-russia-war.html",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/10/1419665-putin-yadernie-zaryadi",
+"Gorizont::gorizont_uz/71792",
+"T::Путин Россия Европага ҳужум қилишни режалаштирмаётганини айтди",
+"KIND::pol",
+"D::1796900152::Путин Россия Европага ҳужум қилишни режалаштирмаётганини айтди",
+"LAST::1796900152"
 ]
