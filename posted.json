@@ -1,9 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9145167",
-"T::Ливия Ташқи ишлар вазирлиги Бенгази порти зарбаси сабабли БМТга шикоят юборди",
-"D::1795930409::Ливия Ташқи ишлар вазирлиги Бенгази порти зарбаси сабабли БМТга шикоят юборди",
-"LAST::1795930409",
-"Anadolu Ajansi::4141763",
 "T::Эрон армияси: АҚШ Ҳурмузгонда балиқчи қайиғига дрон ҳужуми уюштирди",
 "D::1795934042::Эрон армияси: АҚШ Ҳурмузгонда балиқчи қайиғига дрон ҳужуми уюштирди",
 "Al Jazeera::https://www.aljazeera.com/?t=1795922023",
@@ -2998,5 +2993,10 @@
 "KIND::war",
 "TECH::20261210::1796884790",
 "D::1796884790::Xitoy kosmik qurollanishning kuchayishini sinovdan o'tkazdi",
-"LAST::1796884790"
+"LAST::1796884790",
+"France 24 (AFP)::550cb1a8-f461-11f1-ad53-bd71d1119e8e",
+"T::Jonli efir: Rossiya Putinning yil yakunidagi matbuot anjumani oldidan Ukraina portini nishonga oldi",
+"KIND::pol",
+"D::1796887325::Jonli efir: Rossiya Putinning yil yakunidagi matbuot anjumani oldidan Ukraina portini nishonga oldi",
+"LAST::1796887325"
 ]
