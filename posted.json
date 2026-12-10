@@ -1,10 +1,4 @@
 [
-"Kun.uz::https://kun.uz/news/2026/11/29/zelenskiy-harbiylarga-qrim-koprigini-butunlay-vayron-qilishni-buyurdi-62732",
-"T::Zelenskiy harbiylarga Qrim ko‘prigini butunlay vayron qilishni buyurdi",
-"D::1795942310::Zelenskiy harbiylarga Qrim ko‘prigini butunlay vayron qilishni buyurdi",
-"Al Jazeera::https://www.aljazeera.com/?t=1795931262",
-"T::Зеленский Украина Ливия суверенитетини ҳурмат қилишини билдирди",
-"D::1795942326::Зеленский Украина Ливия суверенитетини ҳурмат қилишини билдирди",
 "LAST::1795942326",
 "Kyiv Independent::6b0bcf5babb9e9006ae92636",
 "T::Бош штаб: Россия Украинада 1 653 465 нафар аскарини йўқотди",
@@ -2998,5 +2992,11 @@
 "LAST::1796889953",
 "BRKC::1796890195",
 "BRKC::1796890883",
-"BRKC::1796891571"
+"BRKC::1796891571",
+"BRKC::1796892279",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28402613",
+"T::АҚШ Киевдан FBI директорининг визити пайтида Москвага ҳужум қилмасликни талаб қилди",
+"KIND::war",
+"D::1796892376::АҚШ Киевдан FBI директорининг визити пайтида Москвага ҳужум қилмасликни талаб қилди",
+"BRK::1796892376"
 ]
