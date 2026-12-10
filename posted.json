@@ -1,10 +1,4 @@
 [
-"T::Испанияда ўнг қанот ҳукуматга кириши мумкин бўлган сайлов бошланди",
-"D::1795947818::Испанияда ўнг қанот ҳукуматга кириши мумкин бўлган сайлов бошланди",
-"LAST::1795947818",
-"Kyiv Independent::6b0bfabaabb9e9006ae93cab",
-"T::Зеленский: Украина жорий фронт чизиғи бўйлаб ўт очишни тўхтатишга тайёр",
-"D::1795949614::Зеленский: Украина жорий фронт чизиғи бўйлаб ўт очишни тўхтатишга тайёр",
 "RBK::rssexport.rbc.ru:politics:6b0bf8ed3eca57a55b6d9f2c",
 "T::Песков Германия ташқи ишлар вазирининг Россия билан тинчлик ҳақидаги сўзларини баҳолади",
 "D::1795949625::Песков Германия ташқи ишлар вазирининг Россия билан тинчлик ҳақидаги сўзларини баҳолади",
@@ -2998,5 +2992,11 @@
 "T::Netanyaxu hukumatini tugatish uchun Isroilda Eisenkot va Haredim o'rtasidagi kelishuv",
 "KIND::pol",
 "D::1796896096::Netanyaxu hukumatini tugatish uchun Isroilda Eisenkot va Haredim o'rtasidagi kelishuv",
-"BRK::1796896096"
+"BRK::1796896096",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/10/israeli-parliament-expected-elevate-eisenkot-demote-netanyahu/",
+"RIA Novosti::https://ria.ru/20261210/putmn-2137454276.html",
+"T::Путин: Россиянинг тактик ядровий арсенали НАТО потенциалидан бир неча баравар катта",
+"KIND::war",
+"D::1796897672::Путин: Россиянинг тактик ядровий арсенали НАТО потенциалидан бир неча баравар катта",
+"LAST::1796897672"
 ]
