@@ -1,10 +1,4 @@
 [
-"D::1795926382::Вашингтон Пост: Эрон Старлинкдан АҚШ базаларига зарба бериш учун фойдаланган",
-"LAST::1795926382",
-"BBC News::https://www.bbc.co.uk/news/articles/cm5y10yydln3o#1",
-"T::Isroilning G‘azodagi tibbiy klinikaga uyushtirgan zarbasi oqibatida ikki xodim halok bo‘ldi, deya xabar beradi MSF",
-"D::1795930386::Isroilning G‘azodagi tibbiy klinikaga uyushtirgan zarbasi oqibatida ikki xodim halok bo‘ldi, deya xabar beradi MSF",
-"RBK::rssexport.rbc.ru:politics:6b0b945a5a7947f1a6014924",
 "Kommersant::https://www.kommersant.ru/doc/9145167",
 "T::Ливия Ташқи ишлар вазирлиги Бенгази порти зарбаси сабабли БМТга шикоят юборди",
 "D::1795930409::Ливия Ташқи ишлар вазирлиги Бенгази порти зарбаси сабабли БМТга шикоят юборди",
@@ -2998,5 +2992,11 @@
 "T::Журналистлар «Итоги года с Владимиром Путиным» дастури учун навбатга туришди",
 "KIND::pol",
 "D::1796884561::Журналистлар «Итоги года с Владимиром Путиным» дастури учун навбатга туришди",
-"BRK::1796884561"
+"BRK::1796884561",
+"The Diplomat::https://thediplomat.com/2026/12/chinas-test-an-escalation-in-space-weaponization/",
+"T::Xitoy kosmik qurollanishning kuchayishini sinovdan o'tkazdi",
+"KIND::war",
+"TECH::20261210::1796884790",
+"D::1796884790::Xitoy kosmik qurollanishning kuchayishini sinovdan o'tkazdi",
+"LAST::1796884790"
 ]
