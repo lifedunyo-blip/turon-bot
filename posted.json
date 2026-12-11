@@ -1,10 +1,4 @@
 [
-"BRKC::1796084381",
-"BRKC::1796085045",
-"Al Jazeera::https://www.aljazeera.com/?t=1796075512",
-"T::Саудия Арабистонидаги газ объекти зарбага учради, ҳуситлар ҳужум уюштирганини даъво қилмоқда",
-"KIND::war",
-"D::1796085130::Саудия Арабистонидаги газ объекти зарбага учради, ҳуситлар ҳужум уюштирганини даъво қилмоқда",
 "BRK::1796085130",
 "Financial Times::f8c9d39f-16be-40b3-bcea-dacb1d17d706",
 "T::Ким Чен Ын Хитойда Си Цзинпин билан музокаралар ўтказмоқда",
@@ -2998,5 +2992,11 @@
 "BRKC::1796976903",
 "Gorizont::gorizont_uz/71823",
 "BRKC::1796977550",
-"BRKC::1796978191"
+"BRKC::1796978191",
+"RBK::rssexport.rbc.ru:politics:6b1b8d066cf4333089278316",
+"The Diplomat::https://thediplomat.com/2026/12/north-korea-fires-ballistic-missiles-a-week-after-kims-china-trip/",
+"T::Shimoliy Koreya Kimning Xitoyga safaridan bir hafta o‘tib ballistik raketalarni uchirdi",
+"KIND::war",
+"D::1796978460::Shimoliy Koreya Kimning Xitoyga safaridan bir hafta o‘tib ballistik raketalarni uchirdi",
+"LAST::1796978460"
 ]
