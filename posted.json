@@ -1,10 +1,4 @@
 [
-"DW::80095243",
-"T::Kim Chen In aloqalarni mustahkamlash maqsadida Xitoy rahbari Si Szinpinga ilk davlat tashrifini amalga oshiradi",
-"KIND::pol",
-"D::1796049914::Kim Chen In aloqalarni mustahkamlash maqsadida Xitoy rahbari Si Szinpinga ilk davlat tashrifini amalga oshiradi",
-"LAST::1796049914",
-"BRKC::1796050154",
 "BRKC::1796051822",
 "Euronews::https://www.euronews.com/video/2026/11/29/ukraine-deadly-attacks-hit-residential-buildings-in-zaporizhzhia-and-odesa",
 "T::Украинада Запорожье ва Одессада турар жой биноларига ҳалокатли ҳужумлар уюштирилди",
@@ -2998,5 +2992,11 @@
 "BRKC::1796964978",
 "BRKC::1796965621",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/11/1419939-obyavil-ssha",
-"Kommersant::https://www.kommersant.ru/doc/9168516"
+"Kommersant::https://www.kommersant.ru/doc/9168516",
+"IGP::20261211::1796965859",
+"The Diplomat::https://thediplomat.com/2026/12/can-the-us-reassure-japan-and-south-korea-about-its-nuclear-umbrella/",
+"T::AQSh Yaponiya va Janubiy Koreyani yadroviy soyabonga ishontira oladimi?",
+"KIND::war",
+"D::1796965874::AQSh Yaponiya va Janubiy Koreyani yadroviy soyabonga ishontira oladimi?",
+"LAST::1796965874"
 ]
