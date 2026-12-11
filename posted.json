@@ -1,10 +1,4 @@
 [
-"Bloomberg::TPD1W5R24U8U00",
-"T::НАТО Украина устида Россия ракеталарини уриб тушириш таклифини қўллаб-қувватламайди",
-"KIND::war",
-"D::1796128390::НАТО Украина устида Россия ракеталарини уриб тушириш таклифини қўллаб-қувватламайди",
-"LAST::1796128390",
-"BRKC::1796128872",
 "BRKC::1796129513",
 "BRKC::1796130153",
 "IGP::20261201::1796130841",
@@ -2998,5 +2992,11 @@
 "T::Трамп G20 саммити учун Флоридада жаҳон етакчиларини кутиб олади",
 "KIND::pol",
 "D::1797008256::Трамп G20 саммити учун Флоридада жаҳон етакчиларини кутиб олади",
-"BRK::1797008256"
+"BRK::1797008256",
+"BRKC::1797011864",
+"Kyiv Independent::6b1c354c387329006a8ce9e9",
+"T::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
+"KIND::war",
+"D::1797011932::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
+"BRK::1797011932"
 ]
