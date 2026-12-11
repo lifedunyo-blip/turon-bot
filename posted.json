@@ -1,10 +1,4 @@
 [
-"BRKC::1796000701",
-"UNIAN (video)::uniannet/208449",
-"T::Trampning prezidentlik muddatining boshida men unga Ukrainaga Rossiyani urushni toʻxtatishga majburlashi kerak boʻlgan “gʻalaba paketi”ni taqdim etishni taklif qilgandim - Zelenskiy",
-"KIND::war",
-"D::1796003421::Trampning prezidentlik muddatining boshida men unga Ukrainaga Rossiyani urushni toʻxtatishga majburlashi kerak boʻlgan “gʻalaba paketi”ni taqdim etishni taklif qilgandim - Zelenskiy",
-"LAST::1796003421",
 "BRKC::1796003541",
 "SVC::2026-11-30-kurs",
 "BRKC::1796004179",
@@ -2998,5 +2992,11 @@
 "T::КХДР: АҚШ ва Корея Республикаси ядровий кучлар нишонига айланди",
 "KIND::war",
 "D::1796947558::КХДР: АҚШ ва Корея Республикаси ядровий кучлар нишонига айланди",
-"BRK::1796947558"
+"BRK::1796947558",
+"Foreign Policy::https://foreignpolicy.com/?p=1249570",
+"Bloomberg::TPU26XKJH6V700",
+"T::Трамп: АҚШ Хитой билан савдо келишувини узайтиради",
+"KIND::war",
+"D::1796950892::Трамп: АҚШ Хитой билан савдо келишувини узайтиради",
+"LAST::1796950892"
 ]
