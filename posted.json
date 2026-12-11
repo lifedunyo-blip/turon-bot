@@ -1,10 +1,4 @@
 [
-"Kyiv Independent::6b0c6541abb9e9006ae9779e",
-"Bloomberg::TP9PKFT9NJLS00",
-"T::Пакистон Саудия Арабистонига ҳарбийлар жўнатди, Ҳутий ҳужумлари кучаймоқда",
-"KIND::war",
-"D::1796000581::Пакистон Саудия Арабистонига ҳарбийлар жўнатди, Ҳутий ҳужумлари кучаймоқда",
-"LAST::1796000581",
 "BRKC::1796000701",
 "UNIAN (video)::uniannet/208449",
 "T::Trampning prezidentlik muddatining boshida men unga Ukrainaga Rossiyani urushni toʻxtatishga majburlashi kerak boʻlgan “gʻalaba paketi”ni taqdim etishni taklif qilgandim - Zelenskiy",
@@ -2998,5 +2992,11 @@
 "BRKC::1796944881",
 "BRKC::1796945537",
 "BRKC::1796946190",
-"BRKC::1796946841"
+"BRKC::1796946841",
+"BRKC::1796947497",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28406349",
+"T::КХДР: АҚШ ва Корея Республикаси ядровий кучлар нишонига айланди",
+"KIND::war",
+"D::1796947558::КХДР: АҚШ ва Корея Республикаси ядровий кучлар нишонига айланди",
+"BRK::1796947558"
 ]
