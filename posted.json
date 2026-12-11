@@ -1,14 +1,4 @@
 [
-"BRKC::1796129513",
-"BRKC::1796130153",
-"IGP::20261201::1796130841",
-"IGS::20261201::1796130854",
-"Bloomberg::TPCRQ8N3N09200",
-"T::Исроил мухолифат раҳбари Эйзенкот Трамп билан биринчи марта гаплашди",
-"KIND::pol",
-"D::1796130896::Исроил мухолифат раҳбари Эйзенкот Трамп билан биринчи марта гаплашди",
-"LAST::1796130896",
-"BRKC::1796131018",
 "BRKC::1796131657",
 "BRKC::1796132298",
 "BRKC::1796132942",
@@ -2998,5 +2988,15 @@
 "T::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
 "KIND::war",
 "D::1797011932::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
-"BRK::1797011932"
+"BRK::1797011932",
+"BRKC::1797015567",
+"Financial Times::1f659276-6b8d-47a9-8eab-72d02a3b3b73",
+"Bloomberg::TPW4TQVTTCZY00",
+"France 24 (AFP)::85bc40ea-f581-11f1-97f1-673568a368ec",
+"Daryo.uz::https://daryo.uz/2026/12/11/tramp-putin-bilan-ukrainada-yangi-yil-va-rojdestvo-kunlari-ot-ochishni-toxtatishga-kelishib-oldi/",
+"RIA Novosti (video)::rian_ru/351442",
+"T::Медведев: Россияга қарши оммавий неядерли ҳужумлар ядровий жавоб билан учраши мумкин",
+"KIND::war",
+"D::1797015661::Медведев: Россияга қарши оммавий неядерли ҳужумлар ядровий жавоб билан учраши мумкин",
+"BRK::1797015661"
 ]
