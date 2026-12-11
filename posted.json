@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"D::1796011764::Аракчи: АҚШ билан бевосита музокараларда янги ривожланиш йўқ",
-"LAST::1796011764",
-"BRKC::1796011884",
-"BRKC::1796012527",
 "BRKC::1796013171",
 "BRKC::1796013815",
 "New York Times::https://www.nytimes.com/2026/11/29/world/asia/kim-jong-un-north-korea-china-visit.html",
@@ -2998,5 +2993,10 @@
 "BRKC::1796956486",
 "BRKC::1796957171",
 "BRKC::1796957822",
-"Kommersant::https://www.kommersant.ru/doc/9168559"
+"Kommersant::https://www.kommersant.ru/doc/9168559",
+"Al Jazeera::https://www.aljazeera.com/?t=1796939911",
+"T::Эрон уруши: Теҳрон энергия танқислиги туфайли баъзи мактабларни ёпмоқда",
+"KIND::war",
+"D::1796958408::Эрон уруши: Теҳрон энергия танқислиги туфайли баъзи мактабларни ёпмоқда",
+"LAST::1796958408"
 ]
