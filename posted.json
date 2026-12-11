@@ -1,13 +1,5 @@
 [
 "KIND::pol",
-"D::1796109477::Испанияда ўнг кучлар ғалабаси Санчес ҳукуматини тугатди",
-"LAST::1796109477",
-"BRKC::1796109837",
-"BRKC::1796110479",
-"Kyiv Independent::6b0e56a9abb9e9006aea8c42",
-"Euronews::https://www.euronews.com/2026/12/01/trump-committed-to-gaza-peace-plan-after-board-of-peace-talks",
-"T::Tramp Tinchlik kengashi muzokaralaridan so‘ng G‘azo tinchlik rejasiga “sodiq qoldi”",
-"KIND::pol",
 "D::1796113374::Tramp Tinchlik kengashi muzokaralaridan so‘ng G‘azo tinchlik rejasiga “sodiq qoldi”",
 "LAST::1796113374",
 "BRKC::1796113496",
@@ -2998,5 +2990,13 @@
 "KIND::pol",
 "D::1796991101::Украина Миллий банки раҳбари Зеленский билан зиддиятлар сабабли истеъфога чиқди",
 "LAST::1796991101",
-"BRKC::1796991343"
+"BRKC::1796991343",
+"BRKC::1796991987",
+"UzA::https://uza.uz/oz/posts/isroilda-netanyahu-davri-tugadi-uning-orniga-kelgan-gadi-ayzenkot-kim_957402",
+"Kommersant::https://www.kommersant.ru/doc/9182688",
+"UzVideo::uzvideo/26579",
+"T::🇮🇱🇺🇸 Эйзенкот Трамп билан илк бор телефонда гаплашди",
+"KIND::pol",
+"D::1796992063::🇮🇱🇺🇸 Эйзенкот Трамп билан илк бор телефонда гаплашди",
+"BRK::1796992063"
 ]
