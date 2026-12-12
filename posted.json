@@ -1,10 +1,4 @@
 [
-"BRKC::1796217201",
-"BRKC::1796217844",
-"The Guardian::https://www.theguardian.com/world/2026/dec/02/russia-ukraine-war-nato-marco-rubio-europe",
-"IGP::20261202::1796218324",
-"The Diplomat::https://thediplomat.com/2026/12/is-russia-seeking-to-contain-kazakhstans-pragmatic-geopolitics/",
-"T::Rossiya Qozogʻistonning pragmatik geosiyosatini oʻz ichiga olmoqchimi?",
 "KIND::pol",
 "D::1796218338::Rossiya Qozogʻistonning pragmatik geosiyosatini oʻz ichiga olmoqchimi?",
 "LAST::1796218338",
@@ -2998,5 +2992,11 @@
 "Kommersant::https://www.kommersant.ru/doc/9183549",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/12/1420339-tramp-uzhin-s-si",
 "RIA Novosti::https://ria.ru/20261212/tramp-2137998763.html",
-"BRKC::1797095750"
+"BRKC::1797095750",
+"BRKC::1797096397",
+"RIA Novosti::https://ria.ru/20261212/tramp-2138009273.html",
+"T::Трамп Зеленскийдан Путин билан музокаралар учун Москвага боришни талаб қилди",
+"KIND::pol",
+"D::1797096456::Трамп Зеленскийдан Путин билан музокаралар учун Москвага боришни талаб қилди",
+"BRK::1797096456"
 ]
