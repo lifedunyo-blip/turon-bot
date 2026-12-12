@@ -1,11 +1,4 @@
 [
-"Washington Post::https://www.washingtonpost.com/world/2026/12/02/rubio-warns-growing-risk-war-ukraine-spreading-other-countries/",
-"T::НАТО’нинг эҳтиёткор жавоби шарқий давлатларни норози қилмоқда",
-"KIND::war",
-"D::1796223428::НАТО’нинг эҳтиёткор жавоби шарқий давлатларни норози қилмоқда",
-"LAST::1796223428",
-"BRKC::1796223550",
-"BRKC::1796224198",
 "BRKC::1796225458",
 "Washington Post::https://www.washingtonpost.com/politics/2026/12/02/china-recently-tested-space-weapon-pentagon-says/",
 "The Guardian::https://www.theguardian.com/world/live/2026/dec/02/nato-mark-rutte-russia-ukraine-us-marc-rubio-france-latvia-poland-europe-latest-updates",
@@ -2998,5 +2991,12 @@
 "T::🇺🇿🇺🇸 Трамп ​Мирзиёев билан учрашув ўтказади",
 "KIND::pol",
 "D::1797107484::🇺🇿🇺🇸 Трамп ​Мирзиёев билан учрашув ўтказади",
-"BRK::1797107484"
+"BRK::1797107484",
+"BRKC::1797111122",
+"France 24 (AFP)::9471972c-f66a-11f1-8772-fd5cc9149a6b",
+"Hurriyet::https://www.hurriyet.com.tr/gundem/ateskes-tartismasi-trumptan-telefonda-sesini-yukseltti-43412015",
+"T::O't ochishni to'xtatish muhokamasi! Tramp telefonda ovozini baland qildi",
+"KIND::war",
+"D::1797111209::O't ochishni to'xtatish muhokamasi! Tramp telefonda ovozini baland qildi",
+"BRK::1797111209"
 ]
