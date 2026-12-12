@@ -332,6 +332,7 @@ POLITICS IS THE TOP PRIORITY of this channel. Prefer the most important and most
 8-9 = important and sensational politics and diplomacy: sharp statements or striking moments between world leaders, key decisions of presidents and governments, big diplomatic moves, major military developments;
 6-7 = other significant political, diplomatic or military news; and only the BIGGEST non-political events: plane crashes and major accidents with many deaths, big natural disasters with victims, new weapons or space/military technology tests; striking technology and science breakthroughs (new drones and drone swarms, world speed or tech records, NASA and space missions, breakthrough AI from big labs or agencies, major medical and scientific discoveries) - only the most important and sensational ones;
 3-5 = minor or local politics, opinion pieces and analysis, small accidents or disasters, protests and rallies; 0-2 = coups and coup attempts, sports, culture, business, ordinary crime, routine weather, celebrity news, deaths of famous people, travel, history.
+OUR AUDIENCE IS IN UZBEKISTAN: add +2 (max 10) to news directly about Uzbekistan, Central Asia (Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Afghanistan), Russia/China/Turkey relations with Central Asia, migrants, gas, energy, prices, currency and the economy that affect people in Uzbekistan — our Instagram statistics show these topics get by far the most views and the longest watch time. Distant wars and foreign domestic politics without a link to the region are watched less.
 Return ONLY JSON: {"scores": [n1, n2, ...]} with exactly one integer per headline, in order.
 
 Headlines:
@@ -359,6 +360,8 @@ def ai_rank(items):
 # Texnologiya va fan yangiliklari (kuniga 2-3 ta): dronlar, rekordlar, NASA/kosmos, AI, tibbiy kashfiyotlar
 TECH = _re.compile(r"(NASA|НАСА|SpaceX|Starship|Blue Origin|Roscosmos|Роскосмос|artificial intelligence|\bAI\b|\bИИ\b|нейросет|искусствен|sun.iy intellekt|сунъий интеллект|robot|робот|quantum|квант|satellite|спутник|йўлдош|yo.ldosh|space|космос|косми|kosmik|orbit|орбит|\bMars\b|Марс|record|рекорд|breakthrough|discover|открыти|кашфиёт|kashfiyot|cancer|саратон|saraton|vaccine|вакцин|swarm|рой |дрон|drone|dron|supercomputer|суперкомпьют|OpenAI|Nvidia|Google|Apple|Tesla|scientist|учён|ученые|olimlar|олимлар|ilm-fan|илм-фан|илмий|ilmiy|scientific|геном|genome|DNA|ДНК)", _re.I)
 _NOT_TECH = _re.compile(r"(kill|attack|war\b|урушда|убит|strike|shot down|погиб|атак|удар|сбит|hujum|halok|ҳалок|ҳужум|зарба|zarba|урилди|qurbon|қурбон)", _re.I)
+
+REGION = _re.compile(r"(Ўзбек|Узбек|Uzbek|O.zbek|Тошкент|Ташкент|Tashkent|Марказий Осиё|Центральн\w* Ази|Central Asia|Қозоғ|Казах|Kazakh|Қирғиз|Кыргыз|Киргиз|Kyrgyz|Тожик|Таджик|Tajik|Туркман|Turkmen|Афғон|Афган|Afghan|мигрант|migrant|Жапаров|Тоқаев|Токаев|Мирзиёев|Мирзиеев|Mirziyoyev|Раҳмон|Рахмон)", _re.I)
 
 def is_tech(it):
  t = it.get('title', '')
@@ -757,7 +760,7 @@ def run_once():
     if IG.enabled():
      # Instagram tartibi (kuniga): 3 ta Reels (eng shov-shuvli), 3 ta lenta posti, 3 ta istoriya + 21:00 dayjest
      # Yangilikning o'z rasmi/videosi bo'lsa — asli chiqadi, bo'lmasa TURON kartochkasi
-     def _quota(tag, limit, gap_h):
+     def _quota(tag, limit, gap_h, soon=False):
       day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
       marks = [s for s in seen_list if s.startswith(tag + '::' + day + '::')]
       if len(marks) >= limit:
@@ -766,7 +769,7 @@ def run_once():
       last = int(marks[-1].rsplit('::', 1)[1]) if marks else int(now_l // 86400 * 86400 - 5 * 3600 + 6 * 3600)
       since = time.time() - last
       # shov-shuvli bo'lsa oraliq gap_h soat; bo'lmasa ham kunlik me'yor to'lishi uchun gap_h+1 soatdan keyin
-      if since < gap_h * 3600 or (not hot and since < (gap_h + 1) * 3600):
+      if since < gap_h * 3600 or (not (hot or soon) and since < (gap_h + 1) * 3600):
        return None
       return f'{tag}::{day}::{int(time.time())}'
      _media = {}
@@ -808,14 +811,17 @@ def run_once():
        if 'm' not in _vm:
         _vm['m'] = None
         try:
-         _vm['m'] = VO.news_video(text, cl['title'], label, _img())
+         _vm['m'] = VO.news_video(text, cl.get('hook') or cl['title'], label, _img())
         except Exception as e:
          log(f'  IG: ovozli video bo\'lmadi ({e})')
        return _vm['m']
-      q = _quota('IGR', 4, 3)
+      # Instagram statistikasi (12.12.2026): Reels lentadagi rasmdan ~20 barobar ko'p ko'riladi —
+      # kuniga 6 ta ovozli Reels, rasmli lenta posti yo'q; O'zbekiston/Markaziy Osiyo yangiligi navbatda oldinda
+      _reg = bool(REGION.search(cl['title'] + ' ' + cl.get('summary', '')))
+      q = _quota('IGR', 6, 2, soon=_reg)
       if q and _vmp4():
        try:
-        IG.post_reel_mp4(_vmp4(), text)
+        IG.post_reel_mp4(_vmp4(), text, question=cl.get('question'))
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
@@ -841,7 +847,7 @@ def run_once():
           log(f'  YouTube xato: {e}')
        except Exception as e:
         log(f'  Instagram Reels xato: {e}')
-      q = None if reel_done else _quota('IGP', 2, 4)
+      q = None  # rasmli lenta posti o'chirilgan (statistika: o'rtacha 5 kishi ko'radi)
       if q:
        try:
         pc = None
