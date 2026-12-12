@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"D::1796178149::Эстония Россия билан чегара пунктларини олти ойга ёпди",
-"LAST::1796178149",
-"BRKC::1796178271",
-"BRKC::1796178924",
 "BRKC::1796179574",
 "BRKC::1796180223",
 "IGP::20261202::1796180568",
@@ -2998,5 +2993,10 @@
 "T::AQSh prezidenti Trampning Kubaga 2027 yilgacha harbiy aralashuvi mumkinligi haqidagi da’vosi",
 "KIND::war",
 "D::1797054717::AQSh prezidenti Trampning Kubaga 2027 yilgacha harbiy aralashuvi mumkinligi haqidagi da’vosi",
-"LAST::1797054717"
+"LAST::1797054717",
+"Kyiv Independent::6b1c8ea1387329006a8db66f",
+"T::Маҳаллий аҳоли маълумотига кўра, Украина дронлари Россия заводларига ҳужум қилди",
+"KIND::war",
+"D::1797057189::Маҳаллий аҳоли маълумотига кўра, Украина дронлари Россия заводларига ҳужум қилди",
+"LAST::1797057189"
 ]
