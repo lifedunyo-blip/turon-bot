@@ -1,11 +1,4 @@
 [
-"KIND::pol",
-"D::1796196534::Ким Чжон Ын Пекинда Си Цзиньпин билан музокара ўтказди",
-"BRK::1796196534",
-"Euronews::https://www.euronews.com/video/2026/12/02/chinas-xi-rolls-out-the-red-carpet-for-kim-jong-un-in-beijing",
-"T::Си Цзинпин Пекинда Ким Чен Ынни тантанавор кутиб олди",
-"KIND::pol",
-"D::1796198122::Си Цзинпин Пекинда Ким Чен Ынни тантанавор кутиб олди",
 "LAST::1796198122",
 "BRKC::1796200250",
 "France 24 (AFP)::9344ec6a-ee26-11f1-aea3-b1fd71ebcba4",
@@ -2998,5 +2991,12 @@
 "BRKC::1797073126",
 "Urushlar (ru)::CBMisAJBVV95cUxOUHdNVElmRGJNT1o5ZE1mckRYZTRMU3JuZFl6YVYzdHZndDJTMHJISzd1R0lkLWJSNmZnOVNBOFZmYTFaLUtwVTF2VjRFaUtyZzgtSUM3VFZMcUpaR2gzY0RQS2tvdGZIN2R5djhubERkQ3NmR1AxTG1JRnkzS3VhYlNNdnBiZDlTQUJ4dVRIUmtRaGtHd2tDZ0lQYzdFaVQ2SkhMNEMyM2U5eXN2RnJkVWlqNGxTYWhENVVuZXU5a1JhaTdmS0VsMFdRdFdlSGxsMWRlSUVkaERFYlBRY0lKdmtyb2JUdXBMZzRsQmdVWi1zQUJNSEZvd2pmM2FHbUxaYko5Rm42OGFRQk5UOFBrU19EbXJ2b1NWMEZLbkpxT0FKUE1EOVBwWGJwQVNSelR60gGwAkFVX3lxTE5Qd01USWZEYk1PWjlkTWZyRFhlNExTcm5kWXphVjN0dmd0MlMwckhLN3VHSWQtYlI2Zmc5U0E4VmZhMVotS3BVMXZWNEVpS3JnOC1JQzdUVkxxSlpHaDNjRFBLa290Zkg3ZHl2OG5sRGRDc2ZHUDFMbUlGeTNLdWFiU012cGJkOVNBQnh1VEhSa1Foa0d3a0NnSVBjN0VpVDZKSEw0QzIzZTl5c3ZGcmRVaWo0bFNhaEQ1VW5ldTlrUmFpN2ZLRWwwV1F0V2VIbGwxZGVJRWRoREViUFFjSUp2a3JvYlR1cExnNGxCZ1VaLXNBQk1IRm93amYzYUdtTFpiSjlGbjY4YVFCTlQ4UGtTX0RtcnZvU1YwRktuSnFPQUpQTUQ5UHBYYnBBU1J6VHo",
 "BRKC::1797073788",
-"BRKC::1797074439"
+"BRKC::1797074439",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/11/1420246-sbili-55-dronov",
+"Aniq.uz::https://aniq.uz/yangiliklar/eron-aqshning-uchta-red-dragon-zarbdor-droni-boshqaruvini-qulga-oldi",
+"T::Эрон АҚШнинг учта Red Dragon зарбдор дрони бошқарувини қўлга олди",
+"KIND::war",
+"TECH::20261212::1797074680",
+"D::1797074680::Эрон АҚШнинг учта Red Dragon зарбдор дрони бошқарувини қўлга олди",
+"LAST::1797074680"
 ]
