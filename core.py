@@ -128,7 +128,9 @@ If the source lists several statements or demands, the body may be one intro sen
 The last paragraph may briefly explain the background or significance, only if the source text supports it.
 Do not mention the outlet that published it (it is added separately).
 Also give the ISO 3166 alpha-2 codes of the 1-2 main countries involved (use EU or UN if relevant), and one topic from: attack, war, diplomacy, election, court, economy, space, disaster, other.
-Return ONLY JSON: {"title": "...", "body": "paragraph1\\n\\nparagraph2", "countries": ["XX"], "topic": "..."}
+Also write "hook": a 3-7 word Uzbek Cyrillic video headline that makes a viewer stop scrolling in the first second — a sharp question or the most striking fact or number from the source (no clickbait lies, no emoji), e.g. «Ўзбекистон газсиз қоладими?» or «Хитой: йилига 100 минг дрон».
+And "question": one short Uzbek Cyrillic question to readers about this news that invites them to comment (max 12 words), e.g. «Сизнингча, бу ўзбекистонликларга қандай таъсир қилади?».
+Return ONLY JSON: {"title": "...", "body": "paragraph1\\n\\nparagraph2", "countries": ["XX"], "topic": "...", "hook": "...", "question": "..."}
 
 Headline: %s
 Text: %s"""
@@ -167,7 +169,8 @@ def localize(item):
     if len(full) > len(item['summary']) + 100:
      item['summary'] = full
    d = ai_rewrite(item)
-   item.update(title=d['title'].strip(), summary=(d.get('body') or '').strip(), countries=d.get('countries') or [], topic=d.get('topic', ''), cyr=True)
+   item.update(title=d['title'].strip(), summary=(d.get('body') or '').strip(), countries=d.get('countries') or [], topic=d.get('topic', ''), cyr=True,
+               hook=(d.get('hook') or '').strip(), question=(d.get('question') or '').strip())
    return item
   except Exception as e:
    log(f'  AI ishlamadi, oddiy tarjima ishlatiladi ({e})')
