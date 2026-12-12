@@ -1,13 +1,4 @@
 [
-"UzVideo::uzvideo/26295",
-"UzVideo::uzvideo/26298",
-"UzVideo::uzvideo/26300",
-"Gorizont::gorizont_uz/71472",
-"Gorizont::gorizont_uz/71474",
-"Gorizont::gorizont_uz/71475",
-"Gorizont::gorizont_uz/71477",
-"France 24 (AFP)::efb9d256-edc9-11f1-a196-1f36ea683f6a",
-"T::Эстония Россия билан чегара пунктларини олти ойга ёпди",
 "KIND::war",
 "D::1796178149::Эстония Россия билан чегара пунктларини олти ойга ёпди",
 "LAST::1796178149",
@@ -2998,5 +2989,14 @@
 "T::Шавкат Мирзиёев рафиқаси ҳамроҳлигида Маями шаҳрига амалий ташриф билан келди",
 "KIND::pol",
 "D::1797054495::Шавкат Мирзиёев рафиқаси ҳамроҳлигида Маями шаҳрига амалий ташриф билан келди",
-"BRK::1797054495"
+"BRK::1797054495",
+"Gorizont::gorizont_uz/71855",
+"Burchak::burchak/57065",
+"Bloomberg::TPDSWLKK3NYA00",
+"Al Jazeera::https://www.aljazeera.com/?t=1797023205",
+"Anadolu Ajansi::4156411",
+"T::AQSh prezidenti Trampning Kubaga 2027 yilgacha harbiy aralashuvi mumkinligi haqidagi da’vosi",
+"KIND::war",
+"D::1797054717::AQSh prezidenti Trampning Kubaga 2027 yilgacha harbiy aralashuvi mumkinligi haqidagi da’vosi",
+"LAST::1797054717"
 ]
