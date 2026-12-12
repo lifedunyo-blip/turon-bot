@@ -161,12 +161,18 @@ def news_card(title, summary, source, label):
 HASHTAGS = '#янгиликлар #дунё #сиёсат #ўзбекистон #turon_new #yangiliklar'
 
 
-def caption_from(text):
+def caption_from(text, question=None):
     t = re.sub(r'<br\s*/?>', '\n', text or '')
     t = re.sub(r'<[^>]+>', '', t)
     t = html.unescape(t)
     t = re.sub(r'👆 ?@turon_new\s*(.*)', r'\1\n📲 Telegram: t.me/turon_new', t)
     t = re.sub(r'\n{3,}', '\n\n', t).strip()
+    extra = ''
+    if question:
+        extra += f'\n\n💬 {question.strip()} Фикрингизни изоҳда ёзинг 👇'
+    extra += '\n➕ Обуна бўлинг — энг муҳим янгиликлар ҳар куни: @turon_new'
+    k = t.find('📲 Telegram')
+    t = (t[:k].rstrip() + extra + '\n' + t[k:]) if k > 0 else t + extra
     tail = '\n\n' + HASHTAGS
     if len(t) + len(tail) > 2150:
         t = t[:2150 - len(tail)].rsplit(' ', 1)[0] + '…'
@@ -623,10 +629,10 @@ def post_feed_jpg(jpg, text):
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
 
 
-def post_reel_mp4(mp4, text):
+def post_reel_mp4(mp4, text, question=None):
     url = upload_file(mp4, 'mp4', 'video/mp4')
     ig = _ig()
-    cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'REELS', 'caption': caption_from(text),
+    cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'REELS', 'caption': caption_from(text, question),
                                'share_to_feed': 'true'}, 'POST')['id']
     _wait(cid)
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
