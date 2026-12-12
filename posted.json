@@ -1,10 +1,4 @@
 [
-"IGP::20261202::1796202970",
-"UzVideo::uzvideo/26302",
-"T::Хитой орбитада янги космик қуролни синовдан ўтказди",
-"KIND::war",
-"D::1796202988::Хитой орбитада янги космик қуролни синовдан ўтказди",
-"BRK::1796202988",
 "The War Zone::https://www.twz.com/?p=6611769",
 "T::General Atomics YFQ-42A дрони биринчи ракетасини ички қурол бўлимидан учирди",
 "KIND::war",
@@ -2998,5 +2992,11 @@
 "T::ЕИ Россияга қарши 22-санкциялар пакети бўйича дастлабки келишувга эришди",
 "KIND::pol",
 "D::1797079076::ЕИ Россияга қарши 22-санкциялар пакети бўйича дастлабки келишувга эришди",
-"BRK::1797079076"
+"BRK::1797079076",
+"Al Jazeera::https://www.aljazeera.com/?t=1797068029",
+"Foreign Policy::https://foreignpolicy.com/?p=1249623",
+"T::Eysenkot hokimiyatni egallaganligi sababli G'azo noaniqlikda qolmoqda",
+"KIND::pol",
+"D::1797079764::Eysenkot hokimiyatni egallaganligi sababli G'azo noaniqlikda qolmoqda",
+"LAST::1797079764"
 ]
