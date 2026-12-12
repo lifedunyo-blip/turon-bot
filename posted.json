@@ -1,10 +1,4 @@
 [
-"BRKC::1796186433",
-"BRKC::1796187074",
-"BRKC::1796187716",
-"IGP::20261202::1796188052",
-"Al Jazeera::https://www.aljazeera.com/?t=1796173297",
-"T::Eron ko'rfaz neft eksporti bilan tahdid qilmoqda, chunki Tramp kelishuvga erishmoqchi emasligini aytdi",
 "KIND::pol",
 "D::1796188070::Eron ko'rfaz neft eksporti bilan tahdid qilmoqda, chunki Tramp kelishuvga erishmoqchi emasligini aytdi",
 "LAST::1796188070",
@@ -2998,5 +2992,11 @@
 "T::АҚШ Сенати ҳукумат тўхтаб қолишининг олдини олувчи қонунни маъқуллади",
 "KIND::war",
 "D::1797064584::АҚШ Сенати ҳукумат тўхтаб қолишининг олдини олувчи қонунни маъқуллади",
-"LAST::1797064584"
+"LAST::1797064584",
+"BRKC::1797064825",
+"UzVideo::uzvideo/26622",
+"T::Москва мэри: 191 та дрон уриб туширилди",
+"KIND::war",
+"D::1797064889::Москва мэри: 191 та дрон уриб туширилди",
+"BRK::1797064889"
 ]
