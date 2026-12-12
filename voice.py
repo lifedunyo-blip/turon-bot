@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 VOICE = 'uz-UZ-SardorNeural'
 W, H, FPS = 1080, 1920, 30
-LEAD = 0.4
+LEAD = 0.15  # ovoz birinchi soniyadayoq boshlanadi (statistika: 46% birinchi 3 soniyada o'tib ketardi)
+CTA_S = 2.2  # oxirida "Обуна бўлинг" kartasi
 HERE = os.path.dirname(os.path.abspath(__file__))
 RED = (200, 16, 46)
 
@@ -435,7 +436,8 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     open(vo, 'wb').write(audio)
     words = [[w[0], w[1] + LEAD, w[2] + LEAD] for w in words]
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vo]))
-    total = LEAD + dur + 1.0
+    total = LEAD + dur + (CTA_S + 0.4 if brand and not full_jpg else 1.0)
+    cta_t = LEAD + dur + 0.4
 
     CW, CH, CX, CY = 1000, 562, 40, 470
     big = None
@@ -490,6 +492,14 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
             d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
     static = L
     chunks = _chunks(words) if caption else []
+    cta = None
+    if brand and not full_jpg:  # yakuniy chaqiriq: obuna bo'lish
+        cta = Image.new('RGBA', (W, H), (0, 0, 0, 170))
+        dc = ImageDraw.Draw(cta)
+        dc.rounded_rectangle((90, 760, W - 90, 1160), 48, fill=RED)
+        dc.text((W / 2, 870), 'ОБУНА БЎЛИНГ', font=_font(84), fill='white', anchor='mm')
+        dc.text((W / 2, 975), 'Энг муҳим янгиликлар', font=_font(48), fill='white', anchor='mm')
+        dc.text((W / 2, 1040), 'ҳар куни — @turon_new', font=_font(48), fill='white', anchor='mm')
 
     def frame(t):
         if full_jpg:
@@ -504,6 +514,9 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
             box = ((big.width - ww) / 2, (big.height - hh) / 2, (big.width + ww) / 2, (big.height + hh) / 2)
             fr.paste(big.resize((CW, CH), Image.BILINEAR, box=box), (CX, CY), mask)
         fr.paste(static, (0, 0), static)
+        if cta is not None and t >= cta_t:
+            fr.paste(cta, (0, 0), cta)
+            return fr
         c = next((c for c in chunks if c[0][1] - 0.05 <= t <= c[-1][2] + 0.5), None)
         if c:
             dd = ImageDraw.Draw(fr)
