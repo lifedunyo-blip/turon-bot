@@ -760,11 +760,16 @@ def run_once():
     if IG.enabled():
      # Instagram tartibi (kuniga): 3 ta Reels (eng shov-shuvli), 3 ta lenta posti, 3 ta istoriya + 21:00 dayjest
      # Yangilikning o'z rasmi/videosi bo'lsa — asli chiqadi, bo'lmasa TURON kartochkasi
-     def _quota(tag, limit, gap_h, soon=False):
+     def _quota(tag, limit, gap_h, soon=False, per_half=None):
       day = time.strftime('%Y%m%d', time.gmtime(time.time() + 5 * 3600))
       marks = [s for s in seen_list if s.startswith(tag + '::' + day + '::')]
       if len(marks) >= limit:
        return None
+      if per_half:  # tushlikkacha (13:00 gacha) va tushlikdan keyin alohida me'yor
+       _am = lambda ts: time.gmtime(ts + 5 * 3600).tm_hour < 13
+       now_am = _am(int(time.time()))
+       if sum(1 for m in marks if _am(int(m.rsplit('::', 1)[1])) == now_am) >= per_half:
+        return None
       now_l = time.time() + 5 * 3600
       last = int(marks[-1].rsplit('::', 1)[1]) if marks else int(now_l // 86400 * 86400 - 5 * 3600 + 6 * 3600)
       since = time.time() - last
@@ -816,9 +821,10 @@ def run_once():
          log(f'  IG: ovozli video bo\'lmadi ({e})')
        return _vm['m']
       # Instagram statistikasi (12.12.2026): Reels lentadagi rasmdan ~20 barobar ko'p ko'riladi —
-      # kuniga 6 ta ovozli Reels, rasmli lenta posti yo'q; O'zbekiston/Markaziy Osiyo yangiligi navbatda oldinda
+      # kuniga 4 ta ovozli Reels: 2 tasi tushlikkacha, 2 tasi tushlikdan keyin; rasmli lenta posti yo'q;
+      # O'zbekiston/Markaziy Osiyo yangiligi navbatda oldinda
       _reg = bool(REGION.search(cl['title'] + ' ' + cl.get('summary', '')))
-      q = _quota('IGR', 6, 2, soon=_reg)
+      q = _quota('IGR', 4, 2, soon=_reg, per_half=2)
       if q and _vmp4():
        try:
         IG.post_reel_mp4(_vmp4(), text, question=cl.get('question'))
