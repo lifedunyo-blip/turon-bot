@@ -1,9 +1,9 @@
 {
  "month": "2026-12",
- "chars": 7019,
+ "chars": 7423,
  "warned": false,
  "note": "08.12 sinovlari",
- "ok_at": "2026-12-12 14:59",
+ "ok_at": "2026-12-12 17:36",
  "fail": "VoiceLab 503: b'{\"error\":{\"status\":503,\"code\":\"tts_provider_submission_uncertain\",\"stage\":\"vibi_submission\",\"message\":\"Speech generation could not be confirmed. Reserved credits will be released; submit a new request.\",\"retryable\":true,\"param\":null,\"doc_url\":\"https://docs.voicelab.uz/api/errors#tts_",
  "fail_at": "2026-12-11"
 }
