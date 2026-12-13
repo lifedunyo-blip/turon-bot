@@ -92,6 +92,15 @@ def to_cyr(w):
 _EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d\u2B00-\u2BFF\u20E3]')
 
 
+# qisqartmalarni to'liq o'qish (ЕИда -> Европа Иттифоқида)
+_ABBR = {'ЕИ': 'Европа Иттифоқи'}
+_ABBR_RE = re.compile(r'(?<![А-Яа-яЁёЎўҚқҒғҲҳ])(' + '|'.join(_ABBR) + r')(?![А-ЯЁЎҚҒҲ])')
+
+
+def _abbr(s):
+    return _ABBR_RE.sub(lambda m: _ABBR[m.group(1)], s)
+
+
 def speech_from_post(text, limit=650):
     """Telegram post matnidan o'qiladigan matn (emoji, xeshteg, imzosiz)."""
     t = re.sub(r'<[^>]+>', '', text or '')
@@ -113,6 +122,7 @@ def speech_from_post(text, limit=650):
             ln += '.'
         lines.append(ln)
     s = ' '.join(lines)
+    s = _abbr(s)
     s = re.sub(r'\s+', ' ', s).strip()
     if len(s) > limit:
         cut = s[:limit]
