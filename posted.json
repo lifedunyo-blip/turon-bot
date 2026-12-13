@@ -1,11 +1,4 @@
 [
-"T::Рутте: Эрон ҳеч қачон ядро қуролига эга бўлмаслиги керак",
-"KIND::war",
-"D::1796290103::Рутте: Эрон ҳеч қачон ядро қуролига эга бўлмаслиги керак",
-"LAST::1796290103",
-"BRKC::1796290586",
-"BRKC::1796291227",
-"BRKC::1796291868",
 "IGP::20261203::1796292559",
 "Bloomberg::TPGNPYKIP3JM00",
 "T::Россия Киевга ҳаводан зарбаларни кучайтирди, қурбонлар сони ортди",
@@ -2998,5 +2991,12 @@
 "BRKC::1797162677",
 "BRKC::1797163335",
 "BRKC::1797163993",
-"Kyiv Independent::6b1e854f387329006a8ec64e"
+"Kyiv Independent::6b1e854f387329006a8ec64e",
+"Burchak::burchak/57089",
+"Gorizont::gorizont_uz/71904",
+"Al Jazeera::https://www.aljazeera.com/?t=1796924146",
+"T::Tramp G20 sammiti uchun “asosiylarga qaytish” yondashuvini belgiladi",
+"KIND::pol",
+"D::1797164284::Tramp G20 sammiti uchun “asosiylarga qaytish” yondashuvini belgiladi",
+"LAST::1797164284"
 ]
