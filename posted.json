@@ -1,13 +1,4 @@
 [
-"BRKC::1796284782",
-"IGP::20261203::1796284844",
-"IGS::20261203::1796284859",
-"France 24 (AFP)::26882b32-eee4-11f1-b21d-17fb9e9987ad",
-"T::Moskva Qora dengizdagi kemalarni urib yuborar ekan, Ukraina Rossiyaga qarata yuzlab uchuvchisiz uchoqlarni uchirdi",
-"KIND::war",
-"D::1796284940::Moskva Qora dengizdagi kemalarni urib yuborar ekan, Ukraina Rossiyaga qarata yuzlab uchuvchisiz uchoqlarni uchirdi",
-"BRK::1796284940",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/01/kim-jong-un-meets-xi-jinping-state-visit-effort-strengthen-ties/",
 "Kyiv Independent::6b10d0c0abb9e9006aebdb76",
 "France 24 (AFP)::f356999c-ee75-11f1-8753-f9ef888fde42",
 "T::\"So'nggi umid\"? Eyzenkot Netanyaxuni hokimiyatdan ag'darishga tayyor bo'lishi bilan Isroilda siyosiy taranglik kuchaydi",
@@ -2998,5 +2989,14 @@
 "KIND::war",
 "D::1797156777::Россиянинг ҳужумларида Украинада 2 киши ҳалок бўлди, 23 киши жароҳатланди",
 "LAST::1797156777",
-"BRKC::1797158462"
+"BRKC::1797158462",
+"Kyiv Independent::6b1e6e50387329006a8eb960",
+"Gorizont::gorizont_uz/71903",
+"Kommersant::https://www.kommersant.ru/doc/9183638",
+"IGR::20261213::1797159215",
+"Anadolu Ajansi::4157297",
+"T::Путин: Европа ҳужумини қайтаришга Россия тайёр",
+"KIND::war",
+"D::1797159300::Путин: Европа ҳужумини қайтаришга Россия тайёр",
+"LAST::1797159300"
 ]
