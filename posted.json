@@ -1,10 +1,4 @@
 [
-"BRKC::1796274189",
-"BRKC::1796274838",
-"Bloomberg::TPFWUET9NJLU00",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/01/israeli-opposition-parties-near-final-agreement-coalition-oust-netanyahu/",
-"T::Исроил опозиция партиялари Нетаняҳуни ағдариш учун коалиция бўйича якуний келишувга яқинлашмоқда",
-"KIND::pol",
 "D::1796275091::Исроил опозиция партиялари Нетаняҳуни ағдариш учун коалиция бўйича якуний келишувга яқинлашмоқда",
 "LAST::1796275091",
 "BRKC::1796275455",
@@ -2998,5 +2992,11 @@
 "LAST::1797146881",
 "BRKC::1797147243",
 "BRKC::1797147902",
-"BRKC::1797148559"
+"BRKC::1797148559",
+"RBK::rssexport.rbc.ru:politics:6b1e48279936787d0650ba6b",
+"The War Zone::https://www.twz.com/?p=6615797",
+"T::Ukraina qurol ishlab chiqaruvchisi Saudiya Arabistoni artilleriya snaryadlari bozoridan “hamma narsani supurib tashlamoqda”.",
+"KIND::war",
+"D::1797149306::Ukraina qurol ishlab chiqaruvchisi Saudiya Arabistoni artilleriya snaryadlari bozoridan “hamma narsani supurib tashlamoqda”.",
+"LAST::1797149306"
 ]
