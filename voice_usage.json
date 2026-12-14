@@ -4,6 +4,6 @@
  "warned": false,
  "note": "08.12 sinovlari",
  "ok_at": "2026-12-14 10:12",
- "fail": "VoiceLab 503: b'{\"error\":{\"status\":503,\"code\":\"tts_provider_submission_uncertain\",\"stage\":\"vibi_submission\",\"message\":\"Speech generation could not be confirmed. Reserved credits will be released; submit a new request.\",\"retryable\":true,\"param\":null,\"doc_url\":\"https://docs.voicelab.uz/api/errors#tts_",
- "fail_at": "2026-12-11"
+ "fail": "VoiceLab 403: b'{\"error\":{\"status\":403,\"code\":\"insufficient_scope\",\"stage\":\"authentication\",\"message\":\"This API key needs the tts:read permission.\",\"retryable\":false,\"param\":null,\"doc_url\":\"https://docs.voicelab.uz/api/errors#insufficient_scope\"},\"request_id\":\"req_7fe988d5d2263570860b\"}\\n'",
+ "fail_at": "2026-12-14"
 }
