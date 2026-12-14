@@ -227,6 +227,10 @@ def _ord(words):
 def say_numbers(t):
     """Raqamlarni o'qiladigan so'zga aylantiradi (ovoz '100'ni 'bir yuz' demasligi uchun)."""
     t = re.sub(r'(?<![A-Za-z])G\s?-?\s?20(?!\d)', 'Je yigirma', t)  # G20 -> Je yigirma
+    t = re.sub(r'\s*(…|\.{2,})', '.', t)  # 'tergovi…' cho'zilib o'qilmasin
+    t = re.sub(r'[\s\-–—]+$', '', t.strip())
+    if t and not re.search(r'[.!?]$', t):
+        t += '.'
     t = re.sub(r'(?<=\d)[ \u00a0](?=\d{3}\b)', '', t)          # 100 000 -> 100000
     t = re.sub(r'(\d+)[.,](\d+)\s*%', lambda m: f"{_num(int(m.group(1)))} butun {_num(int(m.group(2)))} foiz", t)
     t = re.sub(r'(\d+)\s*%', lambda m: _num(int(m.group(1))) + ' foiz', t)
