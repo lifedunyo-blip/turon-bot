@@ -629,7 +629,23 @@ def post_feed_jpg(jpg, text):
     return _fb(f'/{ig}/media_publish', {'creation_id': cid}, 'POST').get('id')
 
 
+def _retry(fn, *a, **k):
+    """Instagram vaqtinchalik xatosida (500, is_transient, timeout) 90 soniyadan keyin yana 2 marta urinadi."""
+    for n in range(3):
+        try:
+            return fn(*a, **k)
+        except Exception as e:
+            if n == 2 or not re.search(r'is_transient"?\s*:\s*true|HTTP 5\d\d|timed out', str(e)):
+                raise
+            print(f'  Instagram vaqtinchalik xato, 90 s dan keyin qayta uriniladi ({n + 1}/2)', flush=True)
+            time.sleep(90)
+
+
 def post_reel_mp4(mp4, text, question=None):
+    return _retry(_post_reel_mp4, mp4, text, question)
+
+
+def _post_reel_mp4(mp4, text, question=None):
     url = upload_file(mp4, 'mp4', 'video/mp4')
     ig = _ig()
     cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'REELS', 'caption': caption_from(text, question),
@@ -639,6 +655,10 @@ def post_reel_mp4(mp4, text, question=None):
 
 
 def post_story_mp4(mp4):
+    return _retry(_post_story_mp4, mp4)
+
+
+def _post_story_mp4(mp4):
     url = upload_file(mp4, 'mp4', 'video/mp4')
     ig = _ig()
     cid = _fb(f'/{ig}/media', {'video_url': url, 'media_type': 'STORIES'}, 'POST')['id']
