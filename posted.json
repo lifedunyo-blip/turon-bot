@@ -1,10 +1,4 @@
 [
-"KIND::pol",
-"D::1796353491::\"Qo'pol qalbakilik\": Rossiya Buyuk Britaniya va Frantsiya elchilarini Makron-Bernhemning Ukrainaga qarshi \"soxta\" chaqirig'i uchun chaqirdi",
-"LAST::1796353491",
-"BRKC::1796353891",
-"France 24 (AFP)::63665156-ef6a-11f1-a13c-a36008bf9158",
-"T::Ҳусийлар Эр-Риёднинг марказига илк бор ракета зарбасини берди",
 "KIND::war",
 "D::1796353953::Ҳусийлар Эр-Риёднинг марказига илк бор ракета зарбасини берди",
 "BRK::1796353953",
@@ -2998,5 +2992,11 @@
 "T::Трамп: АҚШ Эронга қарши ҳужумга ўтиши мумкин",
 "KIND::pol",
 "D::1797219158::Трамп: АҚШ Эронга қарши ҳужумга ўтиши мумкин",
-"BRK::1797219158"
+"BRK::1797219158",
+"Daryo.uz::https://daryo.uz/2026/12/13/isroil-yangi-bosh-vaziri-eronga-keng-kolamli-hujum-uyushtirishga-qarshi-chiqdi/",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28413631",
+"T::Трамп G20 саммити давомида Путин билан боғланишни кутмоқда",
+"KIND::pol",
+"D::1797220194::Трамп G20 саммити давомида Путин билан боғланишни кутмоқда",
+"LAST::1797220194"
 ]
