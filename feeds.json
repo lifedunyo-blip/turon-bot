@@ -122,6 +122,12 @@
     "enabled": true
   },
   {
+    "name": "TRT World",
+    "url": "https://news.google.com/rss/search?q=site:trtworld.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "tag": "dunyo",
+    "enabled": true
+  },
+  {
     "name": "Hurriyet",
     "url": "https://www.hurriyet.com.tr/rss/gundem",
     "tag": "turkiya",
