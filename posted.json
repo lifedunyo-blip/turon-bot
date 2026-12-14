@@ -1,10 +1,4 @@
 [
-"BRKC::1796351908",
-"BRKC::1796352569",
-"BRKC::1796353224",
-"IGP::20261204::1796353472",
-"France 24 (AFP)::10978a8c-ef3b-11f1-a5d4-7157c264f8ad",
-"T::\"Qo'pol qalbakilik\": Rossiya Buyuk Britaniya va Frantsiya elchilarini Makron-Bernhemning Ukrainaga qarshi \"soxta\" chaqirig'i uchun chaqirdi",
 "KIND::pol",
 "D::1796353491::\"Qo'pol qalbakilik\": Rossiya Buyuk Britaniya va Frantsiya elchilarini Makron-Bernhemning Ukrainaga qarshi \"soxta\" chaqirig'i uchun chaqirdi",
 "LAST::1796353491",
@@ -2998,5 +2992,11 @@
 "RBK::rssexport.rbc.ru:politics:6b1f3281b33e5ec0ed61f645",
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28413547",
 "UzVideo::uzvideo/26674",
-"Kommersant::https://www.kommersant.ru/doc/9183962"
+"Kommersant::https://www.kommersant.ru/doc/9183962",
+"BRKC::1797219086",
+"UzVideo::uzvideo/26676",
+"T::Трамп: АҚШ Эронга қарши ҳужумга ўтиши мумкин",
+"KIND::pol",
+"D::1797219158::Трамп: АҚШ Эронга қарши ҳужумга ўтиши мумкин",
+"BRK::1797219158"
 ]
