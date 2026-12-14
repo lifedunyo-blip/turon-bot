@@ -1,10 +1,4 @@
 [
-"BRKC::1796401063",
-"BRKC::1796401705",
-"BRKC::1796402346",
-"BRKC::1796402991",
-"BRKC::1796403633",
-"BRKC::1796404274",
 "BRKC::1796404918",
 "BRKC::1796405560",
 "BRKC::1796406203",
@@ -2998,5 +2992,11 @@
 "T::Tramp G20 sammitida Putinga onlayn nutq so‘zlash imkonini berishi kutilmoqda",
 "KIND::pol",
 "D::1797265833::Tramp G20 sammitida Putinga onlayn nutq so‘zlash imkonini berishi kutilmoqda",
-"BRK::1797265833"
+"BRK::1797265833",
+"BRKC::1797269469",
+"Al Jazeera::https://www.aljazeera.com/?t=1797268404",
+"T::Трамп G20да саккиз урушни тугатганини айтиб, Эрон масаласини ҳал қилмоқчи",
+"KIND::war",
+"D::1797269630::Трамп G20да саккиз урушни тугатганини айтиб, Эрон масаласини ҳал қилмоқчи",
+"BRK::1797269630"
 ]
