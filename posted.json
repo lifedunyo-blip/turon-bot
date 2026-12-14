@@ -1,9 +1,4 @@
 [
-"TASS (video)::tass_agency/408968",
-"Kommersant::https://www.kommersant.ru/doc/9149579",
-"T::Британия элчиси Россия Ташқи ишлар вазирлигига Макрон ва Бернем суҳбати стенограммаси сабабли ташриф буюрди",
-"KIND::pol",
-"D::1796373737::Британия элчиси Россия Ташқи ишлар вазирлигига Макрон ва Бернем суҳбати стенограммаси сабабли ташриф буюрди",
 "LAST::1796373737",
 "BRKC::1796374100",
 "BRKC::1796374750",
@@ -2998,5 +2993,10 @@
 "BRKC::1797238823",
 "BRKC::1797239503",
 "Bloomberg::TQ0YNVVTTD0700",
-"BRKC::1797240167"
+"BRKC::1797240167",
+"The Guardian::https://www.theguardian.com/world/live/2026/dec/14/eu-russia-sanctions-ukraine-g20-spain-sanchez-belgium-serbia-explosion-latest-news-updates",
+"T::Evropa Ittifoqi Rossiya sanksiyalarini muhokama qilish uchun yig'iladi, chunki Kallas Zelenskiy G20 - Evropada bo'lishi kerakligini aytadi",
+"KIND::pol",
+"D::1797240424::Evropa Ittifoqi Rossiya sanksiyalarini muhokama qilish uchun yig'iladi, chunki Kallas Zelenskiy G20 - Evropada bo'lishi kerakligini aytadi",
+"LAST::1797240424"
 ]
