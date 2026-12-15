@@ -604,7 +604,8 @@ def maybe_ytlong(seen_list):
   log('YouTube katta video: ' + YL.headline(top['text']))
   mp4, head = YL.build(top, log)
   title, desc = YL.title_and_desc(head, top['text'])
-  log(f'YouTube katta video: joylandi ({YT.upload(mp4, title, desc, shorts=False)})')
+  _th = YT.thumb_safe(lambda: YL._get(top['img']) if top.get('img') else None, head)
+  log(f'YouTube katta video: joylandi ({YT.upload(mp4, title, desc, shorts=False, thumb=_th)})')
  except Exception as e:
   log(f'YouTube katta video xato: {e}')
 
@@ -848,7 +849,7 @@ def run_once():
         if YT.enabled() and not any(x.startswith('YTS::' + _yday) or x.startswith('YTS::' + _yest) for x in seen_list):
          try:
           seen_list.append('YTS::' + _yday)
-          log(f"  YouTube Shorts: joylandi ({YT.upload(VO.last_video_plain(), cl['title'], IG.caption_from(text))})")
+          log(f"  YouTube Shorts: joylandi ({YT.upload(VO.last_video_plain(), cl['title'], IG.caption_from(text), thumb=YT.thumb_safe(_img, cl.get('hook') or cl['title'], label, True))})")
          except Exception as e:
           log(f'  YouTube xato: {e}')
        except Exception as e:
