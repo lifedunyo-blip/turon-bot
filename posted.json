@@ -1,10 +1,4 @@
 [
-"France 24 (AFP)::0246675c-f0c4-11f1-80b8-d91f82b73f7d",
-"T::АҚШ армияси Форт-Ҳуд ҳужумчиси Нидал Ҳасанни отряд ўқи билан қатл этди",
-"KIND::war",
-"D::1796521403::АҚШ армияси Форт-Ҳуд ҳужумчиси Нидал Ҳасанни отряд ўқи билан қатл этди",
-"LAST::1796521403",
-"BRKC::1796521524",
 "BRKC::1796522174",
 "SVC::2026-12-06-kurs",
 "BRKC::1796522830",
@@ -2998,5 +2992,11 @@
 "T::Nega demokratlar 1987 yilda prezident Ronald Reyganga impichment e'lon qilishga urinmadilar?",
 "KIND::pol",
 "D::1797350060::Nega demokratlar 1987 yilda prezident Ronald Reyganga impichment e'lon qilishga urinmadilar?",
-"LAST::1797350060"
+"LAST::1797350060",
+"BRKC::1797350302",
+"Al Jazeera::https://www.aljazeera.com/?t=1797322006",
+"T::\"Hisoblash bitim tuzishga o'xshaydi\": Tramp va Xi 2026-yildagi 4-uchrashuvini o'tkazishmoqchi",
+"KIND::pol",
+"D::1797350377::\"Hisoblash bitim tuzishga o'xshaydi\": Tramp va Xi 2026-yildagi 4-uchrashuvini o'tkazishmoqchi",
+"BRK::1797350377"
 ]
