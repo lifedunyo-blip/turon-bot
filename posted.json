@@ -1,12 +1,4 @@
 [
-"BRKC::1796448804",
-"BRKC::1796449447",
-"Al Jazeera::https://www.aljazeera.com/?t=1796440900",
-"TRT World (video)::trtworld/15823",
-"T::Исроиллик поселенлар Тайба қишлоғидаги черковга ўт қўйди",
-"KIND::war",
-"D::1796449797::Исроиллик поселенлар Тайба қишлоғидаги черковга ўт қўйди",
-"LAST::1796449797",
 "BRKC::1796450057",
 "BRKC::1796450699",
 "BRKC::1796451341",
@@ -2998,5 +2990,13 @@
 "BRKC::1797297407",
 "Anadolu Ajansi (video)::anadoluajansi/54550",
 "BRKC::1797298063",
-"BRKC::1797298715"
+"BRKC::1797298715",
+"Kyiv Independent::6b203580387329006a8fb08e",
+"Financial Times::83ff11d8-be45-4821-b7db-2ee32900dd04",
+"Anadolu Ajansi::4159149",
+"Hurriyet::https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogandan-g20-zirvesinde-onemli-aciklamalar-43414332",
+"T::Эрдоған G20 саммитида: Туркиясиз Европа иқтисоди бўлмайди",
+"KIND::pol",
+"D::1797298992::Эрдоған G20 саммитида: Туркиясиз Европа иқтисоди бўлмайди",
+"LAST::1797298992"
 ]
