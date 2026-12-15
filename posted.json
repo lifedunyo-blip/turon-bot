@@ -1,10 +1,4 @@
 [
-"BRKC::1796524194",
-"BRKC::1796524844",
-"Al Jazeera::https://www.aljazeera.com/?t=1796512018",
-"T::Эрон посдорлари: беш танкер ёнмоқда; Бейрутда Ҳизбуллоҳ норозилик намойишлари",
-"KIND::war",
-"D::1796524908::Эрон посдорлари: беш танкер ёнмоқда; Бейрутда Ҳизбуллоҳ норозилик намойишлари",
 "BRK::1796524908",
 "Euronews::https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum",
 "T::Эрон ташқи ишлар вазири Аракчи: Теҳрон музокаралар орқали урушни тугатишга тайёр",
@@ -2998,5 +2992,11 @@
 "BRKC::1797356635",
 "BRKC::1797357290",
 "BRKC::1797357942",
-"BRKC::1797358616"
+"BRKC::1797358616",
+"BRKC::1797359277",
+"Kommersant::https://www.kommersant.ru/doc/9185924",
+"T::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
+"KIND::war",
+"D::1797359364::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
+"BRK::1797359364"
 ]
