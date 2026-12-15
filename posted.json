@@ -1,10 +1,4 @@
 [
-"KIND::war",
-"D::1796533820::MI6 раҳбари Россиянинг «когнитив уруш» ва таҳдидлар ортишидан огоҳлантирди",
-"LAST::1796533820",
-"BRKC::1796534303",
-"BRKC::1796534959",
-"BRKC::1796535612",
 "IGP::20261206::1796536336",
 "Foreign Policy::https://foreignpolicy.com/?p=1248664",
 "T::Nima uchun Si Tszinpin yuqori lavozimli amaldorlar o'zlarini xavfsiz his qilishlarini xohlaydi?",
@@ -2998,5 +2992,11 @@
 "BRK::1797373709",
 "BRKC::1797377319",
 "Financial Times::20c8b381-cea0-4ad4-b26b-02fd89c126af",
-"BRKC::1797378018"
+"BRKC::1797378018",
+"BRKC::1797378708",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28421503",
+"T::Трамп Эроннинг ядровий объектига зарба беришга тайёрлигини яна билдирди",
+"KIND::war",
+"D::1797378807::Трамп Эроннинг ядровий объектига зарба беришга тайёрлигини яна билдирди",
+"BRK::1797378807"
 ]
