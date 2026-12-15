@@ -1,7 +1,4 @@
 [
-"BRK::1796524908",
-"Euronews::https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum",
-"T::Эрон ташқи ишлар вазири Аракчи: Теҳрон музокаралар орқали урушни тугатишга тайёр",
 "KIND::war",
 "D::1796526305::Эрон ташқи ишлар вазири Аракчи: Теҳрон музокаралар орқали урушни тугатишга тайёр",
 "LAST::1796526305",
@@ -2998,5 +2995,8 @@
 "T::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
 "KIND::war",
 "D::1797359364::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
-"BRK::1797359364"
+"BRK::1797359364",
+"BRKC::1797363029",
+"Euronews::https://www.euronews.com/2026/12/15/trump-says-zelenskyy-and-putin-should-meet-for-talks-on-ending-ukraine-war",
+"Al Jazeera::https://www.aljazeera.com/?t=1797351704"
 ]
