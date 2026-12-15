@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"TECH::20261205::1796452213",
-"D::1796452213::Xitoy orbitadan turib raketani urib tushirishga uringan - Reuters manbalari",
-"LAST::1796452213",
-"BRKC::1796452695",
 "BRKC::1796453337",
 "BRKC::1796453980",
 "UNIAN (video)::uniannet/208947",
@@ -2998,5 +2993,10 @@
 "BRKC::1797300020",
 "BRKC::1797300673",
 "BRKC::1797301324",
-"Burchak::burchak/57112"
+"Burchak::burchak/57112",
+"France 24 (AFP)::c87f90d6-f81e-11f1-a54f-0d4191d3f3a1",
+"T::Шимолий Корея ядро стратегиясини қайта кўриб чиқишини эълон қилди",
+"KIND::war",
+"D::1797301567::Шимолий Корея ядро стратегиясини қайта кўриб чиқишини эълон қилди",
+"LAST::1797301567"
 ]
