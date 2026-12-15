@@ -1,10 +1,4 @@
 [
-"IGS::20261206::1796530588",
-"Al Jazeera::https://www.aljazeera.com/?t=1796499066",
-"T::F-16 Hormuz yaqinida urib tushirilgach, Eron urushida qancha AQSh samolyoti ta'sir qildi?",
-"KIND::war",
-"D::1796530635::F-16 Hormuz yaqinida urib tushirilgach, Eron urushida qancha AQSh samolyoti ta'sir qildi?",
-"BRK::1796530635",
 "Kyiv Independent::6b14059995618a006999380b",
 "The War Zone::https://www.twz.com/?p=6613767",
 "T::Amerikaning Tinch okeanidagi oliy qoʻmondonidan Xitoyning orbital raketalarni tutib olish sinovi haqidagi yangi tafsilotlar",
@@ -2998,5 +2992,11 @@
 "BRKC::1797368507",
 "Bloomberg::TQ3HVSKIJH8O00",
 "Euronews::https://www.euronews.com/2026/12/15/north-korea-says-us-south-korea-japan-threats-prompt-nuclear-policy-shift",
-"BRKC::1797369216"
+"BRKC::1797369216",
+"BRKC::1797369901",
+"Bloomberg::TPVQNJVTTD0200",
+"T::Путин маслаҳатчиларига Донбассни июнгача тўлиқ эгаллашга ишонч билдирди",
+"KIND::pol",
+"D::1797369998::Путин маслаҳатчиларига Донбассни июнгача тўлиқ эгаллашга ишонч билдирди",
+"BRK::1797369998"
 ]
