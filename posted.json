@@ -1,10 +1,4 @@
 [
-"BRK::1796589062",
-"BRKC::1796592682",
-"Al Jazeera::https://www.aljazeera.com/?t=1796560091",
-"T::Eyzenkotning aytishicha, Isroil favqulodda hukumati Netanyaxuni hokimiyatdan ag'darib tashlagan",
-"KIND::pol",
-"D::1796592753::Eyzenkotning aytishicha, Isroil favqulodda hukumati Netanyaxuni hokimiyatdan ag'darib tashlagan",
 "BRK::1796592753",
 "BRKC::1796596372",
 "BRKC::1796597022",
@@ -2998,5 +2992,11 @@
 "KIND::war",
 "D::1797420384::Rossiyaning Ukrainaga qarshi urushini yomon tahlil qilish uchun ettita sinov",
 "LAST::1797420384",
-"BRKC::1797420626"
+"BRKC::1797420626",
+"BRKC::1797421305",
+"DW::80231995",
+"T::Isroilning yangi bosh vaziri Eyzenkot butun mintaqada umidlarni uyg'otmoqda",
+"KIND::pol",
+"D::1797421385::Isroilning yangi bosh vaziri Eyzenkot butun mintaqada umidlarni uyg'otmoqda",
+"BRK::1797421385"
 ]
