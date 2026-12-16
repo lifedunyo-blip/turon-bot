@@ -1,9 +1,4 @@
 [
-"BRKC::1796588353",
-"BRKC::1796589003",
-"RIA Novosti::https://ria.ru/20261206/iran-2136573327.html",
-"T::Аракчи: Эрон АҚШ ҳужумларига қарамай музокаралардан воз кечмайди",
-"KIND::war",
 "D::1796589062::Аракчи: Эрон АҚШ ҳужумларига қарамай музокаралардан воз кечмайди",
 "BRK::1796589062",
 "BRKC::1796592682",
@@ -2998,5 +2993,10 @@
 "Al Jazeera::https://www.aljazeera.com/?t=1797407630",
 "BRKC::1797418723",
 "BRKC::1797419372",
-"BRKC::1797420025"
+"BRKC::1797420025",
+"Kyiv Independent::6b2152ba387329006a904682",
+"T::Rossiyaning Ukrainaga qarshi urushini yomon tahlil qilish uchun ettita sinov",
+"KIND::war",
+"D::1797420384::Rossiyaning Ukrainaga qarshi urushini yomon tahlil qilish uchun ettita sinov",
+"LAST::1797420384"
 ]
