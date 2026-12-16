@@ -1,9 +1,4 @@
 [
-"Financial Times::8fae43a8-84d9-4ec0-a460-ed6953e1e6c6",
-"T::Трамп Эронда вақтни йўқотмоқда, демократлар урушни маблағсиз қолдиришга ваъда беришмоқда",
-"KIND::war",
-"D::1796562816::Трамп Эронда вақтни йўқотмоқда, демократлар урушни маблағсиз қолдиришга ваъда беришмоқда",
-"BRK::1796562816",
 "Gorizont::gorizont_uz/71650",
 "Burchak::burchak/56976",
 "T::Раҳмон, Пезешкиён ва Мутаққий мулоқот қилди, Мутаққий Раҳмонни Кобулга таклиф этди",
@@ -2998,5 +2993,10 @@
 "BRKC::1797405152",
 "Kun.uz::https://kun.uz/news/2026/12/16/tramp-g20-sammiti-yakunlari-boyicha-putin-tinchlik-kelishuviga-erishishni-istayapti-zelenskiy-esa-yoq-65088",
 "UzVideo::uzvideo/26753",
-"Daryo.uz::https://daryo.uz/2026/12/16/zelenskiy-rossiya-urushni-toxtatsa-istefoga-chiqishga-tayyorligini-aytdi/"
+"Daryo.uz::https://daryo.uz/2026/12/16/zelenskiy-rossiya-urushni-toxtatsa-istefoga-chiqishga-tayyorligini-aytdi/",
+"Kyiv Independent::6b214c7f387329006a904224",
+"T::Россия Мелитополь шифокорини Украина армиясига ёрдам берганликда ҳукм қилди",
+"KIND::war",
+"D::1797405527::Россия Мелитополь шифокорини Украина армиясига ёрдам берганликда ҳукм қилди",
+"LAST::1797405527"
 ]
