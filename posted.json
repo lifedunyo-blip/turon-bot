@@ -1,9 +1,4 @@
 [
-"Euronews::https://www.euronews.com/2026/12/06/israeli-opposition-leader-gadi-eisenkot-says-he-has-formed-a-minority-government",
-"T::Isroillik Gadi Eyzenkot Netanyaxuning o‘rniga bosh vazir lavozimini egallash uchun hukumat tuzganini aytdi",
-"KIND::pol",
-"D::1796605388::Isroillik Gadi Eyzenkot Netanyaxuning o‘rniga bosh vazir lavozimini egallash uchun hukumat tuzganini aytdi",
-"LAST::1796605388",
 "BRKC::1796605510",
 "BRKC::1796606163",
 "BRKC::1796606816",
@@ -2998,5 +2993,10 @@
 "T::Трамп: Путин битимга интилмоқда, Зеленский эса интилмаяпти",
 "KIND::pol",
 "D::1797425332::Трамп: Путин битимга интилмоқда, Зеленский эса интилмаяпти",
-"LAST::1797425332"
+"LAST::1797425332",
+"France 24 (AFP)::74d5a5e0-f94c-11f1-945f-394d1fd1a741",
+"T::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
+"KIND::war",
+"D::1797427815::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
+"LAST::1797427815"
 ]
