@@ -1,10 +1,4 @@
 [
-"BRKC::1796619522",
-"BRKC::1796620200",
-"IGP::20261207::1796620485",
-"IGS::20261207::1796620500",
-"Foreign Policy::https://foreignpolicy.com/?p=1248747",
-"T::Ekvador saylovchilari mahalliy saylovlarda Noboani tanbeh qilishdi",
 "KIND::pol",
 "D::1796620545::Ekvador saylovchilari mahalliy saylovlarda Noboani tanbeh qilishdi",
 "LAST::1796620545",
@@ -2998,5 +2992,11 @@
 "BRKC::1797446593",
 "RBK (video)::rbc_news/162899",
 "BRKC::1797447260",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/16/trumps-g-20-putin-got-platform-zelensky-got-blame/"
+"Washington Post::https://www.washingtonpost.com/world/2026/12/16/trumps-g-20-putin-got-platform-zelensky-got-blame/",
+"BRKC::1797447945",
+"Bloomberg::TQ5FJBKK3NYM00",
+"T::Зеленский байрам вақтидаги ўт очмаслик битимини узайтиришни қўллаб-қувватлади",
+"KIND::war",
+"D::1797448011::Зеленский байрам вақтидаги ўт очмаслик битимини узайтиришни қўллаб-қувватлади",
+"BRK::1797448011"
 ]
