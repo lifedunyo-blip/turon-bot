@@ -1,12 +1,4 @@
 [
-"IGP::20261208::1796699185",
-"Anadolu Ajansi::4151054",
-"T::Трамп ҳукумат фаолияти тўхтаганда аскарларни Осиё, Европа ва Африкадан чақиришга мажбур бўлишини айтди",
-"KIND::war",
-"D::1796699204::Трамп ҳукумат фаолияти тўхтаганда аскарларни Осиё, Европа ва Африкадан чақиришга мажбур бўлишини айтди",
-"LAST::1796699204",
-"BRKC::1796699447",
-"BRKC::1796700100",
 "BRKC::1796700753",
 "BRKC::1796701406",
 "France 24 (AFP)::cb58599c-f2b4-11f1-b2a0-e184449c5f17",
@@ -2998,5 +2990,13 @@
 "T::Путин: «Сармат» комплексининг жойлаштирилиши ядро кучлари салоҳиятини оширади",
 "KIND::war",
 "D::1797519119::Путин: «Сармат» комплексининг жойлаштирилиши ядро кучлари салоҳиятини оширади",
-"BRK::1797519119"
+"BRK::1797519119",
+"RIA Novosti (video)::rian_ru/351806",
+"Al Jazeera::https://www.aljazeera.com/?t=1797503615",
+"Kommersant::https://www.kommersant.ru/doc/9187744",
+"Kun.uz::https://kun.uz/news/2026/12/17/evropadagilar-rossiya-yaqin-haftalarda-nato-davlatlaridan-biriga-hujum-qilishi-mumkinligidan-xavotirda-65308",
+"T::Yevropadagilar Rossiya yaqin haftalarda NATO davlatlaridan biriga hujum qilishi mumkinligidan xavotirda",
+"KIND::war",
+"D::1797519968::Yevropadagilar Rossiya yaqin haftalarda NATO davlatlaridan biriga hujum qilishi mumkinligidan xavotirda",
+"LAST::1797519968"
 ]
