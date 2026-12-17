@@ -1,9 +1,4 @@
 [
-"BRKC::1796642428",
-"Anadolu Ajansi::4150315",
-"T::Netanyaxu G'azodagi genotsid, ICC hibsga olish orderi va korruptsiya ishlari soyasida hokimiyatdan tushib ketdi",
-"KIND::pol",
-"D::1796642502::Netanyaxu G'azodagi genotsid, ICC hibsga olish orderi va korruptsiya ishlari soyasida hokimiyatdan tushib ketdi",
 "BRK::1796642502",
 "Kyiv Independent::6b15c2af93ae29006a23fb47",
 "France 24 (AFP)::0eb66d4e-f226-11f1-a825-7dcdf49fa83f",
@@ -2998,5 +2993,10 @@
 "T::Зеленский Путин ва Трамп билан уч томонлама музокарага тайёрлигини билдирди",
 "KIND::pol",
 "D::1797480444::Зеленский Путин ва Трамп билан уч томонлама музокарага тайёрлигини билдирди",
-"BRK::1797480444"
+"BRK::1797480444",
+"Kyiv Independent::6b220a26387329006a914617",
+"T::Украина Пермь ўлкасидаги йирик порох заводига зарба берди, Бош штаб тасдиқлади",
+"KIND::war",
+"D::1797481830::Украина Пермь ўлкасидаги йирик порох заводига зарба берди, Бош штаб тасдиқлади",
+"LAST::1797481830"
 ]
