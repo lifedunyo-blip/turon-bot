@@ -1,11 +1,4 @@
 [
-"KIND::war",
-"D::1796650284::АҚШ армияси Оман қўрфазида Ангола байроғидаги танкерга зарба берди",
-"LAST::1796650284",
-"BRKC::1796650646",
-"BRKC::1796651298",
-"BRKC::1796651950",
-"BRKC::1796652600",
 "The Diplomat::https://thediplomat.com/2026/12/confident-kims-state-visit-to-china/",
 "T::Ким Чжон Ын Хитойга давлат ташрифи билан борди",
 "KIND::pol",
@@ -2998,5 +2991,12 @@
 "D::1797489447::Zo'ravonlik Mars Nigeriyada bo'lajak saylovlar",
 "LAST::1797489447",
 "BRKC::1797491132",
-"BRKC::1797491784"
+"BRKC::1797491784",
+"The Guardian::https://www.theguardian.com/world/2026/dec/17/beijing-distorting-us-position-on-taiwan-after-trump-xi-meeting-taipei-claims",
+"Burchak::burchak/57143",
+"France 24 (AFP)::d299a54e-f99e-11f1-97ac-c37c70835be3",
+"T::Jonli efir: Rossiyaning zarbalari Zaporijjiya shahriga, Ukraina janubi-sharqini nishonga oldi",
+"KIND::war",
+"D::1797492051::Jonli efir: Rossiyaning zarbalari Zaporijjiya shahriga, Ukraina janubi-sharqini nishonga oldi",
+"LAST::1797492051"
 ]
