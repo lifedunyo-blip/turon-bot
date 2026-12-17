@@ -1,11 +1,4 @@
 [
-"BRKC::1796670561",
-"BRKC::1796671205",
-"Kommersant::https://www.kommersant.ru/doc/9165682",
-"T::Трамп Европа Иттифоқидан аскарларни олиб чиқиш ва Украинага ёрдамни тўхтатиш билан таҳдид қилди",
-"KIND::war",
-"D::1796671260::Трамп Европа Иттифоқидан аскарларни олиб чиқиш ва Украинага ёрдамни тўхтатиш билан таҳдид қилди",
-"BRK::1796671260",
 "BRKC::1796674874",
 "BRKC::1796675520",
 "BRKC::1796676163",
@@ -2998,5 +2991,12 @@
 "BRKC::1797502564",
 "BRKC::1797503248",
 "BRKC::1797503902",
-"BRKC::1797504556"
+"BRKC::1797504556",
+"Foreign Policy::https://foreignpolicy.com/?p=1249950",
+"Al Jazeera::https://www.aljazeera.com/?t=1797491134",
+"Washington Post::https://www.washingtonpost.com/national-security/2026/12/16/top-generals-promotion-is-derailed-by-senate-amid-iran-war-fallout-officials-say/",
+"T::АҚШ генералининг лавозимга тайинланиши Сенат томонидан тўхтатилди",
+"KIND::war",
+"D::1797504967::АҚШ генералининг лавозимга тайинланиши Сенат томонидан тўхтатилди",
+"LAST::1797504967"
 ]
