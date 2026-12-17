@@ -821,6 +821,15 @@ def run_once():
         except Exception as e:
          log(f'  IG: ovozli video bo\'lmadi ({e})')
        return _vm['m']
+      def _vlat():  # Instagram uchun lotin yozuvli nusxa (ovoz o'sha; 17.12)
+       if 'l' not in _vm:
+        _vm['l'] = None
+        if _vmp4():
+         try:
+          _vm['l'] = VO.last_video_latin()
+         except Exception as e:
+          log(f'  IG: lotin video bo\'lmadi ({e})')
+       return _vm['l'] or _vmp4()
       # Instagram statistikasi (12.12.2026): Reels lentadagi rasmdan ~20 barobar ko'p ko'riladi —
       # kuniga 4 ta ovozli Reels: 2 tasi tushlikkacha, 2 tasi tushlikdan keyin; rasmli lenta posti yo'q;
       # O'zbekiston/Markaziy Osiyo yangiligi navbatda oldinda
@@ -828,7 +837,7 @@ def run_once():
       q = _quota('IGR', 4, 2, soon=_reg, per_half=2)
       if q and _vmp4():
        try:
-        IG.post_reel_mp4(_vmp4(), text, question=cl.get('question'))
+        IG.post_reel_mp4(_vlat(), text, question=cl.get('question'))
         seen_list.append(q)
         reel_done = True
         log('  Instagram ovozli Reels: joylandi')
@@ -883,7 +892,7 @@ def run_once():
         _sv = False
         if _ns < 2 and _vmp4():
          try:
-          IG.post_story_mp4(_vmp4())
+          IG.post_story_mp4(_vlat())
           _sv = True
          except Exception as e:
           log(f'  Ovozli istoriya bo\'lmadi ({e})')
@@ -891,10 +900,10 @@ def run_once():
          sc = None
          if _img():
           try:
-           sc = IG.photo_story(_img(), cl['title'], label)
+           sc = IG.photo_story(_img(), VO.to_latin(cl['title']), VO.to_latin(label))
           except Exception as e:
            log(f'  IG: rasmli istoriya bo\'lmadi ({e})')
-         sc = sc or IG.story_card(cl['title'], label)
+         sc = sc or IG.story_card(VO.to_latin(cl['title']), VO.to_latin(label))
          try:
           IG.post_story_video(sc, mood)
          except Exception as e:
