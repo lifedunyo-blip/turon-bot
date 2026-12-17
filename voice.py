@@ -56,7 +56,8 @@ def to_latin_map(s):
             up = False
         if up and r:
             nxt = s[i + 1] if i + 1 < len(s) else ''
-            r = r.upper() if (nxt.isupper() and len(r) > 1) else r[0].upper() + r[1:]
+            prv = s[i - 1] if i else ''
+            r = r.upper() if (len(r) > 1 and (nxt.isupper() or (prv.isupper() and not nxt.islower()))) else r[0].upper() + r[1:]
         out.append(r)
         pos += [i] * len(r)
     return ''.join(out), pos
@@ -496,12 +497,16 @@ def _flag_card(codes, cw, ch):
     return card
 
 
-def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True, flags=None):
+def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True, flags=None, latin=False):
     """1080x1920 video: yangilik rasmi + sarlavha + ovozga mos yozuv + musiqa."""
     d0 = tempfile.mkdtemp()
     vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
     open(vo, 'wb').write(audio)
     words = [[w[0], w[1] + LEAD, w[2] + LEAD] for w in words]
+    _T = to_latin if latin else (lambda s: s)  # Instagram uchun lotin yozuvi (17.12)
+    if latin:
+        words = [[to_latin(w[0]), w[1], w[2]] for w in words]
+        head, label = to_latin(head or ''), to_latin(label or '')
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vo]))
     total = LEAD + dur + (CTA_S + 0.4 if brand and not full_jpg else 1.0)
     cta_t = LEAD + dur + 0.4
@@ -538,7 +543,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     if not full_jpg:
         if brand:
             d.text((60, 110), 'TURON', font=fL, fill=(255, 255, 255))
-            lab = (label or 'ЯНГИЛИК').lstrip('#').replace('_', ' ')
+            lab = (label or _T('ЯНГИЛИК')).lstrip('#').replace('_', ' ')
             pw = d.textlength(lab, font=fT) + 50
             d.rounded_rectangle((W - 60 - pw, 112, W - 60, 172), 30, fill=RED)
             d.text((W - 60 - pw / 2, 142), lab, font=fT, fill='white', anchor='mm')
@@ -556,7 +561,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
             d.text((W / 2, y), ln, font=fH, fill='white', anchor='ma', stroke_width=2, stroke_fill=(0, 0, 0))
             y += size * 1.22
         if brand:
-            txt = 'Батафсил: Telegram @turon_new'
+            txt = _T('Батафсил: Telegram @turon_new')
             pw = d.textlength(txt, font=fB) + 70
             d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=RED)
             d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
@@ -567,9 +572,9 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         cta = Image.new('RGBA', (W, H), (0, 0, 0, 170))
         dc = ImageDraw.Draw(cta)
         dc.rounded_rectangle((90, 760, W - 90, 1160), 48, fill=RED)
-        dc.text((W / 2, 870), 'ОБУНА БЎЛИНГ', font=_font(84), fill='white', anchor='mm')
-        dc.text((W / 2, 975), 'Энг муҳим янгиликлар', font=_font(48), fill='white', anchor='mm')
-        dc.text((W / 2, 1040), 'ҳар куни — @turon_new', font=_font(48), fill='white', anchor='mm')
+        dc.text((W / 2, 870), _T('ОБУНА БЎЛИНГ'), font=_font(84), fill='white', anchor='mm')
+        dc.text((W / 2, 975), _T('Энг муҳим янгиликлар'), font=_font(48), fill='white', anchor='mm')
+        dc.text((W / 2, 1040), _T('ҳар куни — @turon_new'), font=_font(48), fill='white', anchor='mm')
 
     def frame(t):
         if full_jpg:
@@ -645,6 +650,12 @@ def news_video(post_text, head, label, img_data=None):
 
 
 _LAST = {}
+
+
+def last_video_latin():
+    """Oxirgi yangilik videosi Instagram uchun lotin yozuvida (ovoz qayta yozilmaydi)."""
+    L = _LAST
+    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], flags=L.get('flags'), latin=True)
 
 
 def last_video_plain():
