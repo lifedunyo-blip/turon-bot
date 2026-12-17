@@ -176,7 +176,8 @@ def caption_from(text, question=None):
     tail = '\n\n' + HASHTAGS
     if len(t) + len(tail) > 2150:
         t = t[:2150 - len(tail)].rsplit(' ', 1)[0] + '…'
-    return t + tail
+    import voice  # Instagram matni lotin yozuvida (17.12); Telegram kirillda qoladi
+    return voice.to_latin(t + tail)
 
 
 # ---------- Joylash ----------
