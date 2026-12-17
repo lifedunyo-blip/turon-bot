@@ -1,9 +1,4 @@
 [
-"BRKC::1796688920",
-"BRKC::1796689572",
-"BRKC::1796690229",
-"Al Jazeera::https://www.aljazeera.com/?t=1796670514",
-"T::Tramp Ukraina yordami bilan tahdid qilmoqda, demokratlar bilan byudjyet janjali ustidan harbiy siljish",
 "KIND::war",
 "D::1796690301::Tramp Ukraina yordami bilan tahdid qilmoqda, demokratlar bilan byudjyet janjali ustidan harbiy siljish",
 "BRK::1796690301",
@@ -2998,5 +2993,10 @@
 "BRKC::1797509960",
 "BRKC::1797510624",
 "BRKC::1797511292",
-"BRKC::1797511952"
+"BRKC::1797511952",
+"New York Times::https://www.nytimes.com/2026/12/17/world/middleeast/israel-eisenkot-trumpt.html",
+"T::Исроилнинг янги бош вазири Трамп билан учрашмоқчи",
+"KIND::pol",
+"D::1797512317::Исроилнинг янги бош вазири Трамп билан учрашмоқчи",
+"LAST::1797512317"
 ]
