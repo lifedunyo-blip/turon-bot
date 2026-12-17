@@ -1,9 +1,4 @@
 [
-"BRKC::1796700753",
-"BRKC::1796701406",
-"France 24 (AFP)::cb58599c-f2b4-11f1-b2a0-e184449c5f17",
-"T::Zelenskiy AQShni Rossiyaga bosim o‘tkazishga chaqirdi, chunki Tramp Ukrainaga yordamni qisqartirish bilan tahdid qilmoqda",
-"KIND::pol",
 "D::1796701644::Zelenskiy AQShni Rossiyaga bosim o‘tkazishga chaqirdi, chunki Tramp Ukrainaga yordamni qisqartirish bilan tahdid qilmoqda",
 "LAST::1796701644",
 "BRKC::1796702031",
@@ -2998,5 +2993,10 @@
 "T::Yevropadagilar Rossiya yaqin haftalarda NATO davlatlaridan biriga hujum qilishi mumkinligidan xavotirda",
 "KIND::war",
 "D::1797519968::Yevropadagilar Rossiya yaqin haftalarda NATO davlatlaridan biriga hujum qilishi mumkinligidan xavotirda",
-"LAST::1797519968"
+"LAST::1797519968",
+"RIA Novosti (video)::rian_ru/351807",
+"T::Путин: НАТО ҳарбий инфратузилмани тизимли ривожлантирмоқда ва ҳужум қуролларини жойлаштирмоқда",
+"KIND::war",
+"D::1797522504::Путин: НАТО ҳарбий инфратузилмани тизимли ривожлантирмоқда ва ҳужум қуролларини жойлаштирмоқда",
+"LAST::1797522504"
 ]
