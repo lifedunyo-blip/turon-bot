@@ -444,7 +444,59 @@ def _chunks(words):
     return ch
 
 
-def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True):
+def _flag_codes(text):
+    """Post matnidagi bayroq emojilari -> davlat kodlari (🇺🇸 -> 'us'), ko'pi bilan 3 ta."""
+    out = []
+    for a, b in re.findall('([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])', text or ''):
+        cc = chr(ord(a) - 0x1F1E6 + 97) + chr(ord(b) - 0x1F1E6 + 97)
+        if cc not in out:
+            out.append(cc)
+    return out[:3]
+
+
+_FLAGS = {}
+
+
+def _flag_img(cc):
+    if cc not in _FLAGS:
+        _FLAGS[cc] = None
+        try:
+            import urllib.request
+            req = urllib.request.Request(f'https://flagcdn.com/w640/{cc}.png', headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                _FLAGS[cc] = Image.open(io.BytesIO(r.read())).convert('RGB')
+        except Exception as e:
+            print(f'  Bayroq yuklanmadi ({cc}): {e}', flush=True)
+    return _FLAGS[cc]
+
+
+def _flag_card(codes, cw, ch):
+    """Yangilik rasmi bo'lmasa: xabardagi davlatlar bayroqlari yonma-yon (1-3 ta)."""
+    fl = [f for f in (_flag_img(c) for c in codes or []) if f is not None]
+    if not fl:
+        return None
+    card = Image.new('RGB', (cw, ch), (22, 32, 80))
+    n, gap = len(fl), 40
+    slot = min((cw - gap * (n + 1)) // n, 640)
+    x0 = (cw - (slot * n + gap * (n - 1))) // 2
+    for i, f in enumerate(fl):
+        fw = slot
+        fh = int(f.height * fw / f.width)
+        if fh > ch - 100:
+            fh = ch - 100
+            fw = int(f.width * fh / f.height)
+        f = f.resize((fw, fh), Image.LANCZOS)
+        m = Image.new('L', (fw, fh), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, fw - 1, fh - 1), 16, fill=255)
+        x, y = x0 + i * (slot + gap) + (slot - fw) // 2, (ch - fh) // 2
+        sh = Image.new('L', (fw, fh), 0)
+        ImageDraw.Draw(sh).rounded_rectangle((0, 0, fw - 1, fh - 1), 16, fill=120)
+        card.paste((0, 0, 0), (x + 8, y + 10), sh.filter(ImageFilter.GaussianBlur(6)))
+        card.paste(f, (x, y), m)
+    return card
+
+
+def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True, flags=None):
     """1080x1920 video: yangilik rasmi + sarlavha + ovozga mos yozuv + musiqa."""
     d0 = tempfile.mkdtemp()
     vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
@@ -474,6 +526,9 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         big = im.resize((int(CW * 1.25), int(CH * 1.25)), Image.LANCZOS)
     else:
         bg = Image.new('RGB', (W, H), (12, 20, 56))
+        card = _flag_card(flags, CW, CH) if flags else None  # rasm yo'q: davlatlar bayroqlari
+        if card is not None:
+            big = card.resize((int(CW * 1.25), int(CH * 1.25)), Image.LANCZOS)
     mask = Image.new('L', (CW, CH), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, CW, CH), 28, fill=255)
 
@@ -584,8 +639,9 @@ def news_video(post_text, head, label, img_data=None):
         speech = 'Tezkor xabar. ' + speech if not speech.lower().startswith('тезкор') else speech
     audio, words = tts(speech)
     _LAST.clear()
-    _LAST.update(audio=audio, words=[list(w) for w in words], head=head, label=label, img=img_data)
-    return render(audio, words, head, label, img_data=img_data)
+    flags = _flag_codes(post_text)
+    _LAST.update(audio=audio, words=[list(w) for w in words], head=head, label=label, img=img_data, flags=flags)
+    return render(audio, words, head, label, img_data=img_data, flags=flags)
 
 
 _LAST = {}
@@ -594,7 +650,7 @@ _LAST = {}
 def last_video_plain():
     """Oxirgi yangilik videosi YouTube uchun: TURON, belgi va 'Batafsil' yozuvisiz (ovoz qayta yozilmaydi)."""
     L = _LAST
-    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], brand=False)
+    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], brand=False, flags=L.get('flags'))
 
 
 def digest_video(items, card_jpg):
