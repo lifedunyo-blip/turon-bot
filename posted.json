@@ -1,10 +1,4 @@
 [
-"BRK::1796626587",
-"Gazeta.uz::CBMiYEFVX3lxTFB6MjFWd05VSm8xQVY3b2pzaUQtcDYtSGw0ZVVzMERJVjFwX2tiSEhhbnlXSTYxNjdMYkktVVVRV2RXRUIySVhPRmdsWExtcmVZbkFPMFYteHdDZFBZcU4ydA",
-"New York Times::https://www.nytimes.com/2026/12/06/world/middleeast/israel-government-gadi-eisenkot-prime-minister-netanyahu.html",
-"Financial Times::9cf34871-3b7b-448b-a044-91ad3858f542",
-"Foreign Policy::https://foreignpolicy.com/?p=1248630",
-"T::Пакистон Саудия Арабистонига қўшин юборишини эълон қилди",
 "KIND::pol",
 "D::1796628019::Пакистон Саудия Арабистонига қўшин юборишини эълон қилди",
 "LAST::1796628019",
@@ -2998,5 +2992,11 @@
 "BRKC::1797466638",
 "BRKC::1797467289",
 "BRKC::1797467940",
-"BRKC::1797468589"
+"BRKC::1797468589",
+"Kyiv Independent::6b22d874387329006a91b2fe",
+"Foreign Policy::https://foreignpolicy.com/?p=1250383",
+"T::Трамп ва Моди вақтинчалик савдо битимини эълон қилди",
+"KIND::pol",
+"D::1797469315::Трамп ва Моди вақтинчалик савдо битимини эълон қилди",
+"LAST::1797469315"
 ]
