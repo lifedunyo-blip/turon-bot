@@ -1,10 +1,4 @@
 [
-"IGS::20261207::1796632287",
-"UNIAN (video)::uniannet/209125",
-"T::Zelenskiy xavfsizlik kafolatlaridan biri sifatida Ukraina ustidan “yadroviy soyabon” bo‘lishini istaydi",
-"KIND::war",
-"D::1796632380::Zelenskiy xavfsizlik kafolatlaridan biri sifatida Ukraina ustidan “yadroviy soyabon” bo‘lishini istaydi",
-"BRK::1796632380",
 "The War Zone::https://www.twz.com/?p=6613552",
 "T::Shimoliy Koreyaning birinchi yadroviy suv osti kemasi qurilishning yakuniy bosqichida: Janubiy Koreyaning Intel",
 "KIND::war",
@@ -2998,5 +2992,11 @@
 "KIND::war",
 "D::1797471773::Ҳутийлар Саудия Арабистонидаги электр станциясига ҳужум қилди, узилиш юз берди",
 "LAST::1797471773",
-"BRKC::1797472015"
+"BRKC::1797472015",
+"BRKC::1797472667",
+"DW::80242821",
+"T::AQSh prezidenti Tramp Kubaga harbiy aralashuvni talab qilishi mumkinmi?",
+"KIND::war",
+"D::1797472742::AQSh prezidenti Tramp Kubaga harbiy aralashuvni talab qilishi mumkinmi?",
+"BRK::1797472742"
 ]
