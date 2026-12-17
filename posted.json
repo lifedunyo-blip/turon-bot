@@ -1,12 +1,4 @@
 [
-"KIND::pol",
-"D::1796635462::\"Ma'suliyatsiz ritorika: Netanyaxu Eyzenkotni ozchilik hukumatini taklif qilgani uchun xiyonatda ayblamoqda\"",
-"LAST::1796635462",
-"BRKC::1796636065",
-"BRKC::1796636768",
-"BRKC::1796637418",
-"Kyiv Independent::6b165d1893ae29006a244f31",
-"France 24 (AFP)::8217a8f4-f210-11f1-a505-7d29d12be315",
 "Kommersant::https://www.kommersant.ru/doc/9165130",
 "T::Белгород вилоятида дрон ҳужумида аёл ҳалок бўлди",
 "KIND::war",
@@ -2998,5 +2990,13 @@
 "KIND::war",
 "D::1797474263::Isroilning Suriyadagi BMT obyektiga bergan zarbasi oqibatida uch Nepal tinchlikparvar kuchlari halok bo‘ldi, o‘nlab kishi yaralandi.",
 "LAST::1797474263",
-"BRKC::1797476429"
+"BRKC::1797476429",
+"IGR::20261217::1797476799",
+"TGV::20261217::1797476874",
+"YTS::20261217",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/16/white-house-pushes-back-china-account-trump-xi-dinner/",
+"T::Оқ уй Пекиннинг Трамп Тайвань раҳбарларини қўллamаганди деган даъвосини рад этди",
+"KIND::pol",
+"D::1797476889::Оқ уй Пекиннинг Трамп Тайвань раҳбарларини қўллamаганди деган даъвосини рад этди",
+"LAST::1797476889"
 ]
