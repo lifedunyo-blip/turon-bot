@@ -1,10 +1,4 @@
 [
-"D::1796805622::Эр-Риядда Kingdom Centre осмонўпарига зарбадан 13 киши жароҳат олди",
-"LAST::1796805622",
-"BRKC::1796806105",
-"BRKC::1796806754",
-"BRKC::1796807405",
-"IGR::20261209::1796808127",
 "YTS::20261209",
 "The Guardian::https://www.theguardian.com/world/live/2026/dec/09/europe-ukraine-russia-trump-zelenskyy-us-germany-merz-afd-sweden-latest-news-updates",
 "T::Зеленский: АҚШ Оқ уйи Украина урушда ғалаба қозонишини истамайди",
@@ -2998,5 +2992,11 @@
 "T::Путин 21 декабрда МДҲ етакчилари саммитида қатнашади",
 "KIND::pol",
 "D::1797616210::Путин 21 декабрда МДҲ етакчилари саммитида қатнашади",
-"BRK::1797616210"
+"BRK::1797616210",
+"BRKC::1797619890",
+"Kun.uz::https://kun.uz/news/2026/12/18/pentagon-kubada-harbiy-operatsiya-rejalashtirmoqda-cnn-65507",
+"T::Pentagon Kubada harbiy operatsiya rejalashtirmoqda - CNN",
+"KIND::war",
+"D::1797620001::Pentagon Kubada harbiy operatsiya rejalashtirmoqda - CNN",
+"BRK::1797620001"
 ]
