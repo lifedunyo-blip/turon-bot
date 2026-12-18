@@ -1,9 +1,4 @@
 [
-"BRKC::1796717307",
-"BRKC::1796717941",
-"BRKC::1796718605",
-"BRKC::1796719249",
-"Bloomberg::TPOTTWKJH6V600",
 "Euronews::https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down",
 "IGP::20261208::1796719603",
 "Financial Times::aec0055d-9123-4885-a4b0-45ffb0521e34",
@@ -2998,5 +2993,10 @@
 "T::Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs",
 "KIND::pol",
 "D::1797557335::Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs",
-"BRK::1797557335"
+"BRK::1797557335",
+"Kyiv Independent::6b244da8c0b7d7006a12d617",
+"T::Зеленский: Россия урушни давом эттиришни истайди, музокаралар кечиктирилмасин",
+"KIND::war",
+"D::1797558284::Зеленский: Россия урушни давом эттиришни истайди, музокаралар кечиктирилмасин",
+"LAST::1797558284"
 ]
