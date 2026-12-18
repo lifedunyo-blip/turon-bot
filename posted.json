@@ -1,10 +1,4 @@
 [
-"KIND::pol",
-"D::1796780619::Isroil Qatarga yangi dushman sifatida joylashmoqda",
-"LAST::1796780619",
-"BRKC::1796780861",
-"BRKC::1796781503",
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28397279",
 "SVC::2026-12-09-kurs",
 "BRKC::1796782157",
 "BRKC::1796782799",
@@ -2998,5 +2992,11 @@
 "Daryo.uz::https://daryo.uz/2026/12/18/eron-bir-kunda-sakkizta-neft-tankeriga-hujum-qildi-bu-aqsh-bilan-urush-boshlanganidan-beri-eng-yuqori-korsatkichdir/",
 "BRKC::1797585556",
 "Anadolu Ajansi::4163538",
-"BRKC::1797586263"
+"BRKC::1797586263",
+"New York Times::https://www.nytimes.com/2026/12/18/world/asia/japan-china-takaichi-military-defense.html",
+"T::Япония Хитой хавфи фонида ҳарбий харажатларни рекорд 410 миллиард долларга оширмоқда",
+"KIND::war",
+"TECH::20261218::1797586567",
+"D::1797586567::Япония Хитой хавфи фонида ҳарбий харажатларни рекорд 410 миллиард долларга оширмоқда",
+"LAST::1797586567"
 ]
