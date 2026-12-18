@@ -1,5 +1,4 @@
 [
-"YTS::20261209",
 "The Guardian::https://www.theguardian.com/world/live/2026/dec/09/europe-ukraine-russia-trump-zelenskyy-us-germany-merz-afd-sweden-latest-news-updates",
 "T::Зеленский: АҚШ Оқ уйи Украина урушда ғалаба қозонишини истамайди",
 "KIND::war",
@@ -2998,5 +2997,6 @@
 "T::Pentagon Kubada harbiy operatsiya rejalashtirmoqda - CNN",
 "KIND::war",
 "D::1797620001::Pentagon Kubada harbiy operatsiya rejalashtirmoqda - CNN",
-"BRK::1797620001"
+"BRK::1797620001",
+"BRKC::1797623611"
 ]
