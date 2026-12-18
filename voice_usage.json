@@ -1,9 +1,9 @@
 {
  "month": "2026-12",
- "chars": 17420,
+ "chars": 17590,
  "warned": false,
  "note": "08.12 sinovlari",
- "ok_at": "2026-12-18 18:02",
+ "ok_at": "2026-12-18 19:00",
  "fail": "VoiceLab failed: {'status': 504, 'code': 'tts_provider_timeout', 'stage': 'vibi_timeout', 'message': 'Speech generation took too long. Reserved credits will be released; submit a new request.', 'retryable': True, 'par",
  "fail_at": "2026-12-16"
 }
