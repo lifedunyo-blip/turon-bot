@@ -1,5 +1,4 @@
 [
-"KIND::pol",
 "D::1796825691::Isroil Knesseti Netanyaxuning sud islohotlarini bekor qildi",
 "LAST::1796825691",
 "BRKC::1796825933",
@@ -2998,5 +2997,6 @@
 "LAST::1797644616",
 "BRKC::1797644737",
 "BRKC::1797645378",
-"SVC::2026-12-19-kurs"
+"SVC::2026-12-19-kurs",
+"BRKC::1797646027"
 ]
