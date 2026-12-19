@@ -1,10 +1,4 @@
 [
-"Hurriyet::https://www.hurriyet.com.tr/gundem/fahrettin-altundan-gundeme-dair-onemli-aciklamalar-41714064",
-"Hurriyet::https://www.hurriyet.com.tr/gundem/istanbulda-feto-operasyonu-12-supheli-yakalandi-41713330",
-"Hurriyet::https://www.hurriyet.com.tr/gundem/eski-tuggenerale-feto-uyeliginden-hapis-cezasi-41685459",
-"Financial Times::41608576-e635-452c-af15-b248725a7e26",
-"Al Jazeera::https://www.aljazeera.com/?t=1796858306",
-"The Guardian::https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/09/colombian-president-de-la-espriella-says-he-survived-attempted-drone-attack/",
 "Kommersant::https://www.kommersant.ru/doc/9167571",
 "T::Макрон ва Зеленский Париждаги музокараларни кейинга қолдирди",
@@ -2998,5 +2992,11 @@
 "T::Нетаняҳу зўравон норозиликлардан кейин ҳукуматга қарши янги митинг чақирди",
 "KIND::pol",
 "D::1797682509::Нетаняҳу зўравон норозиликлардан кейин ҳукуматга қарши янги митинг чақирди",
-"BRK::1797682509"
+"BRK::1797682509",
+"The War Zone::https://www.twz.com/?p=6617600",
+"T::Amerika Qo'shma Shtatlarining birinchi bazasini joylashtirish uchun yuqori quvvatli mikroto'lqinli qurol",
+"KIND::war",
+"TECH::20261219::1797682702",
+"D::1797682702::Amerika Qo'shma Shtatlarining birinchi bazasini joylashtirish uchun yuqori quvvatli mikroto'lqinli qurol",
+"LAST::1797682702"
 ]
