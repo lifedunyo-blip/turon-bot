@@ -1,9 +1,4 @@
 [
-"Bloomberg::TPUKREVTTD0400",
-"Al Jazeera::https://www.aljazeera.com/?t=1796935443",
-"BRKC::1796940943",
-"Euronews::https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference",
-"New York Times::https://www.nytimes.com/2026/12/10/world/middleeast/israel-eisenkot-new-prime-minister-netanyahu.html",
 "BRKC::1796941617",
 "Bloomberg::TPTP97KIUPS300",
 "BRKC::1796942275",
@@ -2998,5 +2993,10 @@
 "T::Россия Финляндия ва Швециядан НАТОдан чиқишни талаб қилмоқда",
 "KIND::pol",
 "D::1797777004::Россия Финляндия ва Швециядан НАТОдан чиқишни талаб қилмоқда",
-"LAST::1797777004"
+"LAST::1797777004",
+"Foreign Policy::https://foreignpolicy.com/?p=1250760",
+"T::Колумбия президенти икки Лотин Америка давлати билан дипломатик алоқаларни узди",
+"KIND::pol",
+"D::1797779478::Колумбия президенти икки Лотин Америка давлати билан дипломатик алоқаларни узди",
+"LAST::1797779478"
 ]
