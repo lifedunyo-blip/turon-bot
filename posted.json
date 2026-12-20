@@ -1,9 +1,4 @@
 [
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/10/1419757-putin-rossiya-budet-zerkalno",
-"The Diplomat::https://thediplomat.com/2026/12/china-russia-mongolia-hold-trilateral-security-meeting/",
-"T::Xitoy, Rossiya va Mo'g'uliston xavfsizlik bo'yicha uch tomonlama uchrashuv o'tkazdi",
-"KIND::pol",
-"D::1796915278::Xitoy, Rossiya va Mo'g'uliston xavfsizlik bo'yicha uch tomonlama uchrashuv o'tkazdi",
 "LAST::1796915278",
 "New York Times::https://www.nytimes.com/live/2026/12/10/world/israel-eisenkot-government",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/10/russian-president-putin-boasts-about-war-gains-nuclear-weapons-news-conference/",
@@ -2998,5 +2993,10 @@
 "BRKC::1797762319",
 "BRKC::1797762966",
 "BRKC::1797763617",
-"BRKC::1797764267"
+"BRKC::1797764267",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/20/1422350-peskov-putin-predupredil",
+"T::Песков: Путин Трампни G20 саммитидаги кескинлик ҳақида огоҳлантирди",
+"KIND::pol",
+"D::1797764499::Песков: Путин Трампни G20 саммитидаги кескинлик ҳақида огоҳлантирди",
+"LAST::1797764499"
 ]
