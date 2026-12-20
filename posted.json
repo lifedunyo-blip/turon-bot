@@ -1,9 +1,4 @@
 [
-"T::Netanyaxu hukumatini tugatish uchun Isroilda Eisenkot va Haredim o'rtasidagi kelishuv",
-"KIND::pol",
-"D::1796896096::Netanyaxu hukumatini tugatish uchun Isroilda Eisenkot va Haredim o'rtasidagi kelishuv",
-"BRK::1796896096",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/10/israeli-parliament-expected-elevate-eisenkot-demote-netanyahu/",
 "RIA Novosti::https://ria.ru/20261210/putmn-2137454276.html",
 "T::Путин: Россиянинг тактик ядровий арсенали НАТО потенциалидан бир неча баравар катта",
 "KIND::war",
@@ -2998,5 +2993,10 @@
 "BRKC::1797731875",
 "SVC::2026-12-20-kurs",
 "BRKC::1797732530",
-"BRKC::1797733230"
+"BRKC::1797733230",
+"Foreign Policy::https://foreignpolicy.com/?p=1250117",
+"T::Украина жамияти уруш шароитига мослашди",
+"KIND::pol",
+"D::1797733543::Украина жамияти уруш шароитига мослашди",
+"LAST::1797733543"
 ]
