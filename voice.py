@@ -10,6 +10,7 @@ VOICE = 'uz-UZ-SardorNeural'
 W, H, FPS = 1080, 1920, 30
 LEAD = 0.15  # ovoz birinchi soniyadayoq boshlanadi (statistika: 46% birinchi 3 soniyada o'tib ketardi)
 CTA_S = 2.2  # oxirida "Обуна бўлинг" kartasi
+HOOK_S = 1.6  # 21.12: boshida ekran o'rtasida katta savol-sarlavha (ko'pchilik 3 soniyada o'tib ketardi)
 HERE = os.path.dirname(os.path.abspath(__file__))
 RED = (200, 16, 46)
 
@@ -576,6 +577,22 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         dc.text((W / 2, 975), _T('Энг муҳим янгиликлар'), font=_font(48), fill='white', anchor='mm')
         dc.text((W / 2, 1040), _T('ҳар куни — @turon_new'), font=_font(48), fill='white', anchor='mm')
 
+    hook = None
+    if brand and not full_jpg and head:  # 21.12: birinchi HOOK_S soniya — katta sarlavha o'rtada
+        hook = Image.new('RGBA', (W, H), (0, 0, 0, 150))
+        dh = ImageDraw.Draw(hook)
+        hs = 96
+        while hs > 60:
+            hl = _wrap(dh, head, _font(hs), W - 140)
+            if len(hl) <= 4:
+                break
+            hs -= 6
+        hl = hl[:5]
+        y = H / 2 - len(hl) * hs * 1.18 / 2
+        for ln in hl:
+            dh.text((W / 2, y), ln, font=_font(hs), fill=(255, 214, 0), anchor='ma', stroke_width=4, stroke_fill=(0, 0, 0))
+            y += hs * 1.18
+
     def frame(t):
         if full_jpg:
             z = 1 + 0.004 * t
@@ -589,6 +606,9 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
             box = ((big.width - ww) / 2, (big.height - hh) / 2, (big.width + ww) / 2, (big.height + hh) / 2)
             fr.paste(big.resize((CW, CH), Image.BILINEAR, box=box), (CX, CY), mask)
         fr.paste(static, (0, 0), static)
+        if hook is not None and t < HOOK_S:
+            fr.paste(hook, (0, 0), hook)
+            return fr
         if cta is not None and t >= cta_t:
             fr.paste(cta, (0, 0), cta)
             return fr
@@ -639,7 +659,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
 
 def news_video(post_text, head, label, img_data=None):
     # o'z ovozi pullik (1 harf = 1 kredit): matnni qisqaroq o'qiymiz
-    speech = speech_from_post(post_text, limit=360 if os.environ.get('AISHA_API_KEY') else 650)
+    speech = speech_from_post(post_text, limit=260 if os.environ.get('AISHA_API_KEY') else 650)  # 21.12: 360->260, Reels 20-25 soniya
     if label and label.startswith('#'):
         speech = 'Tezkor xabar. ' + speech if not speech.lower().startswith('тезкор') else speech
     audio, words = tts(speech)
