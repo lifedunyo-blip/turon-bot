@@ -1,9 +1,4 @@
 [
-"BRKC::1796963018",
-"IGR::20261211::1796963357",
-"TGV::20261211::1796963431",
-"YTS::20261211",
-"Kun.uz::https://kun.uz/news/2026/12/11/rossiya-ukrainaning-tortta-yirik-shahriga-zarba-berdi-64298",
 "T::Rossiya Ukrainaning to‘rtta yirik shahriga zarba berdi",
 "KIND::war",
 "D::1796963449::Rossiya Ukrainaning to‘rtta yirik shahriga zarba berdi",
@@ -2998,5 +2993,10 @@
 "BRKC::1797812757",
 "BRKC::1797813405",
 "BRKC::1797814056",
-"BRKC::1797814706"
+"BRKC::1797814706",
+"Kyiv Independent::6b27fb0cf6a2e6006a32d94d",
+"T::Зеленский: Россия Запорожьени қийнаяпти, энергетика зарбалари кучаймоқда",
+"KIND::war",
+"D::1797814934::Зеленский: Россия Запорожьени қийнаяпти, энергетика зарбалари кучаймоқда",
+"LAST::1797814934"
 ]
