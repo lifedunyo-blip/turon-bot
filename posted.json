@@ -1,10 +1,4 @@
 [
-"France 24 (AFP)::5a241f5e-f4da-11f1-a2e5-c1229c1498c3",
-"BRKC::1796974280",
-"BRKC::1796974922",
-"Daryo.uz::https://daryo.uz/2026/12/11/shimoliy-koreya-ikki-davlatni-yadroviy-zarbalar-uchun-nishon-deb-belgiladi/",
-"BRKC::1796975569",
-"Bloomberg::TPVENMT3BZM600",
 "IGR::20261211::1796975781",
 "Gorizont::gorizont_uz/71828",
 "T::Япония Россия чегарасидаги Хоккайдо оролига гипертовушли ракеталар жойлаштирди",
@@ -2998,5 +2992,11 @@
 "T::Eron hamon qarshilik ko'rsatayotgani sababli Hurmuzda yana ikkita kema hujumga uchradi",
 "KIND::war",
 "D::1797849267::Eron hamon qarshilik ko'rsatayotgani sababli Hurmuzda yana ikkita kema hujumga uchradi",
-"BRK::1797849267"
+"BRK::1797849267",
+"IGR::20261221::1797850120",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/21/bolder-ukraine-targets-russians-far-front-lines/",
+"T::Украина ал-Қоида билан боғлиқ исёнчиларга ёрдам бериб, рус аскарларига зарба бермоқчи",
+"KIND::war",
+"D::1797850235::Украина ал-Қоида билан боғлиқ исёнчиларга ёрдам бериб, рус аскарларига зарба бермоқчи",
+"LAST::1797850235"
 ]
