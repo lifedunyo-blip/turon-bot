@@ -1,5 +1,4 @@
 [
-"T::Germaniya uchuvchisiz samolyotlar tahdidiga qarshi turish uchun havo hujumidan mudofaa kuchlarini qayta tikladi",
 "KIND::war",
 "TECH::20261211::1796988560",
 "D::1796988560::Germaniya uchuvchisiz samolyotlar tahdidiga qarshi turish uchun havo hujumidan mudofaa kuchlarini qayta tikladi",
@@ -2998,5 +2997,6 @@
 "T::Таҳлил: Эрон генераллари йиллар давомида ҳарбий арсенал яратган",
 "KIND::war",
 "D::1797865435::Таҳлил: Эрон генераллари йиллар давомида ҳарбий арсенал яратган",
-"LAST::1797865435"
+"LAST::1797865435",
+"BRKC::1797865797"
 ]
