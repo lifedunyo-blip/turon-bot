@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"D::1797044040::Кучманинг собиқ маслаҳатчиси: Зеленскийнинг Россияга шикоятлари вазиятни ўзгартирмайди",
-"BRK::1797044040",
-"Kun.uz::https://kun.uz/news/2026/12/12/tramp-putin-va-zelenskiy-bilan-vaqtinchalik-sulhga-kelishdi-64461",
-"RBK::rssexport.rbc.ru:politics:6b1caa1609ef9a350cf01351",
 "Bloomberg::TPWLZYT9NJLS00",
 "T::Трамп Саудия Арабистонининг ядровий битимини Исроил билан муносабатлар эвазига тўсиши мумкин",
 "KIND::war",
@@ -2998,5 +2993,10 @@
 "LAST::1797921080",
 "BRKC::1797921562",
 "BRKC::1797922249",
-"BRKC::1797922893"
+"BRKC::1797922893",
+"Euronews::https://www.euronews.com/2026/12/22/trump-and-eisenkot-to-discuss-iran-gaza-and-syria-in-first-face-to-face-talks",
+"T::Trump va Eisenkot birinchi yuzma-yuz muzokaralarda Eron, G'azo va Suriyani muhokama qiladi",
+"KIND::pol",
+"D::1797923603::Trump va Eisenkot birinchi yuzma-yuz muzokaralarda Eron, G'azo va Suriyani muhokama qiladi",
+"LAST::1797923603"
 ]
