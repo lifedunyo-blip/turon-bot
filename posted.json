@@ -1,10 +1,4 @@
 [
-"LAST::1797067017",
-"BRKC::1797068582",
-"BRKC::1797069235",
-"France 24 (AFP)::315f5ee4-f60b-11f1-9dd5-b3952bc82f1a",
-"DW::80200191",
-"IGR::20261212::1797069526",
 "TGV::20261212::1797069647",
 "New York Times::https://www.nytimes.com/2026/12/12/world/middleeast/netanyahu-israel-new-government.html",
 "T::Нетаняҳу янги ҳукуматга қарши курашишини ваъда қилди",
@@ -2998,5 +2992,11 @@
 "D::1797946102::Ироқнинг жанубидаги дрон зарбасида ҳалок бўлган уч эроналикнинг жасади Эронга келтирилди",
 "LAST::1797946102",
 "BRKC::1797946223",
-"BRKC::1797946868"
+"BRKC::1797946868",
+"BRKC::1797947550",
+"Euronews::https://www.euronews.com/2026/12/22/drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait-base",
+"T::Eronning Quvaytdagi bazasiga Iroqdagi uchuvchisiz samolyot hujumi oqibatida kamida to‘rt kishi halok bo‘ldi",
+"KIND::war",
+"D::1797947625::Eronning Quvaytdagi bazasiga Iroqdagi uchuvchisiz samolyot hujumi oqibatida kamida to‘rt kishi halok bo‘ldi",
+"BRK::1797947625"
 ]
