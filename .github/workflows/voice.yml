@@ -8,7 +8,7 @@ permissions:
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat >/dev/null
@@ -16,6 +16,9 @@ jobs:
       - run: python3 voice/make.py
         env:
           AISHA_API_KEY: ${{ secrets.AISHA_API_KEY }}
+          AISHA_VOICE_ID: "voice_nAjmViMRQm1qQxVuYSdHeuKk"   # Farruh
+          IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
