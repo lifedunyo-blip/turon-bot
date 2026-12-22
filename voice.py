@@ -507,7 +507,7 @@ def _flag_card(codes, cw, ch):
     return card
 
 
-def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True, flags=None, latin=False):
+def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True, brand=True, flags=None, latin=False, video_data=None):
     """1080x1920 video: yangilik rasmi + sarlavha + ovozga mos yozuv + musiqa."""
     d0 = tempfile.mkdtemp()
     vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
@@ -544,6 +544,20 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         card = _flag_card(flags, CW, CH) if flags else None  # rasm yo'q: davlatlar bayroqlari
         if card is not None:
             big = card.resize((int(CW * 1.25), int(CH * 1.25)), Image.LANCZOS)
+    vid = None
+    if video_data and not full_jpg:  # 22.12: asl video kartochka ichida o'ynaydi (ovozi o'chiq)
+        vp = d0 + '/src.mp4'
+        open(vp, 'wb').write(video_data)
+        first = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', vp, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-'],
+                               capture_output=True).stdout
+        im0 = Image.open(io.BytesIO(first)).convert('RGB')
+        s0 = max(W / im0.width, H / im0.height)
+        bg = im0.resize((int(im0.width * s0) + 1, int(im0.height * s0) + 1)).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(40))
+        bg = ImageEnhance.Brightness(bg).enhance(0.35)
+        big = im0.resize((CW, CH))
+        vf = f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},fps={FPS}'
+        vid = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-stream_loop', '-1', '-i', vp, '-an', '-vf', vf,
+                                '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     mask = Image.new('L', (CW, CH), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, CW, CH), 28, fill=255)
 
@@ -609,7 +623,11 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
             fr = bg.resize((W, H), Image.BILINEAR, box=((W - ww) / 2, (H - hh) / 2, (W + ww) / 2, (H + hh) / 2))
         else:
             fr = bg.copy()
-        if big is not None:
+        if vid is not None:
+            buf = vid.stdout.read(CW * CH * 3)
+            if len(buf) == CW * CH * 3:
+                fr.paste(Image.frombytes('RGB', (CW, CH), buf), (CX, CY), mask)
+        elif big is not None:
             z = min(1 + 0.008 * t, 1.25)
             ww, hh = big.width / z, big.height / z
             box = ((big.width - ww) / 2, (big.height - hh) / 2, (big.width + ww) / 2, (big.height + hh) / 2)
@@ -661,6 +679,8 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     finally:
         p.stdin.close()
         p.wait(timeout=300)
+        if vid is not None:
+            vid.kill()
     if p.returncode:
         raise RuntimeError('ffmpeg xato')
     return open(out, 'rb').read()
