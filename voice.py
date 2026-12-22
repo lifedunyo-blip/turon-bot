@@ -262,7 +262,15 @@ def tts_aisha(text_cyr, key):
     d0 = tempfile.mkdtemp()
     parts, words, t0 = [], [], 0.0
     for i, g in enumerate(groups):
-        raw = _aisha_chunk(say_numbers(to_latin(g)), key)
+        for _i in range(3):  # 22.12: VoiceLab vaqtinchalik xatosi (504 timeout) bo'lsa qayta urinadi
+            try:
+                raw = _aisha_chunk(say_numbers(to_latin(g)), key)
+                break
+            except Exception as e:
+                if _i == 2 or not re.search(r'timeout|retryable|50[234]|kutish', str(e), re.I):
+                    raise
+                print(f'  VoiceLab: qayta urinish ({str(e)[:120]})', flush=True)
+                time.sleep(20)
         src, wav = f'{d0}/r{i}', f'{d0}/p{i}.wav'
         open(src, 'wb').write(raw)
         # boshi/oxiridagi jimlikni kesamiz, 24 kHz mono
