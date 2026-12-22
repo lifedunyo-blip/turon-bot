@@ -29,8 +29,12 @@ if j.get('engine') == 'aisha':
             VO.AISHA_VOICE = v['voice']
         audio, words = VO.tts_aisha(j['text'], key)
         m = n + ('_' + v['suffix'] if v.get('suffix') else '')
-        mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True))
+        mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True),
+                        flags=VO._flag_codes(j.get('ig_text', '')), latin=j.get('latin', False))
         open(f'out/{m}.mp4', 'wb').write(mp4)
+        if j.get('ig_text'):  # 22.12: qo'lda tanlangan yangilikni Instagram Reels'ga joylash
+            import instagram as IG
+            print('Instagram Reels:', IG.post_reel_mp4(mp4, j['ig_text'], question=j.get('question')), flush=True)
     print(os.listdir('out'))
     sys.exit(0)
 
