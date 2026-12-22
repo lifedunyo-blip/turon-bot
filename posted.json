@@ -1,10 +1,4 @@
 [
-"BRKC::1797007552",
-"BRKC::1797008203",
-"Bloomberg::TPW2W2RKV2U100",
-"T::Трамп G20 саммити учун Флоридада жаҳон етакчиларини кутиб олади",
-"KIND::pol",
-"D::1797008256::Трамп G20 саммити учун Флоридада жаҳон етакчиларини кутиб олади",
 "BRK::1797008256",
 "BRKC::1797011864",
 "Kyiv Independent::6b1c354c387329006a8ce9e9",
@@ -2998,5 +2992,11 @@
 "Al Jazeera::https://www.aljazeera.com/?t=1797894891",
 "Daryo.uz::https://daryo.uz/2026/12/21/sankt-peterburgda-shavkat-mirziyoyev-va-vladimir-putinning-uchrashuvi-bolib-otdi-2/",
 "BRKC::1797901028",
-"RIA Novosti (video)::rian_ru/352054"
+"RIA Novosti (video)::rian_ru/352054",
+"The War Zone::https://www.twz.com/?p=6618340",
+"T::Украинанинг Fire Point компанияси Керч кўприги учун янги камикадзе дрон тақдим этди",
+"KIND::war",
+"TECH::20261222::1797901270",
+"D::1797901270::Украинанинг Fire Point компанияси Керч кўприги учун янги камикадзе дрон тақдим этди",
+"LAST::1797901270"
 ]
