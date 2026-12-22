@@ -23,6 +23,11 @@ if j.get('engine') == 'aisha':
     if j.get('images'):
         r = urllib.request.Request(j['images'][0], headers={'User-Agent': 'Mozilla/5.0'})
         img = urllib.request.urlopen(r, timeout=30).read()
+    vdata = None
+    if j.get('video'):  # 22.12: asl video (Telegram postidagi)
+        r = urllib.request.Request(j['video'], headers={'User-Agent': 'Mozilla/5.0'})
+        vdata = urllib.request.urlopen(r, timeout=60).read()
+        print('Video yuklandi:', len(vdata), 'bayt', flush=True)
     for v in j.get('variants') or [{'suffix': '', 'opt': {}}]:
         VO.AISHA_OPT.update(v.get('opt', {}))
         if v.get('voice'):
@@ -30,7 +35,7 @@ if j.get('engine') == 'aisha':
         audio, words = VO.tts_aisha(j['text'], key)
         m = n + ('_' + v['suffix'] if v.get('suffix') else '')
         mp4 = VO.render(audio, words, j.get('head', ''), j.get('label', ''), img_data=img, brand=j.get('brand', True),
-                        flags=VO._flag_codes(j.get('ig_text', '')), latin=j.get('latin', False))
+                        flags=VO._flag_codes(j.get('ig_text', '')), latin=j.get('latin', False), video_data=vdata)
         open(f'out/{m}.mp4', 'wb').write(mp4)
         if j.get('ig_text'):  # 22.12: qo'lda tanlangan yangilikni Instagram Reels'ga joylash
             import instagram as IG
