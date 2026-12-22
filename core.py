@@ -256,6 +256,26 @@ def score(item):
  t, s = item['title'], item['summary'][:300]
  return 4 * len(WAR.findall(t)) + 2 * len(POLITICS.findall(t)) + len(WAR.findall(s)) + 0.5 * len(POLITICS.findall(s))
 
+MAX_AGE_H = 36  # 22.12: eski (1 yil oldingi) xabarlar chiqmasin
+
+def _ts(s):
+ s = (s or '').strip()
+ if not s:
+  return None
+ try:
+  import email.utils
+  return email.utils.parsedate_to_datetime(s).timestamp()
+ except Exception:
+  pass
+ try:
+  import datetime
+  d = datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
+  if d.tzinfo is None:
+   d = d.replace(tzinfo=datetime.timezone.utc)
+  return d.timestamp()
+ except Exception:
+  return None
+
 def parse_feed(data, feed):
  root = ET.fromstring(data)
  items = []
@@ -263,7 +283,7 @@ def parse_feed(data, feed):
   link = (it.findtext('link') or '').strip()
   raw = (it.findtext('description') or '') + (it.findtext(CONTENT) or '')
   image, video = find_media(it, raw)
-  items.append({'id': (it.findtext('guid') or link).strip(), 'title': clean_title(it.findtext('title')), 'summary': clean(it.findtext('description')), 'link': link, 'image': image, 'video': video})
+  items.append({'id': (it.findtext('guid') or link).strip(), 'title': clean_title(it.findtext('title')), 'summary': clean(it.findtext('description')), 'link': link, 'image': image, 'video': video, 'ts': _ts(it.findtext('pubDate') or it.findtext('{http://purl.org/dc/elements/1.1/}date'))})
  for e in root.iter(ATOM + 'entry'):
   link = ''
   for l in e.findall(ATOM + 'link'):
@@ -272,7 +292,7 @@ def parse_feed(data, feed):
     break
   summary = e.findtext(ATOM + 'summary') or e.findtext(ATOM + 'content') or ''
   image, video = find_media(e, (e.findtext(ATOM + 'content') or '') + summary)
-  items.append({'id': (e.findtext(ATOM + 'id') or link).strip(), 'title': clean_title(e.findtext(ATOM + 'title')), 'summary': clean(summary), 'link': link.strip(), 'image': image, 'video': video})
+  items.append({'id': (e.findtext(ATOM + 'id') or link).strip(), 'title': clean_title(e.findtext(ATOM + 'title')), 'summary': clean(summary), 'link': link.strip(), 'image': image, 'video': video, 'ts': _ts(e.findtext(ATOM + 'published') or e.findtext(ATOM + 'updated'))})
  for i in items:
   i['source'] = feed['name']
   i['tag'] = feed.get('tag', '')
@@ -307,6 +327,8 @@ def paragraphs(text, per=2):
 
 def is_valid(item):
  title = item['title']
+ if item.get('ts') and time.time() - item['ts'] > MAX_AGE_H * 3600:
+  return False
  if 'news.google.com' in item['link']:
   title = re.sub('\\s+[-\u2013\u2014]\\s+[^-\u2013\u2014]{2,40}$', '', title)
  return len(title.strip(' -\u2013\u2014')) >= 15
