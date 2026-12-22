@@ -127,10 +127,17 @@ def speech_from_post(text, limit=650):
     s = ' '.join(lines)
     s = _abbr(s)
     s = re.sub(r'\s+', ' ', s).strip()
-    if len(s) > limit:
-        cut = s[:limit]
-        k = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
-        s = cut[:k + 1] if k > 150 else cut
+    if len(s) > limit:  # 22.12: ovoz gap o'rtasida to'xtamasin - faqat butun gaplar
+        out = ''
+        for x in re.split(r'(?<=[.!?…])\s+', s):
+            if out and len(out) + 1 + len(x) > limit:
+                break
+            out = (out + ' ' + x).strip()
+        if len(out) > limit + 160:  # birinchi gap juda uzun: vergulda kesib nuqta qo'yamiz
+            cut = out[:limit + 160]
+            k = cut.rfind(', ')
+            out = (cut[:k] if k > limit // 2 else cut.rsplit(' ', 1)[0]).rstrip(',;:—- ') + '.'
+        s = out
     return s
 
 
