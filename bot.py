@@ -1,4 +1,5 @@
 from core import *
+from core import _ts
 import instagram as IG
 import voice as VO
 import youtube as YT
@@ -260,13 +261,15 @@ def parse_tg(data, feed):
   v = _re.search(r'<video src="([^"]+)"', block)
   t = _re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, _re.S)
   ph = _re.search(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'", block)
+  tm = _re.search(r'<time[^>]*datetime="([^"]+)"', block)  # 22.12: eski xabarlarni ajratish uchun
+  _tts = _ts(tm.group(1)) if tm else None
   if feed.get('any') and m and t and not v:
    if _re.search(r'реклама|reklama|#ad\b|ҳамкорлик|hamkorlik', t.group(1), _re.I):
     continue
    text = _html.unescape(_re.sub(r'<[^>]+>', '', _re.sub(r'<br\s*/?>', '\n', t.group(1))))
    lines = [l.strip() for l in text.split('\n') if l.strip() and not _re.search(r'подпис|obuna|обуна|subscribe|t\.me/|^@\w+$|👉|➡️', l, _re.I)]
    if lines and len(' '.join(lines)) > 60:
-    items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': _html.unescape(ph.group(1)) if ph else None, 'video': None, 'source': feed['name'], 'tag': feed.get('tag', '')})
+    items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': _html.unescape(ph.group(1)) if ph else None, 'video': None, 'source': feed['name'], 'tag': feed.get('tag', ''), 'ts': _tts})
    continue
   if not (m and v and t):
    continue
@@ -275,7 +278,7 @@ def parse_tg(data, feed):
   if not lines:
    continue
   thumb = _re.search(r"tgme_widget_message_video_thumb\" style=\"background-image:url\('([^']+)'", block)
-  items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': thumb.group(1) if thumb else None, 'video': _html.unescape(v.group(1)), 'source': feed['name'], 'tag': feed.get('tag', '')})
+  items.append({'id': f"{feed['name']}::{m.group(1)}", 'title': lines[0][:250], 'summary': ' '.join(lines[1:]), 'link': 'https://t.me/' + m.group(1), 'image': thumb.group(1) if thumb else None, 'video': _html.unescape(v.group(1)), 'source': feed['name'], 'tag': feed.get('tag', ''), 'ts': _tts})
  return items
 
 def upload_video(token, chat, text, data):
