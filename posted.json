@@ -1,10 +1,4 @@
 [
-"T::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
-"KIND::war",
-"D::1797011932::Rossiya bir necha bor sulhni buzganiga qaramay, Putin Yangi yil va pravoslav Rojdestvo bayramlarida \"ta'til sulhiga\" roziligini aytdi",
-"BRK::1797011932",
-"BRKC::1797015567",
-"Financial Times::1f659276-6b8d-47a9-8eab-72d02a3b3b73",
 "Bloomberg::TPW4TQVTTCZY00",
 "France 24 (AFP)::85bc40ea-f581-11f1-97f1-673568a368ec",
 "Daryo.uz::https://daryo.uz/2026/12/11/tramp-putin-bilan-ukrainada-yangi-yil-va-rojdestvo-kunlari-ot-ochishni-toxtatishga-kelishib-oldi/",
@@ -2998,5 +2992,11 @@
 "LAST::1797901270",
 "BRKC::1797901632",
 "BRKC::1797902285",
-"BRKC::1797902970"
+"BRKC::1797902970",
+"Bloomberg::TQF1JFN3N09D00",
+"T::Конгресс Хитойнинг сунъий интеллект чипларига киришини чеклайдиган қонунларни маъқуллади",
+"KIND::pol",
+"TECH::20261222::1797903681",
+"D::1797903681::Конгресс Хитойнинг сунъий интеллект чипларига киришини чеклайдиган қонунларни маъқуллади",
+"LAST::1797903681"
 ]
