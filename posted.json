@@ -1,11 +1,4 @@
 [
-"YTL::1797080487",
-"Kyiv Independent::6b1cf706387329006a8de75f",
-"T::Украина Бош штаби: Россия 1 682 559 аскарини йўқотди",
-"KIND::war",
-"D::1797082195::Украина Бош штаби: Россия 1 682 559 аскарини йўқотди",
-"LAST::1797082195",
-"BRKC::1797082677",
 "BRKC::1797083329",
 "BRKC::1797083980",
 "Kommersant::https://www.kommersant.ru/doc/9183499",
@@ -2998,5 +2991,12 @@
 "BRKC::1797971334",
 "BRKC::1797972024",
 "BRKC::1797972711",
-"BRKC::1797973401"
+"BRKC::1797973401",
+"BRKC::1797974089",
+"Washington Post::https://www.washingtonpost.com/politics/2026/12/22/eisenkot-meet-trump-he-seeks-rebuild-frayed-us-israeli-relationship/",
+"Kommersant::https://www.kommersant.ru/doc/9206375",
+"T::Трамп Нетаньяҳу Исроил ҳукумати ишини издан чиқаришга уринаётганини айтди",
+"KIND::pol",
+"D::1797974222::Трамп Нетаньяҳу Исроил ҳукумати ишини издан чиқаришга уринаётганини айтди",
+"BRK::1797974222"
 ]
