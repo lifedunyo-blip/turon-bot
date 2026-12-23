@@ -1,9 +1,4 @@
 [
-"T::Украина бир ҳафтада 8000 дан ортиқ Россия дронини йўқ қилди — Бош штаб",
-"KIND::war",
-"TECH::20261213::1797141778",
-"D::1797141778::Украина бир ҳафтада 8000 дан ортиқ Россия дронини йўқ қилди — Бош штаб",
-"LAST::1797141778",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/13/1420368-tramp-putin-primet",
 "T::Трамп: Путин G20 саммитида видеоалоқа орқали иштирок этади",
 "KIND::pol",
@@ -2998,5 +2993,10 @@
 "BRKC::1798018664",
 "BRKC::1798019315",
 "BRKC::1798019968",
-"BRKC::1798020621"
+"BRKC::1798020621",
+"France 24 (AFP)::7b9440e0-feb4-11f1-a8a6-d57bd94ab106",
+"Al Jazeera::https://www.aljazeera.com/?t=1798015816",
+"Gorizont::gorizont_uz/72307",
+"Kyiv Independent::6b2abd83f6a2e6006a34650c",
+"The War Zone::https://www.twz.com/?p=6618650"
 ]
