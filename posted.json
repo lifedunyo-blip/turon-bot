@@ -1,10 +1,4 @@
 [
-"BRKC::1797164647",
-"BRKC::1797165305",
-"BRKC::1797165960",
-"UzVideo::uzvideo/26653",
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/13/1420399-sikorskii-nato-rabotaet",
-"T::Сикорский: НАТО Украина устида Россия ракеталарини уриб тушириш таклифини ишлаб чиқмоқда",
 "KIND::war",
 "D::1797166785::Сикорский: НАТО Украина устида Россия ракеталарини уриб тушириш таклифини ишлаб чиқмоқда",
 "LAST::1797166785",
@@ -2998,5 +2992,11 @@
 "BRKC::1798041688",
 "BRKC::1798042290",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/23/russian-drones-missiles-hit-ukraine-hours-before-holiday-ceasefire/",
-"BRKC::1798042892"
+"BRKC::1798042892",
+"BRKC::1798043589",
+"UzA::https://uza.uz/oz/posts/pokiston-afgonistonga-zarba-berdi-netanyahu-eronga-hujum-qilishga-uringan-video_963400",
+"T::Пакистон Афғонистонга зарба берди, Нетаняҳу Эронга ҳужумга тайёргарлик кўришни буюрди",
+"KIND::war",
+"D::1798043703::Пакистон Афғонистонга зарба берди, Нетаняҳу Эронга ҳужумга тайёргарлик кўришни буюрди",
+"BRK::1798043703"
 ]
