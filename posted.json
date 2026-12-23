@@ -1,10 +1,4 @@
 [
-"UNIAN (video)::uniannet/209610",
-"T::Рубио Зеленскийни миннатдорсизликда айблади, Зеленский жавоб қайтарди",
-"KIND::war",
-"D::1797087206::Рубио Зеленскийни миннатдорсизликда айблади, Зеленский жавоб қайтарди",
-"LAST::1797087206",
-"BRKC::1797088651",
 "BRKC::1797089338",
 "Bloomberg::TPXNIBKGIFQ700",
 "UNIAN (video)::uniannet/209612",
@@ -2998,5 +2992,11 @@
 "BRK::1797982337",
 "BRKC::1797985947",
 "BRKC::1797986636",
-"Al Jazeera::https://www.aljazeera.com/?t=1797975763"
+"Al Jazeera::https://www.aljazeera.com/?t=1797975763",
+"BRKC::1797987336",
+"Al Jazeera::https://www.aljazeera.com/?t=1797974493",
+"T::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
+"KIND::war",
+"D::1797987444::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
+"BRK::1797987444"
 ]
