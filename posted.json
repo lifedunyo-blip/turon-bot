@@ -1,9 +1,4 @@
 [
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/13/1420368-tramp-putin-primet",
-"T::Трамп: Путин G20 саммитида видеоалоқа орқали иштирок этади",
-"KIND::pol",
-"D::1797144286::Трамп: Путин G20 саммитида видеоалоқа орқали иштирок этади",
-"LAST::1797144286",
 "BRKC::1797145249",
 "BRKC::1797145937",
 "BRKC::1797146625",
@@ -2998,5 +2993,10 @@
 "Al Jazeera::https://www.aljazeera.com/?t=1798015816",
 "Gorizont::gorizont_uz/72307",
 "Kyiv Independent::6b2abd83f6a2e6006a34650c",
-"The War Zone::https://www.twz.com/?p=6618650"
+"The War Zone::https://www.twz.com/?p=6618650",
+"New York Times::https://www.nytimes.com/2026/12/23/world/europe/ukraine-zaporizhzhia-russia.html",
+"T::Россия ҳарбий разведкаси аъзолари қўлга олинди, Запорожьега эътибор",
+"KIND::war",
+"D::1798021078::Россия ҳарбий разведкаси аъзолари қўлга олинди, Запорожьега эътибор",
+"LAST::1798021078"
 ]
