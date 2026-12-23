@@ -1,9 +1,4 @@
 [
-"T::Трамп G20 саммитини ўзининг Doral гольф клубида ўтказади",
-"KIND::pol",
-"D::1797139146::Трамп G20 саммитини ўзининг Doral гольф клубида ўтказади",
-"LAST::1797139146",
-"BRKC::1797139387",
 "BRKC::1797140074",
 "BRKC::1797140760",
 "BRKC::1797141448",
@@ -2998,5 +2993,10 @@
 "T::Афғонистонда Пакистон зарбасидан камида 12 киши ҳалок бўлди",
 "KIND::war",
 "D::1798015019::Афғонистонда Пакистон зарбасидан камида 12 киши ҳалок бўлди",
-"BRK::1798015019"
+"BRK::1798015019",
+"Euronews::https://www.euronews.com/2026/12/21/macron-calls-for-new-multinational-mission-in-southern-lebanon-as-he-visits-french-troops",
+"T::Makron frantsuz qo'shinlariga tashrif buyurar ekan, Livan janubida \"yangi ko'p millatli missiya\" o'tkazishga chaqirdi",
+"KIND::war",
+"D::1798015933::Makron frantsuz qo'shinlariga tashrif buyurar ekan, Livan janubida \"yangi ko'p millatli missiya\" o'tkazishga chaqirdi",
+"LAST::1798015933"
 ]
