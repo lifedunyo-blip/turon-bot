@@ -1,9 +1,4 @@
 [
-"IGR::20261213::1797131258",
-"TGV::20261213::1797131337",
-"YTS::20261213",
-"Daryo.uz::https://daryo.uz/2026/12/12/aqsh-vakillar-palatasi-eronga-qarshi-urushni-toxtatishga-qaratilgan-rezolyutsiyani-maqulladi/",
-"T::АҚШ Вакиллар палатаси Эронга қарши урушни тўхтатишга қаратилган резолюцияни маъқуллади",
 "KIND::war",
 "D::1797131357::АҚШ Вакиллар палатаси Эронга қарши урушни тўхтатишга қаратилган резолюцияни маъқуллади",
 "LAST::1797131357",
@@ -2998,5 +2993,10 @@
 "Euronews::https://www.euronews.com/2026/12/22/us-holds-military-drills-near-cuba-as-trump-continues-to-heap-pressure-on-havana",
 "Kyiv Independent::6b2b44e3f6a2e6006a34eb32",
 "Kyiv Independent::6b2b28fdf6a2e6006a34df89",
-"Kommersant::https://www.kommersant.ru/doc/9206564"
+"Kommersant::https://www.kommersant.ru/doc/9206564",
+"Anadolu Ajansi::4167985",
+"T::Трамп: Саудия Арабистони Иброҳим келишувларини имзолашга яқинлашди",
+"KIND::pol",
+"D::1798008253::Трамп: Саудия Арабистони Иброҳим келишувларини имзолашга яқинлашди",
+"LAST::1798008253"
 ]
