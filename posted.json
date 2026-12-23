@@ -1,10 +1,4 @@
 [
-"BRKC::1797140074",
-"BRKC::1797140760",
-"BRKC::1797141448",
-"Gorizont::gorizont_uz/71884",
-"Burchak::burchak/57085",
-"T::Шавкат Мирзиёев Америка Қўшма Штатларида ватандошлар билан учрашди",
 "KIND::pol",
 "D::1797141560::Шавкат Мирзиёев Америка Қўшма Штатларида ватандошлар билан учрашди",
 "BRK::1797141560",
@@ -2998,5 +2992,11 @@
 "T::Makron frantsuz qo'shinlariga tashrif buyurar ekan, Livan janubida \"yangi ko'p millatli missiya\" o'tkazishga chaqirdi",
 "KIND::war",
 "D::1798015933::Makron frantsuz qo'shinlariga tashrif buyurar ekan, Livan janubida \"yangi ko'p millatli missiya\" o'tkazishga chaqirdi",
-"LAST::1798015933"
+"LAST::1798015933",
+"France 24 (AFP)::7f05eca4-feb1-11f1-9387-d90d3ce0c4a5",
+"Kun.uz::https://kun.uz/news/2026/12/23/ukrainaning-ballistik-raketa-zarbasi-va-eronning-qasos-vadasi-kun-dayjesti-66107",
+"T::Ukrainaning ballistik raketa zarbasi va Eronning qasos vaʼdasi – kun dayjesti",
+"KIND::war",
+"D::1798018422::Ukrainaning ballistik raketa zarbasi va Eronning qasos vaʼdasi – kun dayjesti",
+"LAST::1798018422"
 ]
