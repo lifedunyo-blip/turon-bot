@@ -1,11 +1,4 @@
 [
-"TGV::20261213::1797151855",
-"NTV Turkiye::https://www.ntv.com.tr/turkiye/cumhurbaskani-erdogan-abdye-hareket-etti-gozler-yarinki-trump-gorusmesinde-1755298",
-"T::Эрдоған АҚШга жўнади, эртаги Трамп учрашуви диққат марказида",
-"KIND::pol",
-"D::1797151858::Эрдоған АҚШга жўнади, эртаги Трамп учрашуви диққат марказида",
-"LAST::1797151858",
-"BRKC::1797152100",
 "BRKC::1797152758",
 "BRKC::1797153416",
 "Gorizont::gorizont_uz/71885",
@@ -2998,5 +2991,12 @@
 "T::Трамп қисқа муддатли ўт очишни тўхтатишга эришди, тинчлик битими эса чўзилмоқда",
 "KIND::war",
 "D::1798026214::Трамп қисқа муддатли ўт очишни тўхтатишга эришди, тинчлик битими эса чўзилмоқда",
-"LAST::1798026214"
+"LAST::1798026214",
+"Al Jazeera::https://www.aljazeera.com/?t=1798020399",
+"Euronews::https://www.euronews.com/2026/12/23/afghanistan-says-12-civilians-killed-in-pakistani-airstrikes-as-islamabad-reports-19-milit",
+"Burchak::burchak/57224",
+"T::Мирзиёев ЕОИИ мамлакатлари билан нақд пулсиз савдога ўтишни таклиф қилди",
+"KIND::pol",
+"D::1798028791::Мирзиёев ЕОИИ мамлакатлари билан нақд пулсиз савдога ўтишни таклиф қилди",
+"LAST::1798028791"
 ]
