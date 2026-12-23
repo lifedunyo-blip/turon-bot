@@ -1,10 +1,4 @@
 [
-"BRKC::1797170996",
-"BRKC::1797171687",
-"IGS::20261213::1797172088",
-"Foreign Policy::https://foreignpolicy.com/?p=1249541",
-"T::Конгресс USAID фаолиятининг вайрон этилиши учун ҳисоб беришi керак",
-"KIND::pol",
 "D::1797172169::Конгресс USAID фаолиятининг вайрон этилиши учун ҳисоб беришi керак",
 "LAST::1797172169",
 "BRKC::1797172291",
@@ -2998,5 +2992,11 @@
 "BRKC::1798055185",
 "BRKC::1798055835",
 "BRKC::1798056489",
-"UzA::https://uza.uz/oz/posts/tramp-isroilga-harbiy-yordamni-toxtatmoqchi_963433"
+"UzA::https://uza.uz/oz/posts/tramp-isroilga-harbiy-yordamni-toxtatmoqchi_963433",
+"BRKC::1798057150",
+"Al Jazeera::https://www.aljazeera.com/?t=1798047103",
+"T::Iroqning Basra shahri yaqinida uchuvchisiz uchuvchisiz havo kemalari neft eksportini to'xtatdi",
+"KIND::war",
+"D::1798057244::Iroqning Basra shahri yaqinida uchuvchisiz uchuvchisiz havo kemalari neft eksportini to'xtatdi",
+"BRK::1798057244"
 ]
