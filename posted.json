@@ -1,9 +1,4 @@
 [
-"Bloomberg::TPXW79KK3NY800",
-"UzVideo::uzvideo/26636",
-"Kommersant::https://www.kommersant.ru/doc/9183549",
-"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/12/1420339-tramp-uzhin-s-si",
-"RIA Novosti::https://ria.ru/20261212/tramp-2137998763.html",
 "BRKC::1797095750",
 "BRKC::1797096397",
 "RIA Novosti::https://ria.ru/20261212/tramp-2138009273.html",
@@ -2998,5 +2993,10 @@
 "France 24 (AFP)::d2b203b6-fe56-11f1-9e4d-4525cbdedfe1",
 "SVC::2026-12-23-kurs",
 "BRKC::1797991753",
-"BRKC::1797992397"
+"BRKC::1797992397",
+"Financial Times::2d65f671-24d0-4da1-8c87-6622fef0db52",
+"Anadolu Ajansi::4167875",
+"Al Jazeera::https://www.aljazeera.com/?t=1797983230",
+"RBK::rssexport.rbc.ru:politics:6b2af72718f6713dee943450",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/23/1423109-tramp-obvinil-netanyahu"
 ]
