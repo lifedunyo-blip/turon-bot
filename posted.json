@@ -1,10 +1,4 @@
 [
-"BRKC::1797089338",
-"Bloomberg::TPXNIBKGIFQ700",
-"UNIAN (video)::uniannet/209612",
-"T::Jurnalist: Sizningcha, sizni G20 sammitiga taklif qilmaslik prezident Tramp va uning ma’muriyati tomonidan haqorat deb hisoblaysizmi?",
-"KIND::pol",
-"D::1797089695::Jurnalist: Sizningcha, sizni G20 sammitiga taklif qilmaslik prezident Tramp va uning ma’muriyati tomonidan haqorat deb hisoblaysizmi?",
 "LAST::1797089695",
 "BRKC::1797090056",
 "BRKC::1797090699",
@@ -2998,5 +2992,11 @@
 "T::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
 "KIND::war",
 "D::1797987444::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
-"BRK::1797987444"
+"BRK::1797987444",
+"Foreign Policy::https://foreignpolicy.com/?p=1251282",
+"Kyiv Independent::6b2ac94df6a2e6006a346bc7",
+"T::Зеленский Трамп билан гаплашди: ҳаво мудофаси учун қўшимча ёрдам сўради",
+"KIND::war",
+"D::1797987799::Зеленский Трамп билан гаплашди: ҳаво мудофаси учун қўшимча ёрдам сўради",
+"LAST::1797987799"
 ]
