@@ -1,12 +1,4 @@
 [
-"Al Jazeera::https://www.aljazeera.com/?t=1797110709",
-"UzVideo::uzvideo/26642",
-"BRKC::1797118113",
-"BRKC::1797118773",
-"BRKC::1797119428",
-"BRKC::1797120086",
-"UNIAN (video)::uniannet/209619",
-"T::Зеленский: Трамп нега Путинга ишонишини билмайман",
 "KIND::pol",
 "D::1797120157::Зеленский: Трамп нега Путинга ишонишини билмайман",
 "BRK::1797120157",
@@ -2998,5 +2990,13 @@
 "The Guardian::https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
 "Kun.uz::https://kun.uz/news/2026/12/23/tramp-isroil-bilan-eronga-yangi-hujum-ehtimolini-muhokama-qildi-66031",
 "Gorizont::gorizont_uz/72296",
-"BRKC::1797999889"
+"BRKC::1797999889",
+"Euronews::https://www.euronews.com/2026/12/23/trump-rules-out-immediate-joint-iran-offensive-after-meeting-israeli-pm-eisenkot",
+"Bloomberg::TQG6CYKIJH8K00",
+"New York Times::https://www.nytimes.com/2026/12/22/world/europe/serbia-explosions-russia-drones.html",
+"T::Белград яқинидаги қурол заводида дронлар портлаш уюштирган, деб тахмин қилинмоқда",
+"KIND::war",
+"TECH::20261223::1798000612",
+"D::1798000612::Белград яқинидаги қурол заводида дронлар портлаш уюштирган, деб тахмин қилинмоқда",
+"LAST::1798000612"
 ]
