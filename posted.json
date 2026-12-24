@@ -1,10 +1,4 @@
 [
-"BRKC::1797255009",
-"Kyiv Independent::6b1fb053387329006a8f6503",
-"Euronews::https://www.euronews.com/2026/12/14/russia-hits-trains-hospitals-in-ukraine-ukraine-strikes-depots-in-taganrog-voronezh",
-"New York Times::https://www.nytimes.com/2026/12/14/world/middleeast/eisenkot-netanyahu-israel-iran.html",
-"T::Эйзенкот Эрон масаласида Нетаняҳудан ажралиши мумкин",
-"KIND::pol",
 "D::1797255388::Эйзенкот Эрон масаласида Нетаняҳудан ажралиши мумкин",
 "LAST::1797255388",
 "BRKC::1797255629",
@@ -2998,5 +2992,11 @@
 "BRKC::1798127165",
 "Daryo.uz::https://daryo.uz/2026/12/24/shavkat-mirziyoyev-eron-tashqi-ishlar-vazirini-qabul-qildi/",
 "Burchak::burchak/57245",
-"UzA::https://uza.uz/oz/posts/ozbekiston-prezidenti-eron-tashqi-ishlar-vazirini-qabul-qildi_963799"
+"UzA::https://uza.uz/oz/posts/ozbekiston-prezidenti-eron-tashqi-ishlar-vazirini-qabul-qildi_963799",
+"Kun.uz::https://kun.uz/news/2026/12/24/spacex-ukrainada-starlink-ishini-sekinlashtirganini-tan-oldi-nega-66319",
+"The Guardian::https://www.theguardian.com/world/2026/dec/23/gadi-eisenkot-donald-trump-meeting-netanyahu-israel",
+"T::Eisenkot uchrashuvi Trump Netanyaxudan ketishga tayyorligini ko'rsatadi",
+"KIND::pol",
+"D::1798127919::Eisenkot uchrashuvi Trump Netanyaxudan ketishga tayyorligini ko'rsatadi",
+"LAST::1798127919"
 ]
