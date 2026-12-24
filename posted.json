@@ -1,5 +1,4 @@
 [
-"BRK::1797245697",
 "France 24 (AFP)::2d730840-f78b-11f1-9147-d72d75f32b5e",
 "T::Исроил янги ҳукумати 7 октябрь ҳужумлари юзасидан тергов комиссиясини тасдиқлади",
 "KIND::war",
@@ -2998,5 +2997,6 @@
 "T::Bu yil Janubiy Osiyoda diqqatga sazovor bo'lgan hikoyalar",
 "KIND::pol",
 "D::1798120338::Bu yil Janubiy Osiyoda diqqatga sazovor bo'lgan hikoyalar",
-"LAST::1798120338"
+"LAST::1798120338",
+"BRKC::1798120700"
 ]
