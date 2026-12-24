@@ -1,9 +1,4 @@
 [
-"IGR::20261214::1797237828",
-"TGV::20261214::1797237916",
-"Kun.uz::https://kun.uz/news/2026/12/14/xitoy-dronlarga-qarshi-420-tonnali-uchar-tig-kemasini-namoyish-etdi-64718",
-"T::Xitoy dronlarga qarshi 420 tonnali «Uchar tig‘» kemasini namoyish etdi",
-"KIND::war",
 "TECH::20261214::1797237919",
 "D::1797237919::Xitoy dronlarga qarshi 420 tonnali «Uchar tig‘» kemasini namoyish etdi",
 "LAST::1797237919",
@@ -2998,5 +2993,10 @@
 "T::Киевнинг баъзи туманларида 32 соатдан ортиқ вақт электр энергияси йўқ",
 "KIND::war",
 "D::1798109951::Киевнинг баъзи туманларида 32 соатдан ортиқ вақт электр энергияси йўқ",
-"LAST::1798109951"
+"LAST::1798109951",
+"The Guardian::https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+"Kyiv Independent::6b2cce14f6a2e6006a364cd6",
+"Bloomberg::TQI5TGKJH6V600",
+"Kun.uz::https://kun.uz/news/2026/12/24/rossiya-rojdestvo-sulhi-arafasida-ukrainani-toxtovsiz-oqqa-tutdi-66262",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/23/spacex-acknowledges-limiting-starlink-ukraine-cites-unauthorized-drone-use/"
 ]
