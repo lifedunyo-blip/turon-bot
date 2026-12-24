@@ -1,11 +1,4 @@
 [
-"KIND::war",
-"D::1797232890::Isroilning G'azo bo'ylab hujumlari oqibatida kamida yetti nafar falastinlik, jumladan bir bola halok bo'ldi, deya xabar beradi fuqarolik mudofaasi",
-"LAST::1797232890",
-"France 24 (AFP)::1bdd31ba-f785-11f1-b168-bfd81b2e3572",
-"The Guardian::https://www.theguardian.com/world/2026/dec/13/burnham-hopes-to-confront-putin-over-ukraine-at-g20-summit",
-"T::Бёрнем G20 саммитида Путин билан Украина масаласида тўқнашишни истайди",
-"KIND::pol",
 "D::1797235392::Бёрнем G20 саммитида Путин билан Украина масаласида тўқнашишни истайди",
 "LAST::1797235392",
 "BRKC::1797235513",
@@ -2998,5 +2991,12 @@
 "LAST::1798106926",
 "BRKC::1798107047",
 "BRKC::1798107722",
-"BRKC::1798108396"
+"BRKC::1798108396",
+"BRKC::1798109068",
+"IGR::20261224::1798109160",
+"Al Jazeera::https://www.aljazeera.com/?t=1798100932",
+"T::Rossiya-Ukraina o'rtasida sulh boshlandi. Tarix shuni ko'rsatadiki, bunday bitimlar kamdan-kam amalga oshiriladi",
+"KIND::war",
+"D::1798109726::Rossiya-Ukraina o'rtasida sulh boshlandi. Tarix shuni ko'rsatadiki, bunday bitimlar kamdan-kam amalga oshiriladi",
+"BRK::1798109726"
 ]
