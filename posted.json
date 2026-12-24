@@ -1,10 +1,4 @@
 [
-"BRKC::1797231138",
-"BRKC::1797231792",
-"Burchak::burchak/57098",
-"T::Президент Шавкат Мирзиёев АҚШ савдо вазири Ховард Латник билан учрашди",
-"KIND::pol",
-"D::1797231854::Президент Шавкат Мирзиёев АҚШ савдо вазири Ховард Латник билан учрашди",
 "BRK::1797231854",
 "Euronews::https://www.euronews.com/2026/12/14/at-least-seven-palestinians-including-one-child-killed-in-israeli-attacks-across-gaza-civi",
 "T::Isroilning G'azo bo'ylab hujumlari oqibatida kamida yetti nafar falastinlik, jumladan bir bola halok bo'ldi, deya xabar beradi fuqarolik mudofaasi",
@@ -2998,5 +2992,11 @@
 "France 24 (AFP)::bd403440-ff7c-11f1-8305-f17d1111951c",
 "Bloomberg::TQI08TT96OSG00",
 "Daryo.uz::https://daryo.uz/2026/12/24/aqsh-va-xitoy-ziddiyatlarga-qaramay-savdo-sulhini-olti-oyga-uzaytirdi/",
-"Al Jazeera::https://www.aljazeera.com/?t=1798075093"
+"Al Jazeera::https://www.aljazeera.com/?t=1798075093",
+"The Guardian::https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+"Aniq.uz::https://aniq.uz/yangiliklar/rossiya-va-ukraina-yana-1400-nafar-harbiy-asirni-almashtiradi",
+"T::Россия ва Украина яна 1400 нафар ҳарбий асирни алмаштиради",
+"KIND::pol",
+"D::1798106926::Россия ва Украина яна 1400 нафар ҳарбий асирни алмаштиради",
+"LAST::1798106926"
 ]
