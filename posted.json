@@ -1,11 +1,4 @@
 [
-"BRKC::1797294191",
-"BRKC::1797294843",
-"BRKC::1797295497",
-"BRKC::1797296146",
-"France 24 (AFP)::4abedd88-f822-11f1-9ee6-a7b88ae82b9c",
-"Anadolu Ajansi (video)::anadoluajansi/54552",
-"T::Трамп: Эрдоған билан F-35 бўйича келишувга эришдик",
 "KIND::war",
 "D::1797296515::Трамп: Эрдоған билан F-35 бўйича келишувга эришдик",
 "LAST::1797296515",
@@ -2998,5 +2991,12 @@
 "BRKC::1798178902",
 "BRKC::1798179550",
 "BRKC::1798180199",
-"BRKC::1798180846"
+"BRKC::1798180846",
+"Kommersant::https://www.kommersant.ru/doc/9208651",
+"Gorizont::gorizont_uz/72390",
+"UzA::https://uza.uz/oz/posts/bmt-tarixida-ilk-bor-ayol-rahbar-rossiya-va-ukraina-ortasida-rojdestvo-sulhi_963915",
+"T::БМТ тарихида илк бор аёл бош котиб вазифасини вақтинча бажаради",
+"KIND::war",
+"D::1798181084::БМТ тарихида илк бор аёл бош котиб вазифасини вақтинча бажаради",
+"LAST::1798181084"
 ]
