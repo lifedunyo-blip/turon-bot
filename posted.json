@@ -1,11 +1,4 @@
 [
-"BRKC::1797298715",
-"Kyiv Independent::6b203580387329006a8fb08e",
-"Financial Times::83ff11d8-be45-4821-b7db-2ee32900dd04",
-"Anadolu Ajansi::4159149",
-"Hurriyet::https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogandan-g20-zirvesinde-onemli-aciklamalar-43414332",
-"T::Эрдоған G20 саммитида: Туркиясиз Европа иқтисоди бўлмайди",
-"KIND::pol",
 "D::1797298992::Эрдоған G20 саммитида: Туркиясиз Европа иқтисоди бўлмайди",
 "LAST::1797298992",
 "BRKC::1797299354",
@@ -2998,5 +2991,12 @@
 "T::Президент Шавкат Мирзиёев Олий Мажлис ва Ўзбекистон халқига Мурожаатнома йўллади",
 "KIND::pol",
 "D::1798182194::Президент Шавкат Мирзиёев Олий Мажлис ва Ўзбекистон халқига Мурожаатнома йўллади",
-"BRK::1798182194"
+"BRK::1798182194",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/24/1423773-putin-obyasnil-chto-nuzhno",
+"Aniq.uz::https://aniq.uz/yangiliklar/prezident-shavkat-mirziyoevning-oliy-majlis-va-uzbekiston-xalqiga-murojaatnomasi-boshlandi",
+"France 24 (AFP)::fcefb4f4-002a-11f2-8b68-29841e8abed3",
+"T::Запорожьеда 24 соатда Россия зарбаларидан тўрт киши яраланди",
+"KIND::war",
+"D::1798183606::Запорожьеда 24 соатда Россия зарбаларидан тўрт киши яраланди",
+"LAST::1798183606"
 ]
