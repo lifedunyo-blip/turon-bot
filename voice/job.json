@@ -1,15 +1,10 @@
 {
- "name": "turon_oy_baza_video",
+ "name": "ovoz_test_2512",
  "engine": "aisha",
- "try": 6,
- "text": "АҚШ 2032 йилга келиб Ойда база қурмоқчи. НАСА 2028 йилда Артемида-4 миссияси доирасида астронавтларни Ойга қўндиришни режалаштирмоқда. Россия ва Хитой эса ўзларининг Ой станциясини 2035 йилгача қурмоқчи.",
- "head": "АҚШ Ойда база қурмоқчи: қачон?",
- "label": "ФАЗО",
- "images": [
-  "https://cdn4.telesco.pe/file/o2BvXTbTEPHGmlXb_eLGwjHjPgLMmxPitBkjvZrnRv0EZBwWyVcnYjaJZ4r9NDuxkZ_gdmyV9ohei_d3_yeaWXuxRT9H7482oDUunsJGx2ZexfwWqggtt5pdtnqbpDcBbS4Q8qFwKbt3R-AKD09xWt7xibLfO3jWuWSO_PuLsd3f6ze2of8aOA95sd18S_9R8PGnsYjF585kou5FzfY8K6JrfCVF4ZGWeUTzCDMAm2BUERfsndjNVdrapairpulLi724DNYDk0AwqSHcvM_XoCUp5YLSZRUGngaz30nU848a_hVuEjF_0OWvdl9bfQ33-rm2qbt7IPYEdJy42bL2Yw"
- ],
- "latin": true,
- "question": "Сизнингча, Ойда ким биринчи бўлиб база қуради?",
- "video": "https://cdn4.telesco.pe/file/223937be06.mp4?token=IWcvW59HccBfqf-rYIWOYemd4QhdB2LfA3OATFMYUE3XXOtzY5stk0937-evkgFEwYDqmMHVpM1PvmznOEKhKLVWJrCnaWiT_lkzEfYWpq573Zexhd7SFx1PxFvJwOXNfzZOE_7fH1fJZ7Q0BUKX1DQNm0EEjEAlx5jNwitpq_Dvs0FSk6x87CTpqoUVr0M_7kYtibzR8xEK4781h2TXMZyh--EeWAiRr6OAmdxz1TWJRd87TrmEMhRZEgekOwUCyHmmR6R7VuJ1iQTwS6VpjrAnY3ACG1icQG662aoiXu28uf8MvWovhM30FekpbF7Juw5mj5L4reCaKHVlAFFyhQ",
- "ig_text": "🇺🇸🌕🚀 АҚШ 2032 йилгача Ойда база қурмоқчи\n\nNASA «Artemis IV» (Артемида-4) миссияси доирасида 2028 йилда Ойга астронавтларни қўндиришни режалаштирмоқда. Америка космик агентлиги 2032 йилга бориб одамларнинг Ойда узоқ муддат бўлиши учун шароит яратадиган база қурилишини якунлашни мақсад қилган.\n\nШу билан бирга, Россия ва Хитой 2035 йилга келиб Халқаро Ой тадқиқот станциясининг базавий моделини ишлаб чиқишни режалаштирмоқда.\n\nБу ҳақда Gorizont хабар берди.\n\n👆 @turon_new  Дунёда ва юртимизда содир бўлаётган энг муҳим воқеалар — бир манзилда!"
+ "try": 7,
+ "text": "Синов. Фаррух овози қайта ишламоқда.",
+ "head": "Овоз синови",
+ "label": "СИНОВ",
+ "images": [],
+ "latin": true
 }
