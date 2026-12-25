@@ -1,12 +1,4 @@
 [
-"Burchak::burchak/57117",
-"Financial Times::19ee0877-5519-4e18-8754-fd62da70e088",
-"Urushlar (dunyo)::CBMi9AFBVV95cUxNa2NiVFc4X3JOeWxmejY0cnBMUzJZMDN0cktKX0tZMG8wdDJVRDVGWWFVQ3pXUUFGOGJpZ2xPU3phUzd3VWlRSm94emhQLVZ1SUFIeVJIRkdSdzNfbHFBTGdpQ3loSkJSZzJSUzVCY0lDN3F4bkR5VjNqUTVSamswV05HMDE0LTdoa3ZSVEl0SkpMSkRPMWRNcWRFaHRtSzRWWFlTNTBOWE52LWQ2MVlpazlDdkZhQUEwTExUV1cxS0tCNHlmbWM0amx6c3lYclJtVUNBYlJQdk82QmlqenhYNjQ3YUYzRHdCNi1jakdITHBDNll4",
-"T::АҚШ Конгресси Эрон урушини молиялаштиришни чеклашга муваффақ бўлмади",
-"KIND::war",
-"D::1797306734::АҚШ Конгресси Эрон урушини молиялаштиришни чеклашга муваффақ бўлмади",
-"LAST::1797306734",
-"BRKC::1797307697",
 "BRKC::1797308375",
 "BRKC::1797309026",
 "Gorizont::gorizont_uz/71953",
@@ -2998,5 +2990,13 @@
 "T::Украина Бош штаби: Россия Рождество ўт очишига қарамай 101 та ҳужум қилди",
 "KIND::war",
 "D::1798191204::Украина Бош штаби: Россия Рождество ўт очишига қарамай 101 та ҳужум қилди",
-"LAST::1798191204"
+"LAST::1798191204",
+"BRKC::1798193490",
+"France 24 (AFP)::528593f6-0045-11f2-9afe-81c8df7cc9fa",
+"IGR::20261225::1798193567",
+"UzVideo::uzvideo/27025",
+"T::Президент онлайн қиморга асосланган ўйинларга қарши қонуний чоралар кўрилишини билдирди",
+"KIND::pol",
+"D::1798193678::Президент онлайн қиморга асосланган ўйинларга қарши қонуний чоралар кўрилишини билдирди",
+"BRK::1798193678"
 ]
