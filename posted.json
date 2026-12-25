@@ -1,10 +1,4 @@
 [
-"Burchak::burchak/57123",
-"T::Трамп Зеленскийнинг талабларини «ҳаддан ташқари кескин» деб атади",
-"KIND::pol",
-"D::1797331071::Трамп Зеленскийнинг талабларини «ҳаддан ташқари кескин» деб атади",
-"BRK::1797331071",
-"IGR::20261215::1797332007",
 "TGV::20261215::1797332104",
 "Bloomberg::TQ2VHLKK3NY800",
 "T::Украина ва Россия 2022 йилдаги босқиндан кейин энг катта асирлар алмашувини бошлайди",
@@ -2998,5 +2992,11 @@
 "TECH::20261225::1798211906",
 "D::1798211906::Путин ишчи кучи етишмовчилигини ҳал қилиш учун сунъий интеллектдан фойдаланишга чақирди",
 "LAST::1798211906",
-"BRKC::1798213833"
+"BRKC::1798213833",
+"Kyiv Independent::6b2e7150f6a2e6006a37309f",
+"Kun.uz::https://kun.uz/news/2026/12/25/putin-muddatli-harbiy-xizmatga-songgi-yillardagi-eng-yirik-chaqiruvlardan-birini-elon-qildi-66559",
+"T::Putin muddatli harbiy xizmatga so‘nggi yillardagi eng yirik chaqiruvlardan birini eʼlon qildi",
+"KIND::war",
+"D::1798214336::Putin muddatli harbiy xizmatga so‘nggi yillardagi eng yirik chaqiruvlardan birini eʼlon qildi",
+"LAST::1798214336"
 ]
