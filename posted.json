@@ -1,9 +1,4 @@
 [
-"BRK::1797392187",
-"The Diplomat::https://thediplomat.com/2026/12/in-a-taiwan-war-would-china-strike-first-in-space/",
-"T::Tayvan urushida Xitoy birinchi bo'lib kosmosga zarba beradimi?",
-"KIND::war",
-"D::1797393102::Tayvan urushida Xitoy birinchi bo'lib kosmosga zarba beradimi?",
 "LAST::1797393102",
 "Aniq.uz::https://aniq.uz/yangiliklar/shavkat-mirziyoev-tramp-marshruti-loyihasi-buyicha-qushma-deklarasiyani-imzolash-marosimida-ishtirok-etdi",
 "Financial Times::a48e3ec1-2ed8-470f-9516-ae628b0fdf6c",
@@ -2998,5 +2993,10 @@
 "BRKC::1798275079",
 "BRKC::1798275730",
 "BRKC::1798276381",
-"BRKC::1798277032"
+"BRKC::1798277032",
+"Bloomberg::TQLV9ET96OSK00",
+"T::Тринидад ва Тобаго Гаванадаги дипломатларини чақиртириб, Куба билан алоқаларни пасайтирди",
+"KIND::pol",
+"D::1798277262::Тринидад ва Тобаго Гаванадаги дипломатларини чақиртириб, Куба билан алоқаларни пасайтирди",
+"LAST::1798277262"
 ]
