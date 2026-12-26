@@ -1,9 +1,4 @@
 [
-"KIND::pol",
-"D::1797413459::Трамп Қозоғистон Президенти Тўқаевга хушомад қилди",
-"BRK::1797413459",
-"Euronews::https://www.euronews.com/video/2026/12/16/ukraine-a-shattered-bus-stop-bears-witness-to-russias-latest-attack-on-kyiv",
-"New York Times::https://www.nytimes.com/2026/12/15/world/europe/ukraine-g20-russia-christmas-ceasefire.html",
 "T::Трампнинг Россия фойдасидаги ҳар бир қадами украиналиклар ишончини сўндирмоқда",
 "KIND::pol",
 "D::1797415454::Трампнинг Россия фойдасидаги ҳар бир қадами украиналиклар ишончини сўндирмоқда",
@@ -2998,5 +2993,10 @@
 "LAST::1798297474",
 "BRKC::1798297866",
 "BRKC::1798298520",
-"BRKC::1798299170"
+"BRKC::1798299170",
+"Kommersant::https://www.kommersant.ru/doc/9225029",
+"T::Эр-Риёдда хуситлар ҳужумида икки аёл ҳалок бўлди",
+"KIND::war",
+"D::1798299883::Эр-Риёдда хуситлар ҳужумида икки аёл ҳалок бўлди",
+"LAST::1798299883"
 ]
