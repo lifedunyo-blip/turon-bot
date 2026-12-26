@@ -1,14 +1,4 @@
 [
-"KIND::pol",
-"D::1797408114::Трамп элчилари 16 декабрда Украина–Россия асирлар алмашувида иштирок этиши кутилмоқда",
-"LAST::1797408114",
-"UzVideo::uzvideo/26736",
-"RBK (video)::rbc_news/162844",
-"T::◻️◻️◻️ Germaniyada Donald Tramp G20 sammitida Germaniya kansleri Fridrix Merzni yoki mamlakatning energetika siyosatini falokat deb atadimi, degan bahs-munozaralar yuzaga keldi. Bu haqda Die Welt yozadi.",
-"KIND::pol",
-"D::1797410602::◻️◻️◻️ Germaniyada Donald Tramp G20 sammitida Germaniya kansleri Fridrix Merzni yoki mamlakatning energetika siyosatini falokat deb atadimi, degan bahs-munozaralar yuzaga keldi. Bu haqda Die Welt yozadi.",
-"LAST::1797410602",
-"BRKC::1797410723",
 "Kyiv Independent::6b2194aa387329006a90fcda",
 "Kun.uz::https://kun.uz/news/2026/12/16/kiev-boylab-raketa-zarbasi-oqibatida-7-kishi-halok-boldi-65081",
 "BRKC::1797411389",
@@ -2998,5 +2988,15 @@
 "BRKC::1798292489",
 "BRKC::1798293159",
 "BRKC::1798293835",
-"BRKC::1798294509"
+"BRKC::1798294509",
+"France 24 (AFP)::f71f1844-0129-11f2-a4b8-d5ae0aef881f",
+"Al Jazeera::https://www.aljazeera.com/?t=1798267956",
+"Euronews::https://www.euronews.com/2026/12/26/boko-haram-attack-killed-56-chadian-soldiers-145-wounded",
+"The Guardian::https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+"IGS::20261226::1798294955",
+"UzVideo::uzvideo/27072",
+"T::Украина Пермга дронлар билан ҳужум уюштирди",
+"KIND::war",
+"D::1798295030::Украина Пермга дронлар билан ҳужум уюштирди",
+"LAST::1798295030"
 ]
