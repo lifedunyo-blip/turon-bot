@@ -1,9 +1,4 @@
 [
-"BRKC::1797367133",
-"BRKC::1797367821",
-"BRKC::1797368507",
-"Bloomberg::TQ3HVSKIJH8O00",
-"Euronews::https://www.euronews.com/2026/12/15/north-korea-says-us-south-korea-japan-threats-prompt-nuclear-policy-shift",
 "BRKC::1797369216",
 "BRKC::1797369901",
 "Bloomberg::TPVQNJVTTD0200",
@@ -2998,5 +2993,10 @@
 "LAST::1798257047",
 "BRKC::1798257528",
 "BRKC::1798258170",
-"BRKC::1798258813"
+"BRKC::1798258813",
+"Al Jazeera::https://www.aljazeera.com/?t=1798234944",
+"T::Яманнинг Рас Иса портида кемага ҳаво ҳужуми бўлди",
+"KIND::war",
+"D::1798259548::Яманнинг Рас Иса портида кемага ҳаво ҳужуми бўлди",
+"LAST::1798259548"
 ]
