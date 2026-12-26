@@ -1,12 +1,4 @@
 [
-"D::1797425148::Россия Украинага ҳужум қилди: 15 киши ҳалок, 58 киши жароҳатланди",
-"BRK::1797425148",
-"TASS::https://tass.ru/mezhdunarodnaya-panorama/28422929",
-"T::Трамп: Путин битимга интилмоқда, Зеленский эса интилмаяпти",
-"KIND::pol",
-"D::1797425332::Трамп: Путин битимга интилмоқда, Зеленский эса интилмаяпти",
-"LAST::1797425332",
-"France 24 (AFP)::74d5a5e0-f94c-11f1-945f-394d1fd1a741",
 "T::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
 "KIND::war",
 "D::1797427815::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
@@ -2998,5 +2990,13 @@
 "BRKC::1798323358",
 "BRKC::1798324011",
 "BRKC::1798324666",
-"BRKC::1798325319"
+"BRKC::1798325319",
+"BRKC::1798325972",
+"France 24 (AFP)::f7b2affc-016d-11f2-89c8-05cb6f7376ef",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/26/ukraines-christmas-ceasefire-ends-with-missiles-drones/",
+"The Guardian::https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+"T::Исроил Бейрут яқинида Хизбулло ҳарбий қанотининг раҳбарини нишонга олди",
+"KIND::war",
+"D::1798326087::Исроил Бейрут яқинида Хизбулло ҳарбий қанотининг раҳбарини нишонга олди",
+"BRK::1798326087"
 ]
