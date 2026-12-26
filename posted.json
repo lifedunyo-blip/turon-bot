@@ -1,9 +1,4 @@
 [
-"KIND::pol",
-"D::1797347537::Эрдоған «Трамп йўли» имзолаш маросимида қатнашмоқда",
-"LAST::1797347537",
-"BRKC::1797349702",
-"Foreign Policy::https://foreignpolicy.com/?p=1249873",
 "T::Nega demokratlar 1987 yilda prezident Ronald Reyganga impichment e'lon qilishga urinmadilar?",
 "KIND::pol",
 "D::1797350060::Nega demokratlar 1987 yilda prezident Ronald Reyganga impichment e'lon qilishga urinmadilar?",
@@ -2998,5 +2993,10 @@
 "T::Россия Рождество ўт очишни тўхтатиш тугаганидан сўнг Киевни ракеталар билан урди",
 "KIND::war",
 "D::1798247332::Россия Рождество ўт очишни тўхтатиш тугаганидан сўнг Киевни ракеталар билан урди",
-"BRK::1798247332"
+"BRK::1798247332",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28455413",
+"T::Арагчи: Эрон ва АҚШ ўртасида ўт очишни тўхтатиш бўйича музокаралар йўқ",
+"KIND::pol",
+"D::1798249311::Арагчи: Эрон ва АҚШ ўртасида ўт очишни тўхтатиш бўйича музокаралар йўқ",
+"LAST::1798249311"
 ]
