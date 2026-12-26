@@ -1,5 +1,4 @@
 [
-"KIND::pol",
 "D::1797350060::Nega demokratlar 1987 yilda prezident Ronald Reyganga impichment e'lon qilishga urinmadilar?",
 "LAST::1797350060",
 "BRKC::1797350302",
@@ -2998,5 +2997,6 @@
 "KIND::pol",
 "D::1798249311::Арагчи: Эрон ва АҚШ ўртасида ўт очишни тўхтатиш бўйича музокаралар йўқ",
 "LAST::1798249311",
-"SVC::2026-12-26-kurs"
+"SVC::2026-12-26-kurs",
+"BRKC::1798250998"
 ]
