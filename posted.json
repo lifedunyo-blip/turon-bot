@@ -1,12 +1,4 @@
 [
-"BRKC::1797355971",
-"Bloomberg::TQ3K1XN3N09400",
-"BRKC::1797356635",
-"BRKC::1797357290",
-"BRKC::1797357942",
-"BRKC::1797358616",
-"BRKC::1797359277",
-"Kommersant::https://www.kommersant.ru/doc/9185924",
 "T::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
 "KIND::war",
 "D::1797359364::Tramp: neft narxining oshishi Eron yadro quroliga ega bo'lmagani uchun \"kichik narx\"",
@@ -2998,5 +2990,13 @@
 "BRKC::1798252889",
 "BRKC::1798253531",
 "BRKC::1798254173",
-"Financial Times::3e8bd92e-b0ad-4744-8a82-c7a07e742dc6"
+"Financial Times::3e8bd92e-b0ad-4744-8a82-c7a07e742dc6",
+"IGR::20261226::1798254426",
+"TGV::20261226::1798254518",
+"Interfaks::CBMiTkFVX3lxTE9zQVJVQ2N1c3lObTByUkU1WXNCSUctcWRIaHZkdjBtcXgxUWNyd0RsVGhBd0VIY3BHQS1EbHVsWTJBWUd2TlNpTjA3SDYtZ9IBS0FVX3lxTE1kVU81VXhabS1NV21xb3dDbFBPOW9ZMG4xRjNzSjJKNXlNWmVOQUpGY1RWX0I4QzVBRU84WklzYW1xd1BjTXFBTEJtNA",
+"T::Эрон: урушни қайта бошласа, АҚШ ИИ инфратузилмасини йўқ қилишга ваъда берди",
+"KIND::war",
+"TECH::20261226::1798254521",
+"D::1798254521::Эрон: урушни қайта бошласа, АҚШ ИИ инфратузилмасини йўқ қилишга ваъда берди",
+"LAST::1798254521"
 ]
