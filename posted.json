@@ -1,9 +1,4 @@
 [
-"T::Трамп ва Эрдоған G20 саммитида ухлаб қолди",
-"KIND::pol",
-"D::1797487448::Трамп ва Эрдоған G20 саммитида ухлаб қолди",
-"BRK::1797487448",
-"Foreign Policy::https://foreignpolicy.com/?p=1250400",
 "T::Zo'ravonlik Mars Nigeriyada bo'lajak saylovlar",
 "KIND::pol",
 "TECH::20261217::1797489447",
@@ -2998,5 +2993,10 @@
 "LAST::1798369179",
 "BRKC::1798369661",
 "BRKC::1798370311",
-"BRKC::1798370959"
+"BRKC::1798370959",
+"Gorizont::gorizont_uz/72483",
+"France 24 (AFP)::78c32dba-01d7-11f2-a196-f93d59a1059e",
+"Kommersant::https://www.kommersant.ru/doc/9225148",
+"UNIAN (video)::uniannet/210867",
+"Kyiv Independent::6b30cd92f6a2e6006a387343"
 ]
