@@ -1,5 +1,4 @@
 [
-"KIND::war",
 "TECH::20261217::1797507429",
 "D::1797507429::\"Bu jang maydonining tabiatini butunlay o'zgartiradi\" - Dronlar to'dasi Ukrainaning oldingi chizig'iga etib keldi",
 "LAST::1797507429",
@@ -2998,5 +2997,6 @@
 "KIND::war",
 "D::1798386764::Ар-Риёдда Яман ҳусийлари учирган ракета уриб туширилди, 2 киши ҳалок бўлди",
 "LAST::1798386764",
-"DIGEST::2026-12-27-pm"
+"DIGEST::2026-12-27-pm",
+"BRKC::1798388698"
 ]
