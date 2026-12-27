@@ -425,7 +425,20 @@ def tts_edge(text_cyr):
     return audio, words
 
 
-def _music(seconds, out):
+WAR_MUSIC_URL = 'https://cdn.pixabay.com/download/audio/2026/12/07/audio_b415054e83.mp3?filename=viacheslavstarostin-war-war-music-647796.mp3'  # 27.12: urush Reels uchun (Pixabay, A3)
+
+
+def _music(seconds, out, war=False):
+    if war:
+        try:
+            import urllib.request
+            r = urllib.request.Request(WAR_MUSIC_URL, headers={'User-Agent': 'Mozilla/5.0'})
+            data = urllib.request.urlopen(r, timeout=60).read()
+            if len(data) > 50000:
+                open(out, 'wb').write(data)
+                return True
+        except Exception as e:
+            print('  Urush musiqasi yuklanmadi:', e, flush=True)
     md = os.path.join(HERE, 'music')
     for f in sorted(os.listdir(md)) if os.path.isdir(md) else []:
         fp = os.path.join(md, f)
@@ -520,6 +533,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     vo, mu, out = d0 + '/v.mp3', d0 + '/m.ogg', d0 + '/o.mp4'
     open(vo, 'wb').write(audio)
     words = [[w[0], w[1] + LEAD, w[2] + LEAD] for w in words]
+    _war = bool(re.search('УРУШ|URUSH', (label or '').upper()))
     _T = to_latin if latin else (lambda s: s)  # Instagram uchun lotin yozuvi (17.12)
     if latin:
         words = [[to_latin(w[0]), w[1], w[2]] for w in words]
@@ -667,7 +681,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
                 y += 82
         return fr
 
-    has_m = _music(total, mu)
+    has_m = _music(total, mu, war=_war)
     ms = int(LEAD * 1000)
     fc = f"[1:a]adelay={ms}|{ms},loudnorm=I=-16:TP=-1.5,apad[v]"
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
