@@ -620,7 +620,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         hl = hl[:5]
         y = H / 2 - len(hl) * hs * 1.18 / 2
         for ln in hl:
-            dh.text((W / 2, y), ln, font=_font(hs), fill=(255, 214, 0), anchor='ma', stroke_width=4, stroke_fill=(0, 0, 0))
+            dh.text((W / 2, y), ln, font=_font(hs), fill=(255, 255, 255), anchor='ma', stroke_width=6, stroke_fill=(0, 0, 0))  # 27.12: oq yozuv, qora chegara
             y += hs * 1.18
 
     def frame(t):
