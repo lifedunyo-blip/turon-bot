@@ -1,11 +1,4 @@
 [
-"IGR::20261217::1797476799",
-"TGV::20261217::1797476874",
-"YTS::20261217",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/16/white-house-pushes-back-china-account-trump-xi-dinner/",
-"T::Оқ уй Пекиннинг Трамп Тайвань раҳбарларини қўллamаганди деган даъвосини рад этди",
-"KIND::pol",
-"D::1797476889::Оқ уй Пекиннинг Трамп Тайвань раҳбарларини қўллamаганди деган даъвосини рад этди",
 "LAST::1797476889",
 "BRKC::1797477131",
 "BRKC::1797477783",
@@ -2998,5 +2991,12 @@
 "BRKC::1798357211",
 "BRKC::1798357854",
 "BRKC::1798358495",
-"Bloomberg::TQOW8RKIP3I800"
+"Bloomberg::TQOW8RKIP3I800",
+"IGR::20261227::1798358847",
+"Aniq.uz::https://aniq.uz/yangiliklar/kuba-rossiya-va-erondan-yuzlab-dronlar-sotib-oldi-aqsh-razvedkasi-tahdidni-baholamoqda",
+"T::Куба Россиядан юзлаб ҳарбий дронлар сотиб олгани маълум бўлди",
+"KIND::war",
+"TECH::20261227::1798359030",
+"D::1798359030::Куба Россиядан юзлаб ҳарбий дронлар сотиб олгани маълум бўлди",
+"LAST::1798359030"
 ]
