@@ -525,7 +525,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         words = [[to_latin(w[0]), w[1], w[2]] for w in words]
         head, label = to_latin(head or ''), to_latin(label or '')
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', vo]))
-    total = LEAD + dur + (CTA_S + 0.4 if brand and not full_jpg else 1.0)
+    total = LEAD + dur + 1.0  # 27.12: 'Obuna bo'ling' kartasi olib tashlandi
     cta_t = LEAD + dur + 0.4
 
     CW, CH, CX, CY = 1000, 562, 40, 470
@@ -599,7 +599,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     static = L
     chunks = _chunks(words) if caption else []
     cta = None
-    if brand and not full_jpg:  # yakuniy chaqiriq: obuna bo'lish
+    if False:  # 27.12: yakuniy 'Obuna bo'ling' kartasi o'chirildi (pastdagi Telegram yozuvi qoladi)
         cta = Image.new('RGBA', (W, H), (0, 0, 0, 170))
         dc = ImageDraw.Draw(cta)
         dc.rounded_rectangle((90, 760, W - 90, 1160), 48, fill=RED)
