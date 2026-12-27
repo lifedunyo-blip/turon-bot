@@ -688,7 +688,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
            '-i', '-', '-i', vo]
     if has_m:
         cmd += ['-stream_loop', '-1', '-i', mu]
-        fc += f";[2:a]loudnorm=I={-38 if _war else -32}:TP=-10,afade=t=in:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]"
+        fc += f";[2:a]loudnorm=I={-29 if _war else -32}:TP=-8,afade=t=in:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]"
     else:
         fc += ';[v]anull[a]'
     cmd += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'libx264', '-preset', 'veryfast',
