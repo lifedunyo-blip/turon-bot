@@ -1,13 +1,4 @@
 [
-"T::АҚШ генералининг лавозимга тайинланиши Сенат томонидан тўхтатилди",
-"KIND::war",
-"D::1797504967::АҚШ генералининг лавозимга тайинланиши Сенат томонидан тўхтатилди",
-"LAST::1797504967",
-"BRKC::1797505209",
-"BRKC::1797505864",
-"BRKC::1797506522",
-"BRKC::1797507179",
-"Kyiv Independent::6b22b99c387329006a91a064",
 "T::\"Bu jang maydonining tabiatini butunlay o'zgartiradi\" - Dronlar to'dasi Ukrainaning oldingi chizig'iga etib keldi",
 "KIND::war",
 "TECH::20261217::1797507429",
@@ -2998,5 +2989,14 @@
 "T::Эрон урушида 27 денгизчи ҳалок бўлди, Ормуз бўғозида нефть тўкилмоқда",
 "KIND::war",
 "D::1798385081::Эрон урушида 27 денгизчи ҳалок бўлди, Ормуз бўғозида нефть тўкилмоқда",
-"BRK::1798385081"
+"BRK::1798385081",
+"Financial Times::7ed8961c-0c36-46de-b256-9e3c67005e42",
+"New York Times::https://www.nytimes.com/2026/12/26/world/middleeast/israel-protests-netanyahu-eisenkot.html",
+"Kyiv Independent::6b312408f6a2e6006a38a424",
+"Bloomberg::TQPJYOT96OSG00",
+"Gorizont::gorizont_uz/72470",
+"T::Ар-Риёдда Яман ҳусийлари учирган ракета уриб туширилди, 2 киши ҳалок бўлди",
+"KIND::war",
+"D::1798386764::Ар-Риёдда Яман ҳусийлари учирган ракета уриб туширилди, 2 киши ҳалок бўлди",
+"LAST::1798386764"
 ]
