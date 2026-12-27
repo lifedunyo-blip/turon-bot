@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"D::1797472742::AQSh prezidenti Tramp Kubaga harbiy aralashuvni talab qilishi mumkinmi?",
-"BRK::1797472742",
-"SVC::2026-12-17-kurs",
-"Euronews::https://www.euronews.com/2026/12/16/israeli-strike-on-un-site-in-syria-kills-two-nepalese-peacekeepers-and-injures-a-dozen-oth",
 "T::Isroilning Suriyadagi BMT obyektiga bergan zarbasi oqibatida uch Nepal tinchlikparvar kuchlari halok bo‘ldi, o‘nlab kishi yaralandi.",
 "KIND::war",
 "D::1797474263::Isroilning Suriyadagi BMT obyektiga bergan zarbasi oqibatida uch Nepal tinchlikparvar kuchlari halok bo‘ldi, o‘nlab kishi yaralandi.",
@@ -2998,5 +2993,10 @@
 "Daryo.uz::https://daryo.uz/2026/12/27/zelenskiy-rossiya-energetika-obyektlariga-hujumda-kxdr-raketalaridan-foydalandi/",
 "Al Jazeera::https://www.aljazeera.com/?t=1798327487",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/26/israel-targets-senior-hezbollah-commander-strike-beirut-suburb/",
-"Anadolu Ajansi::4172147"
+"Anadolu Ajansi::4172147",
+"Bloomberg::TQNV87T96OSH00",
+"T::АҚШ БМТдаги элчиси Кубани «заиф» деб атади",
+"KIND::pol",
+"D::1798356446::АҚШ БМТдаги элчиси Кубани «заиф» деб атади",
+"LAST::1798356446"
 ]
