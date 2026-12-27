@@ -594,8 +594,8 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         if brand:
             txt = _T('Батафсил: Telegram @turon_new')
             pw = d.textlength(txt, font=fB) + 70
-            d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=RED)
-            d.text((W / 2, 1730), txt, font=fB, fill='white', anchor='mm')
+            d.rounded_rectangle((W / 2 - pw / 2, 1690, W / 2 + pw / 2, 1770), 40, fill=(255, 255, 255))  # 27.12: oq fon
+            d.text((W / 2, 1730), txt, font=fB, fill=(12, 20, 56), anchor='mm')  # to'q ko'k yozuv
     static = L
     chunks = _chunks(words) if caption else []
     cta = None
