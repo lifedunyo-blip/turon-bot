@@ -1,10 +1,4 @@
 [
-"T::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
-"KIND::war",
-"D::1797427815::🔴 Makron Ukraina raketaga qarshi koalitsiya yig'ilishida Zelenskiyni qabul qildi",
-"LAST::1797427815",
-"BRKC::1797428778",
-"BRKC::1797429437",
 "BRKC::1797430101",
 "IGS::20261216::1797430345",
 "TRT World::CBMiWEFVX3lxTE9kZU5VN0FsdndVWWgzYzZJbkhCZEdBTW1DeHJ4VHhIMHM4QldEYnhmUS00NWFPN1U5cV9IeHF4VzJySkZyY3lsSVNPVkQxUXAzTjNsb19IaWI",
@@ -2998,5 +2992,11 @@
 "T::Исроил Бейрут яқинида Хизбулло ҳарбий қанотининг раҳбарини нишонга олди",
 "KIND::war",
 "D::1798326087::Исроил Бейрут яқинида Хизбулло ҳарбий қанотининг раҳбарини нишонга олди",
-"BRK::1798326087"
+"BRK::1798326087",
+"BRKC::1798329730",
+"Kyiv Independent::6b304cb5f6a2e6006a3839ea",
+"T::Зеленский: Россия Янги йилги ўт очишни тўхтатishдан олдин «катта ҳужум»га тайёрланмоқда",
+"KIND::war",
+"D::1798329790::Зеленский: Россия Янги йилги ўт очишни тўхтатishдан олдин «катта ҳужум»га тайёрланмоқда",
+"BRK::1798329790"
 ]
