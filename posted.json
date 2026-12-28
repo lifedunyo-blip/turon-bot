@@ -1,11 +1,4 @@
 [
-"LAST::1797597455",
-"BRKC::1797597697",
-"BRKC::1797598314",
-"YTL::1797598891",
-"BRKC::1797598991",
-"BRKC::1797599593",
-"Al Jazeera::https://www.aljazeera.com/?t=1797587208",
 "France 24 (AFP)::68160e0a-facb-11f1-9b7e-01353cb84f97",
 "T::Isroilning yangi hukumati o'ng qanot namoyishlari paytidagi hujumlardan keyin jurnalistlarni himoya qilishga va'da berdi",
 "KIND::war",
@@ -2998,5 +2991,12 @@
 "Bloomberg::TQR9Z2RKV2TT00",
 "The Guardian::https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28461203",
-"RIA Novosti::https://ria.ru/20261228/tramp-2141956720.html"
+"RIA Novosti::https://ria.ru/20261228/tramp-2141956720.html",
+"IGS::20261228::1798468605",
+"Daryo.uz::https://daryo.uz/2026/12/28/rossiya-askarlari-ukraina-dronlaridan-yashirinish-uchun-keksa-ayollar-kiyimidan-foydalanmoqda/",
+"T::Россия аскарлари Украина дронларидан яшириниш учун кекса аёллар кийимидан фойдаланмоқда",
+"KIND::war",
+"TECH::20261228::1798468686",
+"D::1798468686::Россия аскарлари Украина дронларидан яшириниш учун кекса аёллар кийимидан фойдаланмоқда",
+"LAST::1798468686"
 ]
