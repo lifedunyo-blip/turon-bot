@@ -1,12 +1,4 @@
 [
-"IGR::20261218::1797581269",
-"Bloomberg::TQ63KRT96OSM00",
-"T::Си Трампни ром қилди, энди АҚШ Конгресси билан қийинроқ синовга дуч келмоқда",
-"KIND::pol",
-"D::1797581405::Си Трампни ром қилди, энди АҚШ Конгресси билан қийинроқ синовга дуч келмоқда",
-"LAST::1797581405",
-"BRKC::1797581527",
-"BRKC::1797582220",
 "BRKC::1797582911",
 "BRKC::1797583600",
 "DW::80257955",
@@ -2998,5 +2990,13 @@
 "T::Ko'rfaz mamlakatlari Eron urushi tufayli 2026 yilda 7 mingdan ortiq raketa va UAV hujumiga duchor bo'lgan.",
 "KIND::war",
 "D::1798455875::Ko'rfaz mamlakatlari Eron urushi tufayli 2026 yilda 7 mingdan ortiq raketa va UAV hujumiga duchor bo'lgan.",
-"BRK::1798455875"
+"BRK::1798455875",
+"The Guardian::https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+"Al Jazeera::https://www.aljazeera.com/?t=1798455521",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28460469",
+"Foreign Policy::https://foreignpolicy.com/?p=1249983",
+"T::АҚШ Украинадан четланиб, Москвага яқинлашмоқда",
+"KIND::war",
+"D::1798458143::АҚШ Украинадан четланиб, Москвага яқинлашмоқда",
+"LAST::1798458143"
 ]
