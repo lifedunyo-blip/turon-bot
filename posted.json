@@ -1,10 +1,4 @@
 [
-"New York Times::https://www.nytimes.com/2026/12/17/world/asia/nepal-peacekeepers-killed-israel-syria.html",
-"Washington Post::https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/",
-"IGR::20261218::1797563336",
-"TGV::20261218::1797563437",
-"Kyiv Independent::6b2425efc0b7d7006a12293f",
-"T::Зеленский Исроил янги бош вазири билан биринчи суҳбатини ўтказди, уни Украинага таклиф қилди",
 "KIND::pol",
 "D::1797563440::Зеленский Исроил янги бош вазири билан биринчи суҳбатини ўтказди, уни Украинага таклиф қилди",
 "LAST::1797563440",
@@ -2998,5 +2992,11 @@
 "LAST::1798445110",
 "BRKC::1798445593",
 "BRKC::1798446237",
-"BRKC::1798446883"
+"BRKC::1798446883",
+"Financial Times::dd340af7-5b38-408c-b66c-db241ef2b1b5",
+"New York Times::https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+"T::Jonli yangilanishlar: Tramp AQSh Kubaga harbiy zarba berganini aytdi",
+"KIND::war",
+"D::1798447577::Jonli yangilanishlar: Tramp AQSh Kubaga harbiy zarba berganini aytdi",
+"LAST::1798447577"
 ]
