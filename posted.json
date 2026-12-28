@@ -1,11 +1,4 @@
 [
-"BRKC::1797564218",
-"BRKC::1797564874",
-"BRKC::1797565533",
-"The Guardian::https://www.theguardian.com/world/2026/dec/18/us-says-china-trump-xi-taiwan-comments-inaccurate",
-"T::АҚШ: Хитой Трамп сўзларини нотўғри келтирди",
-"KIND::pol",
-"D::1797565898::АҚШ: Хитой Трамп сўзларини нотўғри келтирди",
 "LAST::1797565898",
 "BRKC::1797566140",
 "BRKC::1797566792",
@@ -2998,5 +2991,12 @@
 "BRKC::1798447699",
 "BRKC::1798448342",
 "BRKC::1798448986",
-"BRKC::1798449635"
+"BRKC::1798449635",
+"Al Jazeera::https://www.aljazeera.com/?t=1798441916",
+"France 24 (AFP)::a93ac1de-0299-11f2-a21a-f1d6d960da7d",
+"New York Times::https://www.nytimes.com/2026/12/28/world/asia/taiwan-trump-china-chips.html",
+"T::Tayvan Trampning orol Xitoyning bir qismi ekanligi haqidagi da'vosini rad etadi",
+"KIND::pol",
+"D::1798450014::Tayvan Trampning orol Xitoyning bir qismi ekanligi haqidagi da'vosini rad etadi",
+"LAST::1798450014"
 ]
