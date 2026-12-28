@@ -1,10 +1,4 @@
 [
-"BRKC::1797577115",
-"BRKC::1797577770",
-"BRKC::1797578429",
-"Bloomberg::TQ872QKGZAJ600",
-"T::Россия: Украина Қрим кўпригига ҳужум қилганини маълум қилди",
-"KIND::war",
 "D::1797578672::Россия: Украина Қрим кўпригига ҳужум қилганини маълум қилди",
 "LAST::1797578672",
 "BRKC::1797579034",
@@ -2998,5 +2992,11 @@
 "The Guardian::https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
 "RBK::rssexport.rbc.ru:politics:6b322b628e374d29e6991f4c",
 "Kyiv Independent::6b322dd0f6a2e6006a392efb",
-"Al Jazeera::https://www.aljazeera.com/?t=1798442196"
+"Al Jazeera::https://www.aljazeera.com/?t=1798442196",
+"TASS (video)::tass_agency/413136",
+"T::Россия дронлари Синельниководаги Украина дрон таъмирлаш базасини урди",
+"KIND::war",
+"TECH::20261228::1798455674",
+"D::1798455674::Россия дронлари Синельниководаги Украина дрон таъмирлаш базасини урди",
+"LAST::1798455674"
 ]
