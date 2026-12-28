@@ -1,11 +1,4 @@
 [
-"D::1797578672::Россия: Украина Қрим кўпригига ҳужум қилганини маълум қилди",
-"LAST::1797578672",
-"BRKC::1797579034",
-"BRKC::1797579689",
-"BRKC::1797580407",
-"UzVideo::uzvideo/26800",
-"France 24 (AFP)::1f836f04-fab0-11f1-996d-1fbc96e79548",
 "IGR::20261218::1797581269",
 "Bloomberg::TQ63KRT96OSM00",
 "T::Си Трампни ром қилди, энди АҚШ Конгресси билан қийинроқ синовга дуч келмоқда",
@@ -2998,5 +2991,12 @@
 "KIND::war",
 "TECH::20261228::1798455674",
 "D::1798455674::Россия дронлари Синельниководаги Украина дрон таъмирлаш базасини урди",
-"LAST::1798455674"
+"LAST::1798455674",
+"BRKC::1798455796",
+"New York Times::https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
+"Anadolu Ajansi::4173363",
+"T::Ko'rfaz mamlakatlari Eron urushi tufayli 2026 yilda 7 mingdan ortiq raketa va UAV hujumiga duchor bo'lgan.",
+"KIND::war",
+"D::1798455875::Ko'rfaz mamlakatlari Eron urushi tufayli 2026 yilda 7 mingdan ortiq raketa va UAV hujumiga duchor bo'lgan.",
+"BRK::1798455875"
 ]
