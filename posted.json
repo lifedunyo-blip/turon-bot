@@ -1,8 +1,4 @@
 [
-"Euronews::https://www.euronews.com/2026/12/18/three-killed-in-ukrainian-strike-on-occupied-territory-as-explosions-heard-near-crimean-br",
-"T::Оккупация қилинган ҳудудда Украина зарбасидан уч киши ҳалок бўлди, Крим кўприги яна нишонга олинди",
-"KIND::war",
-"D::1797589515::Оккупация қилинган ҳудудда Украина зарбасидан уч киши ҳалок бўлди, Крим кўприги яна нишонга олинди",
 "LAST::1797589515",
 "BRKC::1797589637",
 "BRKC::1797590326",
@@ -2998,5 +2994,9 @@
 "LAST::1798460858",
 "BRKC::1798460980",
 "BRKC::1798461626",
-"Bloomberg::TQR96WR24U8100"
+"Bloomberg::TQR96WR24U8100",
+"BRKC::1798462298",
+"Bloomberg::TQR5RLT96OSI00",
+"Kommersant::https://www.kommersant.ru/doc/9225733",
+"Kun.uz::https://kun.uz/news/2026/12/28/aqshga-hujum-qiladigan-qurol-sotib-olmaganmiz-olmaymiz-ham-kuba-prezidenti-amerika-zarbasiga-munosabat-bildirdi-66817"
 ]
