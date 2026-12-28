@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"TECH::20261218::1797576101",
-"D::1797576101::Хитой ҳарбийлари аэродром учун тақиқланган Nvidia чипларини излаган",
-"LAST::1797576101",
-"BRKC::1797576463",
 "BRKC::1797577115",
 "BRKC::1797577770",
 "BRKC::1797578429",
@@ -2998,5 +2993,10 @@
 "BRKC::1798455057",
 "Bloomberg::TN3F11KJH6V400",
 "UNIAN (video)::uniannet/210945",
-"France 24 (AFP)::0a1b3072-02a1-11f2-8986-27a4473c2a64"
+"France 24 (AFP)::0a1b3072-02a1-11f2-8986-27a4473c2a64",
+"France 24 (AFP)::7d922f58-0245-11f2-97dd-95a1bbb70d07",
+"The Guardian::https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
+"RBK::rssexport.rbc.ru:politics:6b322b628e374d29e6991f4c",
+"Kyiv Independent::6b322dd0f6a2e6006a392efb",
+"Al Jazeera::https://www.aljazeera.com/?t=1798442196"
 ]
