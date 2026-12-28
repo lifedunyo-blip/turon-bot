@@ -1,12 +1,4 @@
 [
-"T::G20 sammiti: Rossiya, Yevropa va Tramp",
-"KIND::pol",
-"D::1797592042::G20 sammiti: Rossiya, Yevropa va Tramp",
-"LAST::1797592042",
-"BRKC::1797592284",
-"BRKC::1797592972",
-"BRKC::1797593662",
-"BRKC::1797594350",
 "UNIAN (video)::uniannet/210070",
 "T::Клинтон: Трамп Россиянинг Украинадаги урушда ғалаба қозонишини истайди",
 "KIND::pol",
@@ -2998,5 +2990,13 @@
 "BRKC::1798463605",
 "BRKC::1798464249",
 "BRKC::1798464894",
-"BRKC::1798465539"
+"BRKC::1798465539",
+"France 24 (AFP)::e9feef5c-02c0-11f2-a929-ad5d702cb6fc",
+"Al Jazeera::https://www.aljazeera.com/?t=1798457150",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/27/cubas-president-says-any-us-attack-would-be-unjustifiable/",
+"Foreign Policy::https://foreignpolicy.com/?p=1249188",
+"T::Trampning korruptsion yili",
+"KIND::pol",
+"D::1798465820::Trampning korruptsion yili",
+"LAST::1798465820"
 ]
