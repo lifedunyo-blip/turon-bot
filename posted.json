@@ -1,11 +1,4 @@
 [
-"LAST::1797662137",
-"BRKC::1797663100",
-"UNIAN (video)::uniannet/210160",
-"BRKC::1797663771",
-"BRKC::1797664425",
-"RIA Novosti::https://ria.ru/20261219/peregovory-2139681809.html",
-"T::Элчи Путин, Си Цзиньпин ва Трамп билан музокораларни мазмунли деб атади",
 "KIND::pol",
 "D::1797664662::Элчи Путин, Си Цзиньпин ва Трамп билан музокораларни мазмунли деб атади",
 "LAST::1797664662",
@@ -2998,5 +2991,12 @@
 "T::Kim Shimoliy Koreya yadroviy pozitsiyasini mustahkamlaganini aytdi",
 "KIND::war",
 "D::1798521671::Kim Shimoliy Koreya yadroviy pozitsiyasini mustahkamlaganini aytdi",
-"LAST::1798521671"
+"LAST::1798521671",
+"The Guardian::https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28462965",
+"Gorizont::gorizont_uz/72549",
+"T::Куба президенти АҚШ элчихонаси яқинидаги митингда АҚШга қарши нутқ сўзлади",
+"KIND::pol",
+"D::1798524166::Куба президенти АҚШ элчихонаси яқинидаги митингда АҚШга қарши нутқ сўзлади",
+"LAST::1798524166"
 ]
