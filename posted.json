@@ -1,6 +1,4 @@
 [
-"Bloomberg::TQ9G70KJH6V600",
-"T::Трамп Хитойни яримўтказгич ишлаб чиқаришнинг етакчи маркази деб атади",
 "KIND::pol",
 "D::1797657183::Трамп Хитойни яримўтказгич ишлаб чиқаришнинг етакчи маркази деб атади",
 "LAST::1797657183",
@@ -2998,5 +2996,7 @@
 "T::Eron sanksiya va dengiz qamali bekor qilinmaguncha AQSh bilan muzokara o‘tkazmaydi",
 "KIND::pol",
 "D::1798516614::Eron sanksiya va dengiz qamali bekor qilinmaguncha AQSh bilan muzokara o‘tkazmaydi",
-"LAST::1798516614"
+"LAST::1798516614",
+"BRKC::1798517482",
+"Bloomberg::TQRTZGT9NJLU00"
 ]
