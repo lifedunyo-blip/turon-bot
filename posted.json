@@ -1,10 +1,4 @@
 [
-"LAST::1797685187",
-"BRKC::1797686150",
-"BRKC::1797686805",
-"BRKC::1797687460",
-"Euronews::https://www.euronews.com/2026/12/19/trump-administration-advances-nearly-7-billion-in-arms-sales-to-israel",
-"T::АҚШ Исроилга қурол сотиш битимларини Конгрессга маълум қилди",
 "KIND::war",
 "D::1797687696::АҚШ Исроилга қурол сотиш битимларини Конгрессга маълум қилди",
 "LAST::1797687696",
@@ -2998,5 +2992,11 @@
 "RBK::rssexport.rbc.ru:politics:6b33847c82a86cbfce1efd45",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/29/1424795-tramp-ne-soobschal",
 "TASS::https://tass.ru/politika/28463809",
-"Al Jazeera::https://www.aljazeera.com/?t=1798526825"
+"Al Jazeera::https://www.aljazeera.com/?t=1798526825",
+"Euronews::https://www.euronews.com/2026/12/29/cuba-defiant-as-trump-threatens-to-go-all-the-way-with-more-us-air-strikes",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/29/1424793-rossiya-ne-dopuskaet",
+"T::Рябков: Россия ядровий қуролни агрессив қўллашга йўл қўймайди",
+"KIND::war",
+"D::1798539841::Рябков: Россия ядровий қуролни агрессив қўллашга йўл қўймайди",
+"LAST::1798539841"
 ]
