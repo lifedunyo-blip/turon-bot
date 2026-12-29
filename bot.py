@@ -820,7 +820,7 @@ def run_once():
        if 'm' not in _vm:
         _vm['m'] = None
         try:
-         _vm['m'] = VO.news_video(text, cl.get('hook') or cl['title'], label, _img())
+         _vm['m'] = VO.news_video(text, cl.get('hook') or cl['title'], label, _img(), video_data=_vid())  # 29.12: asl video + Farrux ovozi
         except Exception as e:
          log(f'  IG: ovozli video bo\'lmadi ({e})')
        return _vm['m']
