@@ -19,6 +19,14 @@ jobs:
           AISHA_VOICE_ID: "voice_nAjmViMRQm1qQxVuYSdHeuKk"   # Farruh
           IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: preview  # 29.12: tekshirish uchun 3 ta kadr
+        run: |
+          mkdir -p voice/preview
+          f=$(ls out/*.mp4 | head -1)
+          for s in 1 6 15; do ffmpeg -loglevel error -y -ss $s -i "$f" -frames:v 1 -vf scale=360:-1 voice/preview/p$s.jpg; done
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add voice/preview && git commit -m 'preview kadrlar' || true
+          git push || true
       - name: upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
