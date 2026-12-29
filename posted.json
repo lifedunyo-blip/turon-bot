@@ -1,10 +1,4 @@
 [
-"LAST::1797659664",
-"Burchak::burchak/57173",
-"T::Ҳиндистон дронларга қарши VIKRA 1.0 тутқич дронини тақдим этди",
-"KIND::war",
-"TECH::20261219::1797662137",
-"D::1797662137::Ҳиндистон дронларга қарши VIKRA 1.0 тутқич дронини тақдим этди",
 "LAST::1797662137",
 "BRKC::1797663100",
 "UNIAN (video)::uniannet/210160",
@@ -2998,5 +2992,11 @@
 "T::АҚШ зарбаларидан кейин Гавана портида камида 8 та бино зарарланди",
 "KIND::war",
 "D::1798520760::АҚШ зарбаларидан кейин Гавана портида камида 8 та бино зарарланди",
-"BRK::1798520760"
+"BRK::1798520760",
+"IGR::20261229::1798521584",
+"The Diplomat::https://thediplomat.com/2026/12/kim-says-north-korea-has-strengthened-its-nuclear-posture/",
+"T::Kim Shimoliy Koreya yadroviy pozitsiyasini mustahkamlaganini aytdi",
+"KIND::war",
+"D::1798521671::Kim Shimoliy Koreya yadroviy pozitsiyasini mustahkamlaganini aytdi",
+"LAST::1798521671"
 ]
