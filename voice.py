@@ -718,7 +718,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     return open(out, 'rb').read()
 
 
-def news_video(post_text, head, label, img_data=None):
+def news_video(post_text, head, label, img_data=None, video_data=None):  # 29.12: asl video bo'lsa butun ekranda
     # o'z ovozi pullik (1 harf = 1 kredit): matnni qisqaroq o'qiymiz
     speech = speech_from_post(post_text, limit=260 if os.environ.get('AISHA_API_KEY') else 650)  # 21.12: 360->260, Reels 20-25 soniya
     if label and label.startswith('#'):
@@ -726,8 +726,8 @@ def news_video(post_text, head, label, img_data=None):
     audio, words = tts(speech)
     _LAST.clear()
     flags = _flag_codes(post_text)
-    _LAST.update(audio=audio, words=[list(w) for w in words], head=head, label=label, img=img_data, flags=flags)
-    return render(audio, words, head, label, img_data=img_data, flags=flags)
+    _LAST.update(audio=audio, words=[list(w) for w in words], head=head, label=label, img=img_data, flags=flags, video=video_data)
+    return render(audio, words, head, label, img_data=img_data, flags=flags, video_data=video_data)
 
 
 _LAST = {}
@@ -736,13 +736,13 @@ _LAST = {}
 def last_video_latin():
     """Oxirgi yangilik videosi Instagram uchun lotin yozuvida (ovoz qayta yozilmaydi)."""
     L = _LAST
-    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], flags=L.get('flags'), latin=True)
+    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], flags=L.get('flags'), latin=True, video_data=L.get('video'))
 
 
 def last_video_plain():
     """Oxirgi yangilik videosi YouTube uchun: TURON, belgi va 'Batafsil' yozuvisiz (ovoz qayta yozilmaydi)."""
     L = _LAST
-    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], brand=False, flags=L.get('flags'))
+    return render(L['audio'], [list(w) for w in L['words']], L['head'], L['label'], img_data=L['img'], brand=False, flags=L.get('flags'), video_data=L.get('video'))
 
 
 def digest_video(items, card_jpg):
