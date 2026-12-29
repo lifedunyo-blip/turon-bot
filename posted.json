@@ -1,11 +1,4 @@
 [
-"BRKC::1797692391",
-"Daryo.uz::https://daryo.uz/2026/12/19/ular-tolashi-kerak-tramp-janubiy-koreyadan-aqsh-harbiylarini-olib-chiqish-bilan-tahdid-qildi/",
-"Aniq.uz::https://aniq.uz/yangiliklar/nato-bir-oy-ichida-rossiya-chegaralari-yaqinida-300-ming-kishilik-harbiy-guruhni-joylashtirmoqchi",
-"T::Герасимов: NATO бир ой ичида Россия чегаралари яқинига 300 минг аскар жойлаштириши мумкин",
-"KIND::pol",
-"D::1797692768::Герасимов: NATO бир ой ичида Россия чегаралари яқинига 300 минг аскар жойлаштириши мумкин",
-"LAST::1797692768",
 "BRKC::1797693010",
 "BRKC::1797693670",
 "BRKC::1797694389",
@@ -2998,5 +2991,12 @@
 "T::Украина Россия босиб олган Қрим транспорт йўлларига зарба бермоқда",
 "KIND::war",
 "D::1798549843::Украина Россия босиб олган Қрим транспорт йўлларига зарба бермоқда",
-"LAST::1798549843"
+"LAST::1798549843",
+"BRKC::1798550205",
+"The Guardian::https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba",
+"RIA Novosti::https://ria.ru/20261229/kuba-2142227382.html",
+"T::АҚШ Кубанинг зич аҳоли яшайдиган туманига ҳужум қилди",
+"KIND::war",
+"D::1798550295::АҚШ Кубанинг зич аҳоли яшайдиган туманига ҳужум қилди",
+"BRK::1798550295"
 ]
