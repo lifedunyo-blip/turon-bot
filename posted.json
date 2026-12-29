@@ -1,10 +1,4 @@
 [
-"LAST::1797654653",
-"BRKC::1797654774",
-"BRKC::1797655419",
-"BRKC::1797656064",
-"BRKC::1797656708",
-"IGR::20261219::1797657046",
 "Bloomberg::TQ9G70KJH6V600",
 "T::Трамп Хитойни яримўтказгич ишлаб чиқаришнинг етакчи маркази деб атади",
 "KIND::pol",
@@ -2998,5 +2992,11 @@
 "KIND::war",
 "TECH::20261229::1798514048",
 "D::1798514048::ЦРУ директори Куба раҳбарияти билан дрон дастурини муҳокама қилган",
-"LAST::1798514048"
+"LAST::1798514048",
+"France 24 (AFP)::6363a1dc-0332-11f2-ae85-49be202808a0",
+"UzA::https://uza.uz/oz/posts/eron-sanksiya-va-dengiz-qamali-bekor-qilinmaguncha-aqsh-bilan-muzokara-otkazmaydi_965218",
+"T::Eron sanksiya va dengiz qamali bekor qilinmaguncha AQSh bilan muzokara o‘tkazmaydi",
+"KIND::pol",
+"D::1798516614::Eron sanksiya va dengiz qamali bekor qilinmaguncha AQSh bilan muzokara o‘tkazmaydi",
+"LAST::1798516614"
 ]
