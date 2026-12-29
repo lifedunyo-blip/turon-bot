@@ -425,6 +425,7 @@ def tts_edge(text_cyr):
     return audio, words
 
 
+FULL_VIDEO = True  # 29.12: asl video butun ekranda (kartochka emas)
 WAR_MUSIC_URL = 'https://cdn.pixabay.com/download/audio/2026/12/07/audio_b415054e83.mp3?filename=viacheslavstarostin-war-war-music-647796.mp3'  # 27.12: urush Reels uchun (Pixabay, A3)
 
 
@@ -565,6 +566,7 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         card = _flag_card(flags, CW, CH) if flags else None  # rasm yo'q: davlatlar bayroqlari
         if card is not None:
             big = card.resize((int(CW * 1.25), int(CH * 1.25)), Image.LANCZOS)
+    VW, VH = CW, CH
     vid = None
     if video_data and not full_jpg:  # 22.12: asl video kartochka ichida o'ynaydi (ovozi o'chiq)
         vp = d0 + '/src.mp4'
@@ -576,7 +578,8 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         bg = im0.resize((int(im0.width * s0) + 1, int(im0.height * s0) + 1)).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(40))
         bg = ImageEnhance.Brightness(bg).enhance(0.35)
         big = im0.resize((CW, CH))
-        vf = f'scale={CW}:{CH}:force_original_aspect_ratio=increase,crop={CW}:{CH},fps={FPS}'
+        VW, VH = (W, H) if FULL_VIDEO else (CW, CH)  # 29.12: video butun ekranda
+        vf = f'scale={VW}:{VH}:force_original_aspect_ratio=increase,crop={VW}:{VH},fps={FPS}'
         vid = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-stream_loop', '-1', '-i', vp, '-an', '-vf', vf,
                                 '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     mask = Image.new('L', (CW, CH), 0)
@@ -585,6 +588,11 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
     fS, fT, fB, fL = _font(60), _font(34), _font(36), _font(56)
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(L)
+    if vid is not None and FULL_VIDEO:  # 29.12: yozuvlar o'qilishi uchun yuqori/pastki soya
+        for yy in range(0, 620):
+            d.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(190 * (1 - yy / 620))))
+        for yy in range(1050, H):
+            d.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(200 * (yy - 1050) / (H - 1050))))
     if not full_jpg:
         if brand:
             d.text((60, 110), 'TURON', font=fL, fill=(255, 255, 255))
@@ -645,9 +653,12 @@ def render(audio, words, head, label, img_data=None, full_jpg=None, caption=True
         else:
             fr = bg.copy()
         if vid is not None:
-            buf = vid.stdout.read(CW * CH * 3)
-            if len(buf) == CW * CH * 3:
-                fr.paste(Image.frombytes('RGB', (CW, CH), buf), (CX, CY), mask)
+            buf = vid.stdout.read(VW * VH * 3)
+            if len(buf) == VW * VH * 3:
+                if FULL_VIDEO:
+                    fr = Image.frombytes('RGB', (W, H), buf)
+                else:
+                    fr.paste(Image.frombytes('RGB', (CW, CH), buf), (CX, CY), mask)
         elif big is not None:
             z = min(1 + 0.008 * t, 1.25)
             ww, hh = big.width / z, big.height / z
