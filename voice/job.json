@@ -1,10 +1,12 @@
 {
- "name": "urush_musiqa_test",
+ "name": "nora_robot",
  "engine": "aisha",
- "try": 9,
- "text": "Синов. Бу уруш хабарлари учун янги мусиқа. Фаррух овози мусиқадан баландроқ эшитилиши керак.",
- "head": "Мусиқа синови",
- "label": "УРУШ",
+ "try": 10,
+ "text": "Хитойда аёл қиёфасидаги Нора роботи намойиш этилди. Бўйи бир юз етмиш тўрт сантиметр, вазни қирқ тўққиз килограмм бўлган робот пианино чалиши, қўшиқ куйлаши, ўттиздан ортиқ услубда рақсга тушиши ва жанг санъати ҳаракатларини бажариши мумкин. У инсоннинг юз ифодаларини такрорлай олади, суҳбатдошининг кўзига қараб гапиради ва аввалги суҳбатларни эслаб қолади. Роботнинг тижорий версиясини икки минг йигирма еттинчи йилда чиқариш режалаштирилган.",
+ "head": "Хитойда аёл қиёфасидаги робот",
+ "label": "ТЕХНОЛОГИЯ",
  "images": [],
- "latin": true
+ "video": "https://cdn4.telesco.pe/file/022557d7b1.mp4?token=EHPBM5Isbl-6RpxTYegFgHR-8-05kfG6CBUZynoAIkbdTl5GaCRsIWLpJ2rD9PrTt7CgCt5Xjh0VdizRW7F9SWzWBbF3mM0SgNjKXbbew4UzUgj7HPP6-8IcKEHHcyIgpIOLEiDiq3rmuk0RUzTICPsP-Lhk_MMJgwk25qSOVAfutrMDgaxEHBUwsbxk9j6bbOeKC8z97KJmVetf-CjNfVUBKmZ4faFQc88gnnCSHm6ie9Yh1EXgto-_rX-81V8MW3iQv2BaHIrgaYVieE9mPdr5hWvJ7deJEnw33P0b-HVjmEc1cbjiZpL9mDK5h5H5pUmouRHMAs7lI2L3zjJPgg",
+ "latin": true,
+ "ig_text": "🇨🇳 Xitoyda ayol qiyofasidagi NORA roboti namoyish etildi\n\nBo‘yi 174 santimetr, vazni 49 kilogramm bo‘lgan robot pianino chalishi, qo‘shiq kuylashi, 30 dan ortiq uslubda raqsga tushishi va jang san’ati harakatlarini bajarishi mumkin.\n\nU insonning yuz ifodalarini takrorlay oladi, suhbatdoshining ko‘ziga qarab gapiradi va avvalgi suhbatlarni eslab qoladi. Ishlab chiqaruvchi AgiBot kompaniyasi videolar haqiqiy robot ishtirokida, kompyuter grafikasisiz suratga olinganini bildirdi.\n\nRobotning tijoriy versiyasini 2027 yilda chiqarish rejalashtirilgan.\n\n👉 Telegram: @turon_new — Dunyoda va yurtimizda sodir bo‘layotgan eng muhim voqealar!\n\n#turon #yangiliklar #xitoy #robot #texnologiya"
 }
