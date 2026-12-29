@@ -1,7 +1,4 @@
 [
-"SVC::2026-12-19-kurs",
-"BRKC::1797646027",
-"BRKC::1797646672",
 "Kyiv Independent::6b257e38f6a2e6006a30e2b6",
 "T::Украина: Добропилля рус қўшинларидан тозаланди, сон жиҳатидан 4 баробар кам бўлса ҳам",
 "KIND::war",
@@ -2998,5 +2995,8 @@
 "T::Трамп Макронни «Франциянинг келажакдаги собиқ президенти» деб атади",
 "KIND::pol",
 "D::1798508921::Трамп Макронни «Франциянинг келажакдаги собиқ президенти» деб атади",
-"LAST::1798508921"
+"LAST::1798508921",
+"BRKC::1798509042",
+"France 24 (AFP)::72cd4f76-02db-11f2-b245-7d68a662e280",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/28/putin-tells-finlands-president-malfunction-sent-missile-into-finnish-territory/"
 ]
