@@ -1,12 +1,4 @@
 [
-"KIND::pol",
-"D::1797682509::Нетаняҳу зўравон норозиликлардан кейин ҳукуматга қарши янги митинг чақирди",
-"BRK::1797682509",
-"The War Zone::https://www.twz.com/?p=6617600",
-"T::Amerika Qo'shma Shtatlarining birinchi bazasini joylashtirish uchun yuqori quvvatli mikroto'lqinli qurol",
-"KIND::war",
-"TECH::20261219::1797682702",
-"D::1797682702::Amerika Qo'shma Shtatlarining birinchi bazasini joylashtirish uchun yuqori quvvatli mikroto'lqinli qurol",
 "LAST::1797682702",
 "Anadolu Ajansi::4164587",
 "T::Эрон Генерал штаби раҳбари АҚШ аҳолисига: Янги тўқнашувда болаларингиз ҳаёти хавф остида қолади",
@@ -2998,5 +2990,13 @@
 "TRT Haber::CBMirgFBVV95cUxOZHBpR1Mwd1Ria0JzckY2d3BGV1BaVGZNeEt6YWtWMWFmMXZXSjJpejdHbHdTYlVaZnVrdDVSSWZ1Y0JLS0lsRXZEN1hSa2YzUTJpTFQtNW5jcVVid1Nsa2FZdlRsa19hbnpEV1BaNEg3cnctenBvQ0pvajAwVEhWNVo1blhmRWN0MGNDTGlQNjc3OUdpdFVqOTBKOXlNU0UwM0FaTWoxdmZjRjRZaEE",
 "TRT Haber::CBMivwFBVV95cUxNZWdqMXQ1Q0EzT2lCdS1kb3R0RDk0YUU1NFFWNWMtZk1XN1o2b0F1b3JtVXo3RlFUMmZ5VmIxSjhGWm1fU2xTNU1keGg3a0ZrOUNNbGVXTlhEU0x5ZEM4bG04d1dzY1FPeHk1Y00yQ2ZoOUhfQ1ozYUlSNkhhYXRBX0RfQnFPeUNhZHcwR1hiMVppQng3TmtkNkhZOUxHY1F3ZnBiLXJ5T0ZSNXNEcnQ3dlJsR2x4Y2tHX3VJM0ZwVQ",
 "TRT Haber::CBMi2AFBVV95cUxQUTc2bVR6ajVraGUwNWFEYmppSmQyMzdzTzkta3NQQXhJR0VPQS1ZOTk2X3ZaUlNNLXFCRDlQdVFrSjA1dXlZU3dRVWUtTzVXQzl2RGEyVGVFSWdnR1ZfU0ctdW1qb2lEYmpNNVM4VHVNMHVXajlDU1R0TjVqeVRwM3FRVTR0VVRaSEtnNVEyeDIyQ0JzcFhkTWEwY0NZbzI0Mnhqb3ZYQnR6RkhXRUxua3VWblZUYUNROGFrZHJZR1BXb0ZHaUx6Q2IwN3ROWHRranB1aDhCWHQ",
-"BRKC::1798538585"
+"BRKC::1798538585",
+"BRKC::1798539238",
+"IGR::20261229::1798539300",
+"TGV::20261229::1798539404",
+"RIA Novosti::https://ria.ru/20261229/peskov-2142153856.html",
+"T::Путин ва Фицо музокараларда Словакияга газ етказиб бериш масаласини муҳокама қилди",
+"KIND::pol",
+"D::1798539407::Путин ва Фицо музокараларда Словакияга газ етказиб бериш масаласини муҳокама қилди",
+"BRK::1798539407"
 ]
