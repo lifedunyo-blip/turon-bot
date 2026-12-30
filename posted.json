@@ -1,10 +1,4 @@
 [
-"D::1797736216::NYT: Сербиядаги заводдаги портлашлар ортида Россия ГРУ бўлгани айтилмоқда",
-"LAST::1797736216",
-"BRKC::1797736338",
-"BRKC::1797737015",
-"BRKC::1797737714",
-"BRKC::1797738390",
 "The Guardian::https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump",
 "T::Миср Ғазода янги полиция тайёрлайди: «Тинчлик кенгаши» билан келишув",
 "KIND::pol",
@@ -2998,5 +2992,11 @@
 "France 24 (AFP)::fb12b7bc-03a9-11f2-9b3e-91592f3bbec6",
 "BRKC::1798590751",
 "BRKC::1798591428",
-"BRKC::1798592108"
+"BRKC::1798592108",
+"Foreign Policy::https://foreignpolicy.com/?p=1251884",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/29/trump-hails-final-stages-ukraine-russia-prisoner-swap-holiday-ceasefire/",
+"T::Украина ва Россия Беларусда 1400 ҳарбий асирни алмаштиради",
+"KIND::war",
+"D::1798592546::Украина ва Россия Беларусда 1400 ҳарбий асирни алмаштиради",
+"LAST::1798592546"
 ]
