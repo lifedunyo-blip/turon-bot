@@ -1,10 +1,4 @@
 [
-"IGR::20261220::1797754195",
-"Gorizont::gorizont_uz/72193",
-"T::Диас-Канел: оролга бостириб кирганлар учун Куба “ер юзидаги дўзах”га айланади",
-"KIND::pol",
-"D::1797754317::Диас-Канел: оролга бостириб кирганлар учун Куба “ер юзидаги дўзах”га айланади",
-"LAST::1797754317",
 "BRKC::1797754438",
 "BRKC::1797755090",
 "BRKC::1797755740",
@@ -2998,5 +2992,11 @@
 "BRKC::1798605807",
 "BRKC::1798606485",
 "BRKC::1798607164",
-"Euronews::https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-"
+"Euronews::https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-",
+"Kommersant::https://www.kommersant.ru/doc/9226859",
+"New York Times::https://www.nytimes.com/2026/12/29/world/europe/finland-russia-missile-putin-apology.html",
+"T::Путин Финляндия осмонидаги ракета учун узр сўради",
+"KIND::war",
+"D::1798607480::Путин Финляндия осмонидаги ракета учун узр сўради",
+"LAST::1798607480"
 ]
