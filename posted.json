@@ -1,9 +1,4 @@
 [
-"BRKC::1797813405",
-"BRKC::1797814056",
-"BRKC::1797814706",
-"Kyiv Independent::6b27fb0cf6a2e6006a32d94d",
-"T::Зеленский: Россия Запорожьени қийнаяпти, энергетика зарбалари кучаймоқда",
 "KIND::war",
 "D::1797814934::Зеленский: Россия Запорожьени қийнаяпти, энергетика зарбалари кучаймоқда",
 "LAST::1797814934",
@@ -2998,5 +2993,10 @@
 "T::Трамп Украинадаги можаро бўйича Путин билан суҳбатлашгани ҳақида маълум қилди",
 "KIND::pol",
 "D::1798639646::Трамп Украинадаги можаро бўйича Путин билан суҳбатлашгани ҳақида маълум қилди",
-"BRK::1798639646"
+"BRK::1798639646",
+"Bloomberg::TQRFH7KJH6V500",
+"France 24 (AFP)::037fedca-0459-11f2-8e6e-33a5936a2084",
+"Euronews::https://www.euronews.com/2026/12/30/china-and-north-korea-criticise-us-attack-on-cuba-as-us-allies-hold-back-condemnation",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/30/1425279-tramp-s-putinim",
+"Kommersant::https://www.kommersant.ru/doc/9227345"
 ]
