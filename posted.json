@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"TECH::20261220::1797767009",
-"D::1797767009::Магьяр «Гриффиннинг тирноқлари» операциясини эълон қилди",
-"LAST::1797767009",
-"BRKC::1797767130",
 "BRKC::1797767779",
 "BRKC::1797768432",
 "BRKC::1797769089",
@@ -2998,5 +2993,10 @@
 "D::1798615412::Европа Россия-Украина урушидаги музокараларда ўрин учун курашмоқда",
 "LAST::1798615412",
 "BRKC::1798617097",
-"BRKC::1798617748"
+"BRKC::1798617748",
+"Euronews::https://www.euronews.com/2026/12/30/trump-hails-extremely-good-cuba-talks-suggests-iran-could-have-supplied-some-weaponry",
+"Foreign Policy::https://foreignpolicy.com/?p=1251847",
+"The Guardian::https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
+"Kyiv Independent::6b33f3f3f6a2e6006a3a1e94",
+"DW::80315816"
 ]
