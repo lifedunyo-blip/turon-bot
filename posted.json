@@ -1,12 +1,4 @@
 [
-"The Guardian::https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions",
-"T::Украина Керч кўпригига янги ҳужум уюштирди",
-"KIND::war",
-"D::1797774532::Украина Керч кўпригига янги ҳужум уюштирди",
-"LAST::1797774532",
-"BRKC::1797774894",
-"BRKC::1797775549",
-"BRKC::1797776199",
 "IGS::20261220::1797776268",
 "UzA::https://uza.uz/oz/posts/ozbekiston-respublikasi-prezidenti-amaliy-tashrif-bilan-rossiyada-boladi_961716",
 "T::Мирзиёев 21-22 декабрда Россияга амалий ташриф билан боради",
@@ -2998,5 +2990,13 @@
 "Bloomberg::TQTQKLKGZAJ000",
 "BRKC::1798621779",
 "BRKC::1798622428",
-"BRKC::1798623078"
+"BRKC::1798623078",
+"The Guardian::https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+"Bloomberg::TQTPRUKGZAJB00",
+"Daryo.uz::https://daryo.uz/2026/12/30/isroil-razvedkasi-trampni-eron-kubaga-dronlar-yetkazib-bergani-haqida-ogohlantirgan-reuters/",
+"T::Исроил разведкаси Трампни Эрон Кубага дронлар етказиб берганидан огоҳлантирган",
+"KIND::war",
+"TECH::20261230::1798623331",
+"D::1798623331::Исроил разведкаси Трампни Эрон Кубага дронлар етказиб берганидан огоҳлантирган",
+"LAST::1798623331"
 ]
