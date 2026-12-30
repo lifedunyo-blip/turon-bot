@@ -1,10 +1,4 @@
 [
-"KIND::war",
-"D::1797756745::Россия дронлари Краматорскни ўлим зонасига айлантирмоқда",
-"LAST::1797756745",
-"BRKC::1797757107",
-"BRKC::1797757757",
-"BRKC::1797758409",
 "BRKC::1797759058",
 "UNIAN (video)::uniannet/210244",
 "UNIAN (video)::uniannet/210229",
@@ -2998,5 +2992,11 @@
 "BRKC::1798608484",
 "BRKC::1798609148",
 "BRKC::1798609809",
-"Al Jazeera::https://www.aljazeera.com/?t=1798607443"
+"Al Jazeera::https://www.aljazeera.com/?t=1798607443",
+"IGR::20261230::1798610065",
+"New York Times::https://www.nytimes.com/2026/12/29/world/americas/cuba-us-strike-trump-latin-american-leaders.html",
+"T::Трамп Флоридада Лотин Америка етакчиларини қабул қилди, Куба зарбасидан кейин",
+"KIND::war",
+"D::1798610153::Трамп Флоридада Лотин Америка етакчиларини қабул қилди, Куба зарбасидан кейин",
+"LAST::1798610153"
 ]
