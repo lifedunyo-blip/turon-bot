@@ -1007,6 +1007,11 @@ def main():
    log(f'Xato: {e}')
    if not loop:
     raise
+  try:  # 30.12: Turon Post bot (egasi yuborgan xabar -> Farrux ovozli Reels)
+   import postbot
+   postbot.check()
+  except Exception as e:
+   log(f'PostBot: {e}')
   if not loop:
    break
   _sync_state()
