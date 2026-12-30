@@ -51,6 +51,7 @@ jobs:
           AISHA_API_KEY: ${{ secrets.AISHA_API_KEY }}
           AISHA_VOICE_ID: "voice_nAjmViMRQm1qQxVuYSdHeuKk"   # Farruh (VoiceLab)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          POSTBOT_TOKEN: ${{ secrets.POSTBOT_TOKEN }}   # 30.12: Turon Post bot
         run: python bot.py
 
       - name: Joylanganlar ro'yxatini saqlash
