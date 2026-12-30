@@ -1,12 +1,4 @@
 [
-"KIND::pol",
-"D::1797819871::Польша Украинанинг ЕСга киришi бўйича музокораларни блоклади",
-"LAST::1797819871",
-"BRKC::1797819993",
-"BRKC::1797820642",
-"BRKC::1797821290",
-"BRKC::1797821939",
-"IGR::20261221::1797822282",
 "TGV::20261221::1797822418",
 "YTS::20261221",
 "Daryo.uz::https://daryo.uz/2026/12/20/urushga-tayyorlaning-nato-microsoft-va-boshqa-texnologik-gigantlarga-murojaat-qildi/",
@@ -2998,5 +2990,13 @@
 "LAST::1798643814",
 "BRKC::1798643936",
 "Kommersant::https://www.kommersant.ru/doc/9227388",
-"The Guardian::https://www.theguardian.com/us-news/2026/dec/30/first-thing-un-security-council-members-denounce-us-attack-on-cuba"
+"The Guardian::https://www.theguardian.com/us-news/2026/dec/30/first-thing-un-security-council-members-denounce-us-attack-on-cuba",
+"BRKC::1798644606",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2026/12/30/1425311-novii-raund-peregovorov",
+"TASS::https://tass.ru/politika/28468333",
+"RIA Novosti::https://ria.ru/20261230/peregovory-2142591788.html",
+"T::Путин ва Трамп Хитойдаги музокораларни ижобий баҳолади",
+"KIND::pol",
+"D::1798644684::Путин ва Трамп Хитойдаги музокораларни ижобий баҳолади",
+"BRK::1798644684"
 ]
