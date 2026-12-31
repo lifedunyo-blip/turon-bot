@@ -1,11 +1,4 @@
 [
-"BRKC::1797908818",
-"BRKC::1797909474",
-"BRKC::1797910126",
-"BRKC::1797910775",
-"IGR::20261222::1797911132",
-"TGV::20261222::1797911206",
-"Foreign Policy::https://foreignpolicy.com/?p=1250972",
 "T::Ukrainaning oldingi chizig'i endi Slovakiya orqali o'tadi",
 "KIND::war",
 "D::1797911209::Ukrainaning oldingi chizig'i endi Slovakiya orqali o'tadi",
@@ -2998,5 +2991,12 @@
 "T::Россия Украинадаги урушга 16 мингдан ортиқ хорижликни ёллади",
 "KIND::war",
 "D::1798706301::Россия Украинадаги урушга 16 мингдан ортиқ хорижликни ёллади",
-"LAST::1798706301"
+"LAST::1798706301",
+"BRKC::1798706663",
+"Al Jazeera::https://www.aljazeera.com/?t=1798699740",
+"Daryo.uz::https://daryo.uz/2026/12/31/31-dekabrga-ukrainaning-2026-yil-davomida-rossiyaga-bergan-zarbalari-oqibatlari-suratlarda/",
+"T::Украина ҳужумлари 2026 йилда Россиянинг фронтдан узоқ ҳудудларига етди",
+"KIND::war",
+"D::1798706734::Украина ҳужумлари 2026 йилда Россиянинг фронтдан узоқ ҳудудларига етди",
+"BRK::1798706734"
 ]
