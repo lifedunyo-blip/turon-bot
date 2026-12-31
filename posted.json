@@ -1,10 +1,4 @@
 [
-"T::Эйзенкот: Нетаняҳу Эронга ҳужум режаси ҳақида хабар бермаган",
-"KIND::war",
-"D::1797926027::Эйзенкот: Нетаняҳу Эронга ҳужум режаси ҳақида хабар бермаган",
-"LAST::1797926027",
-"BRKC::1797927471",
-"BRKC::1797928114",
 "Al Jazeera::https://www.aljazeera.com/?t=1797919268",
 "Kommersant::https://www.kommersant.ru/doc/9205396",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/21/poland-arrests-four-alleged-russian-plot-torch-ukrainian-warehouse/",
@@ -2998,5 +2992,11 @@
 "T::Trampning uchinchi yilidagi eng katta qiyinchiliklari",
 "KIND::pol",
 "D::1798721203::Trampning uchinchi yilidagi eng katta qiyinchiliklari",
-"LAST::1798721203"
+"LAST::1798721203",
+"BRKC::1798721566",
+"France 24 (AFP)::56b564ca-0512-11f2-bf7b-5506415067a5",
+"T::АҚШнинг Кубага зарбалари: Трамп режимни ўзгартиришни мақсад қилди",
+"KIND::war",
+"D::1798721628::АҚШнинг Кубага зарбалари: Трамп режимни ўзгартиришни мақсад қилди",
+"BRK::1798721628"
 ]
