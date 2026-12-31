@@ -1,10 +1,4 @@
 [
-"BRKC::1797901632",
-"BRKC::1797902285",
-"BRKC::1797902970",
-"Bloomberg::TQF1JFN3N09D00",
-"T::Конгресс Хитойнинг сунъий интеллект чипларига киришини чеклайдиган қонунларни маъқуллади",
-"KIND::pol",
 "TECH::20261222::1797903681",
 "D::1797903681::Конгресс Хитойнинг сунъий интеллект чипларига киришини чеклайдиган қонунларни маъқуллади",
 "LAST::1797903681",
@@ -2998,5 +2992,11 @@
 "KIND::war",
 "TECH::20261231::1798698846",
 "D::1798698846::АҚШ Россия дронларини ядровий объектларини ҳимоя қилиш учун ўрганмоқда",
-"LAST::1798698846"
+"LAST::1798698846",
+"BRKC::1798698968",
+"Kun.uz::https://kun.uz/news/2026/12/31/putin-ukraina-boyicha-muzokaralarda-nato-va-evropa-ittifoqi-ishtirokiga-qarshi-chiqdi-ft-67179",
+"T::Putin Ukraina bo‘yicha muzokaralarda NATO va Yevropa Ittifoqi ishtirokiga qarshi chiqdi - FT",
+"KIND::pol",
+"D::1798699027::Putin Ukraina bo‘yicha muzokaralarda NATO va Yevropa Ittifoqi ishtirokiga qarshi chiqdi - FT",
+"BRK::1798699027"
 ]
