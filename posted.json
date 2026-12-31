@@ -1,12 +1,4 @@
 [
-"BRKC::1797917555",
-"BRKC::1797918206",
-"IGR::20261222::1797918556",
-"UNIAN (video)::uniannet/210368",
-"T::АҚШ сенатори Путинни Гитлер билан солиштирди",
-"KIND::pol",
-"D::1797918659::АҚШ сенатори Путинни Гитлер билан солиштирди",
-"LAST::1797918659",
 "BRKC::1797918901",
 "BRKC::1797919553",
 "BRKC::1797920202",
@@ -2998,5 +2990,13 @@
 "T::Эрон вазири: урушга тайёр, АҚШ зарба беришни кўриб чиқмоқда",
 "KIND::war",
 "D::1798713351::Эрон вазири: урушга тайёр, АҚШ зарба беришни кўриб чиқмоқда",
-"BRK::1798713351"
+"BRK::1798713351",
+"UNIAN (video)::uniannet/211262",
+"IGR::20261231::1798713683",
+"TGV::20261231::1798713750",
+"The Diplomat::https://thediplomat.com/2026/12/kim-signals-goodwill-to-trump-and-total-rejection-of-south-korea/",
+"T::Kim Trampga yaxshi niyat va Janubiy Koreyani butunlay rad etishini bildiradi",
+"KIND::pol",
+"D::1798713753::Kim Trampga yaxshi niyat va Janubiy Koreyani butunlay rad etishini bildiradi",
+"LAST::1798713753"
 ]
