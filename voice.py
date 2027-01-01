@@ -271,7 +271,8 @@ def tts_aisha(text_cyr, key):
     for i, g in enumerate(groups):
         for _i in range(3):  # 22.12: VoiceLab vaqtinchalik xatosi (504 timeout) bo'lsa qayta urinadi
             try:
-                raw = _aisha_chunk(say_numbers(to_latin(g)), key)
+                # 01.01: AQSH har qanday yozilishda (AQSH, AQShning, lotin/kirill aralash) bitta so'z: 'Aqsh'
+                raw = _aisha_chunk(say_numbers(re.sub(r'\bAQSH', 'Aqsh', to_latin(g), flags=re.I)), key)
                 break
             except Exception as e:
                 if _i == 2 or not re.search(r'timeout|retryable|50[234]|kutish', str(e), re.I):
