@@ -1,12 +1,4 @@
 [
-"Al Jazeera::https://www.aljazeera.com/?t=1797975763",
-"BRKC::1797987336",
-"Al Jazeera::https://www.aljazeera.com/?t=1797974493",
-"T::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
-"KIND::war",
-"D::1797987444::Rossiya Rojdestvo sulhlari arafasida Ukrainaning Kiyev va Zaporijjya shaharlariga zarba berdi",
-"BRK::1797987444",
-"Foreign Policy::https://foreignpolicy.com/?p=1251282",
 "Kyiv Independent::6b2ac94df6a2e6006a346bc7",
 "T::Зеленский Трамп билан гаплашди: ҳаво мудофаси учун қўшимча ёрдам сўради",
 "KIND::war",
@@ -2998,5 +2990,13 @@
 "BRKC::1798781594",
 "BRKC::1798782257",
 "Anadolu Ajansi::4177624",
-"BRKC::1798782925"
+"BRKC::1798782925",
+"Washington Post::https://www.washingtonpost.com/world/2026/12/31/irans-foreign-minister-says-country-is-primed-more-war-2027/",
+"UNIAN (video)::uniannet/211322",
+"IGR::20270101::1798783214",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28470615",
+"T::Axios: беш мамлакат ташқи ишлар вазирлари Теҳронда мулоқот ўтказади",
+"KIND::pol",
+"D::1798783293::Axios: беш мамлакат ташқи ишлар вазирлари Теҳронда мулоқот ўтказади",
+"LAST::1798783293"
 ]
