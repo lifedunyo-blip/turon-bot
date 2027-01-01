@@ -1,10 +1,4 @@
 [
-"BRK::1797966268",
-"BRKC::1797969951",
-"BRKC::1797970644",
-"BRKC::1797971334",
-"BRKC::1797972024",
-"BRKC::1797972711",
 "BRKC::1797973401",
 "BRKC::1797974089",
 "Washington Post::https://www.washingtonpost.com/politics/2026/12/22/eisenkot-meet-trump-he-seeks-rebuild-frayed-us-israeli-relationship/",
@@ -2998,5 +2992,11 @@
 "BRKC::1798773356",
 "BRKC::1798774036",
 "BRKC::1798774716",
-"BRKC::1798775395"
+"BRKC::1798775395",
+"Al Jazeera::https://www.aljazeera.com/?t=1798756197",
+"RIA Novosti::https://ria.ru/20270101/tramp-2142776189.html",
+"T::Трамп Кубага қўшин киритиш ғоясини рад этмади",
+"KIND::war",
+"D::1798775705::Трамп Кубага қўшин киритиш ғоясини рад этмади",
+"LAST::1798775705"
 ]
