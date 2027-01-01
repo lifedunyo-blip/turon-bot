@@ -1,12 +1,4 @@
 [
-"KIND::pol",
-"D::1798028791::Мирзиёев ЕОИИ мамлакатлари билан нақд пулсиз савдога ўтишни таклиф қилди",
-"LAST::1798028791",
-"BRKC::1798029633",
-"BRKC::1798030325",
-"Kommersant::https://www.kommersant.ru/doc/9207082",
-"T::Путин ЕАЭС саммитида Мирзиёев билан учрашди",
-"KIND::pol",
 "D::1798030461::Путин ЕАЭС саммитида Мирзиёев билан учрашди",
 "BRK::1798030461",
 "New York Times::https://www.nytimes.com/2026/12/23/world/europe/ukraine-kyiv-zaporizhzhia-russia-ceasefire.html",
@@ -2998,5 +2990,13 @@
 "BRK::1798840812",
 "BRKC::1798844473",
 "BRKC::1798845160",
-"BRKC::1798845869"
+"BRKC::1798845869",
+"BRKC::1798846555",
+"The War Zone::https://www.twz.com/?p=6622643",
+"Bloomberg::TQZHLBKIJH8G00",
+"TASS::https://tass.ru/mezhdunarodnaya-panorama/28471377",
+"T::Исроил армияси Эрондан ракета учирилишини қайд этди",
+"KIND::war",
+"D::1798846674::Исроил армияси Эрондан ракета учирилишини қайд этди",
+"BRK::1798846674"
 ]
