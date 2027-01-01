@@ -95,7 +95,8 @@ _EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d\u2B00-\u2BF
 
 
 # qisqartmalarni to'liq o'qish (ЕИда -> Европа Иттифоқида)
-_ABBR = {'АҚШ': 'Ақш', 'АКШ': 'Ақш', 'ЕИ': 'Европа Иттифоқи', 'ОАВ': 'оммавий ахборот воситалари', 'Йемен': 'Яман', 'ЙЕМЕН': 'ЯМАН',
+_ABBR = {'АҚШ': 'Америка Қўшма Штатлари', 'АКШ': 'Америка Қўшма Штатлари',  # 01.01: to'liq o'qiladi
+         'ЕИ': 'Европа Иттифоқи', 'ОАВ': 'оммавий ахборот воситалари', 'Йемен': 'Яман', 'ЙЕМЕН': 'ЯМАН',
          'Хутий': 'Ҳусий', 'хутий': 'ҳусий', 'ХУТИЙ': 'ҲУСИЙ', 'Хути': 'Ҳуси', 'хути': 'ҳуси'}  # 21.12: Yemen -> Yaman, xutiylar -> husiylar
 _ABBR_RE = re.compile(r'(?<![А-Яа-яЁёЎўҚқҒғҲҳ])(' + '|'.join(_ABBR) + r')(?![А-ЯЁЎҚҒҲ])')
 
@@ -271,8 +272,8 @@ def tts_aisha(text_cyr, key):
     for i, g in enumerate(groups):
         for _i in range(3):  # 22.12: VoiceLab vaqtinchalik xatosi (504 timeout) bo'lsa qayta urinadi
             try:
-                # 01.01: AQSH har qanday yozilishda (AQSH, AQShning, lotin/kirill aralash) bitta so'z: 'Aqsh'
-                raw = _aisha_chunk(say_numbers(re.sub(r'\bAQSH', 'Aqsh', to_latin(g), flags=re.I)), key)
+                # 01.01: AQSH har qanday yozilishda (AQSH, AQShning, lotin/kirill aralash) to'liq: 'Amerika Qo‘shma Shtatlari'
+                raw = _aisha_chunk(say_numbers(re.sub(r'\bAQSH', 'Amerika Qo‘shma Shtatlari', to_latin(g), flags=re.I)), key)
                 break
             except Exception as e:
                 if _i == 2 or not re.search(r'timeout|retryable|50[234]|kutish', str(e), re.I):
