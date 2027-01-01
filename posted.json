@@ -1,9 +1,4 @@
 [
-"Kommersant::https://www.kommersant.ru/doc/9206375",
-"T::Трамп Нетаньяҳу Исроил ҳукумати ишини издан чиқаришга уринаётганини айтди",
-"KIND::pol",
-"D::1797974222::Трамп Нетаньяҳу Исроил ҳукумати ишини издан чиқаришга уринаётганини айтди",
-"BRK::1797974222",
 "BRKC::1797977832",
 "Kommersant::https://www.kommersant.ru/doc/9206326",
 "T::Путин Токаев билан музокаралар ўтказди",
@@ -2998,5 +2993,10 @@
 "LAST::1798775705",
 "BRKC::1798776067",
 "BRKC::1798776749",
-"BRKC::1798777433"
+"BRKC::1798777433",
+"The Guardian::https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+"T::Tramp Kanada avtomobillari va ehtiyot qismlariga tariflarni 35 foizga oshirib, savdo urushini qaytadan avj oldirdi",
+"KIND::war",
+"D::1798778196::Tramp Kanada avtomobillari va ehtiyot qismlariga tariflarni 35 foizga oshirib, savdo urushini qaytadan avj oldirdi",
+"LAST::1798778196"
 ]
