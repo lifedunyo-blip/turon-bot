@@ -1,10 +1,4 @@
 [
-"BRKC::1798009675",
-"BRKC::1798010325",
-"Kyiv Independent::6b2af02af6a2e6006a34bf6e",
-"T::Киевга Россия ҳужуми: 2 киши ҳалок бўлди, 18 киши жароҳатланди",
-"KIND::war",
-"D::1798010675::Киевга Россия ҳужуми: 2 киши ҳалок бўлди, 18 киши жароҳатланди",
 "LAST::1798010675",
 "BRKC::1798011037",
 "BRKC::1798011687",
@@ -2998,5 +2992,11 @@
 "BRKC::1798808718",
 "BRKC::1798809388",
 "BRKC::1798810061",
-"BRKC::1798810735"
+"BRKC::1798810735",
+"Al Jazeera::https://www.aljazeera.com/?t=1798802522",
+"Euronews::https://www.euronews.com/2027/01/01/mystery-explosions-rock-iran-on-new-years-night-as-trump-accuses-tehran-of-misbehaving",
+"T::Tramp Tehronni \"noto'g'ri yo'l tutishda\" ayblar ekan, Yangi yil kechasi Eronda sirli portlashlar sodir bo'ldi",
+"KIND::pol",
+"D::1798811158::Tramp Tehronni \"noto'g'ri yo'l tutishda\" ayblar ekan, Yangi yil kechasi Eronda sirli portlashlar sodir bo'ldi",
+"LAST::1798811158"
 ]
