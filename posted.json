@@ -1,10 +1,4 @@
 [
-"BRKC::1798019315",
-"BRKC::1798019968",
-"BRKC::1798020621",
-"France 24 (AFP)::7b9440e0-feb4-11f1-a8a6-d57bd94ab106",
-"Al Jazeera::https://www.aljazeera.com/?t=1798015816",
-"Gorizont::gorizont_uz/72307",
 "Kyiv Independent::6b2abd83f6a2e6006a34650c",
 "The War Zone::https://www.twz.com/?p=6618650",
 "New York Times::https://www.nytimes.com/2026/12/23/world/europe/ukraine-zaporizhzhia-russia.html",
@@ -2998,5 +2992,11 @@
 "LAST::1798818907",
 "BRKC::1798819028",
 "BRKC::1798819747",
-"DW::80325266"
+"DW::80325266",
+"BRKC::1798820360",
+"Daryo.uz::https://daryo.uz/2027/01/01/shavkat-mirziyoyev-2026-yilda-qaysi-davlatlarga-tashrif-buyurdi/",
+"T::Мирзиёев 2026 йилда 16 та давлатда бўлди",
+"KIND::pol",
+"D::1798820442::Мирзиёев 2026 йилда 16 та давлатда бўлди",
+"BRK::1798820442"
 ]
