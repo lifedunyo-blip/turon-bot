@@ -1,9 +1,4 @@
 [
-"T::Халқаро энергетика агентлиги: Эрон уруши энергетика таъминотига узоқ соя ташлайди",
-"KIND::war",
-"D::1798004052::Халқаро энергетика агентлиги: Эрон уруши энергетика таъминотига узоқ соя ташлайди",
-"BRK::1798004052",
-"Euronews::https://www.euronews.com/2026/12/22/trump-eyes-historic-red-cross-headquarters-for-white-house-expansion",
 "Kun.uz::https://kun.uz/news/2026/12/23/rossiyaning-ukrainaga-hujumlari-oqibatida-kamida-10-kishi-halok-boldi-66047",
 "Gorizont::gorizont_uz/72301",
 "T::SpaceX тарихда илк бор Starship кемаси ва Super Heavy ракетасини эсон-омон Ерга қайтарди",
@@ -2998,5 +2993,10 @@
 "BRKC::1798802028",
 "BRKC::1798802681",
 "BRKC::1798803335",
-"New York Times::https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html"
+"New York Times::https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html",
+"Foreign Policy::https://foreignpolicy.com/?p=1251452",
+"T::2027 yilgi saylovlar",
+"KIND::pol",
+"D::1798803586::2027 yilgi saylovlar",
+"LAST::1798803586"
 ]
