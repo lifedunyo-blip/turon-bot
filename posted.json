@@ -1,9 +1,4 @@
 [
-"BRK::1797977929",
-"BRKC::1797981539",
-"BRKC::1797982228",
-"Euronews::https://www.euronews.com/2026/12/23/us-warns-hostilities-with-iran-may-escalate-rapidly-as-iranian-attacks-and-hormuz-clashes-",
-"T::AQSh Eron hujumlari va Hormuz to'qnashuvlari kuchayib borayotgani sababli Eron bilan jangovar harakatlar \"tezlik bilan kuchayishi\" mumkinligi haqida ogohlantirmoqda",
 "KIND::war",
 "D::1797982337::AQSh Eron hujumlari va Hormuz to'qnashuvlari kuchayib borayotgani sababli Eron bilan jangovar harakatlar \"tezlik bilan kuchayishi\" mumkinligi haqida ogohlantirmoqda",
 "BRK::1797982337",
@@ -2998,5 +2993,10 @@
 "BRKC::1798778975",
 "BRKC::1798779638",
 "BRKC::1798780301",
-"Gorizont::gorizont_uz/72666"
+"Gorizont::gorizont_uz/72666",
+"Kyiv Independent::6b371825f6a2e6006a3c4f26",
+"T::Украина 2026 йилда 3 738 кишини асирликдан қайтарди — Зеленский",
+"KIND::pol",
+"D::1798780692::Украина 2026 йилда 3 738 кишини асирликдан қайтарди — Зеленский",
+"LAST::1798780692"
 ]
