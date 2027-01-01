@@ -1,10 +1,4 @@
 [
-"TECH::20261223::1798005582",
-"D::1798005582::SpaceX тарихда илк бор Starship кемаси ва Super Heavy ракетасини эсон-омон Ерга қайтарди",
-"LAST::1798005582",
-"BRKC::1798007746",
-"Bloomberg::TQHGE6KGIFPF00",
-"Daryo.uz::https://daryo.uz/2026/12/23/netanyahu-bosh-vazirlikdan-ketish-oldi-eronga-zarba-berishni-buyurgan-oav/",
 "Bloomberg::TQHI2ZKGIFPD00",
 "Euronews::https://www.euronews.com/2026/12/22/us-holds-military-drills-near-cuba-as-trump-continues-to-heap-pressure-on-havana",
 "Kyiv Independent::6b2b44e3f6a2e6006a34eb32",
@@ -2998,5 +2992,11 @@
 "BRKC::1798803948",
 "BRKC::1798804603",
 "BRKC::1798805257",
-"BRKC::1798805912"
+"BRKC::1798805912",
+"RIA Novosti::https://ria.ru/20270101/pvo-2142810445.html",
+"T::Россия ҳаво мудофааси 2111 та Украина дронини уриб туширди",
+"KIND::war",
+"TECH::20270101::1798806145",
+"D::1798806145::Россия ҳаво мудофааси 2111 та Украина дронини уриб туширди",
+"LAST::1798806145"
 ]
