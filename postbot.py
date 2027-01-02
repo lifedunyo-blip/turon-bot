@@ -241,7 +241,8 @@ def _publish(chat, jid, src, mid=None):
     sel = src.get('sel') or []
     res = []
     if any(k in sel for k in ('tt', 'ti', 'yt')):
-        say(chat, '⏳ Турон учун Фаррух овозли видео тайёрланяпти (3–6 дақиқа)…')
+        _asl = src.get('voice') == 'asl' and (src.get('video_file') or src.get('video_url'))
+        say(chat, '⏳ Турон учун асл овозли видео тайёрланяпти (1–3 дақиқа)…' if _asl else '⏳ Турон учун Фаррух овозли видео тайёрланяпти (3–6 дақиқа)…')
         try:
             meta, tg, ig, yt = build(src)
         except Exception as e:
