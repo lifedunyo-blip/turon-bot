@@ -1,9 +1,4 @@
 [
-"BRK::1798102179",
-"Kyiv Independent::6b2ccfa8f6a2e6006a364cfb",
-"T::Киев: Россия ракеталари Украинага ҳужум пайтида Беларусь ҳавосидан учган",
-"KIND::war",
-"D::1798104165::Киев: Россия ракеталари Украинага ҳужум пайтида Беларусь ҳавосидан учган",
 "LAST::1798104165",
 "BRKC::1798105883",
 "The Guardian::https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
@@ -2998,5 +2993,10 @@
 "T::Ироқнинг Карбало вилоятида 2 январда ҳужум содир бўлди",
 "KIND::war",
 "D::1798893155::Ироқнинг Карбало вилоятида 2 январда ҳужум содир бўлди",
-"LAST::1798893155"
+"LAST::1798893155",
+"BRKC::1798893396",
+"France 24 (AFP)::9ab9d8c2-06a7-11f2-90e4-4bec594bb328",
+"Al Jazeera::https://www.aljazeera.com/?t=1798877395",
+"RBK::rssexport.rbc.ru:politics:6b38e51e3ef63265e96d02c8",
+"Euronews::https://www.euronews.com/video/2027/01/02/iraq-counts-dead-and-wounded-as-us-israeli-strikes-hit-karbala-religious-sites"
 ]
