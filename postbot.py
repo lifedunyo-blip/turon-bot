@@ -176,8 +176,10 @@ DESTS = [('tt', 'Турон Telegram'), ('ti', 'Турон Instagram'), ('yt', '
          ('mt', 'M Tech Telegram'), ('mi', 'M Tech Instagram')]
 
 
-def _kb(jid, sel):
-    rows = [[{'text': ('✅ ' if k in sel else '⬜ ') + n, 'callback_data': f't:{jid}:{k}'}] for k, n in DESTS]
+def _kb(jid, sel, done=()):
+    # 02.01: jo'ylangandan keyin ham menyu qoladi; jo'ylangan joylar '☑️ ... jo'ylandi' bo'lib turadi
+    rows = [[{'text': f'☑️ {n} — жойланди', 'callback_data': f'd:{jid}:{k}'} if k in done else
+             {'text': ('✅ ' if k in sel else '⬜ ') + n, 'callback_data': f't:{jid}:{k}'}] for k, n in DESTS]
     rows.append([{'text': '🚀 Жойла', 'callback_data': 'go:' + jid}, {'text': '❌ Бекор', 'callback_data': 'no:' + jid}])
     return {'inline_keyboard': rows}
 
@@ -210,7 +212,7 @@ def handle_msg(msg):
                         'reply_markup': _kb(jid, [])})
 
 
-def _publish(chat, jid, src):
+def _publish(chat, jid, src, mid=None):
     sel = src.get('sel') or []
     res = []
     if any(k in sel for k in ('tt', 'ti', 'yt')):
@@ -254,7 +256,15 @@ def _publish(chat, jid, src):
             res.append('M Tech ⏳ юборилди (натижа алоҳида келади)')
         except Exception as e:
             res.append(f'M Tech ❌ {e}')
-    _del(f'pb_{jid}.json')
+    ok = [k for k, n in DESTS if k in sel and any(r.startswith(n) and '✅' in r for r in res)] + [k for k in sel if k in ('mt', 'mi') and any('M Tech ⏳' in r for r in res)]
+    src['done'] = list(dict.fromkeys((src.get('done') or []) + ok))
+    src['sel'] = []
+    _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
+    if mid:
+        try:
+            api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, [], src['done'])})
+        except Exception:
+            pass
     say(chat, '\n'.join(res) or 'Ҳеч нарса белгиланмади.')
     log('  PostBot: ' + ' | '.join(res))
 
@@ -275,25 +285,28 @@ def handle_cb(cb):
         say(chat, 'Бу хабар топилмади (эскирган ёки аллақачон жойланган).')
         return
     src = json.loads(raw)
+    done = src.get('done') or []
+    if act == 'd':
+        say(chat, 'Бу жойга аллақачон жойланган.')
+        return
     if act == 't' and len(parts) > 2:
         k = parts[2]
         src['sel'] = [x for x in src.get('sel', []) if x != k] if k in src.get('sel', []) else src.get('sel', []) + [k]
         _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
-        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src['sel'])})
+        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src['sel'], done)})
         return
-    try:
-        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': {'inline_keyboard': []}})
-    except Exception:
-        pass
     if act == 'no':
+        try:
+            api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': {'inline_keyboard': []}})
+        except Exception:
+            pass
         _del(f'pb_{jid}.json')
         say(chat, '❌ Бекор қилинди.')
     elif act == 'go':
         if not src.get('sel'):
             say(chat, 'Ҳеч бўлмаса битта жойни белгиланг.')
-            api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, [])})
             return
-        _publish(chat, jid, src)
+        _publish(chat, jid, src, mid)
 
 
 def check(timeout=0):
