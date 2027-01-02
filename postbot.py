@@ -299,7 +299,15 @@ def handle_cb(cb):
 def check(timeout=0):
     """Yangi xabarlarni oladi va ishlaydi. Xato bo'lsa autopost to'xtamaydi."""
     if not enabled():
+        raw = os.environ.get('POSTBOT_TOKEN', '')
+        if raw and not _OFF.get('warned'):
+            _OFF['warned'] = True  # kalitning o'zini yozmaymiz, faqat shakli
+            log(f"  PostBot: kalit noto'g'ri shaklda (uzunligi {len(raw)}, ':' soni {raw.count(':')}, "
+                f"bo'sh joy {sum(c.isspace() for c in raw)}, raqam bilan boshlanadi: {raw.strip()[:1].isdigit()})")
         return
+    if not _OFF.get('ok'):
+        _OFF['ok'] = True
+        log('  PostBot: ishga tushdi, egasi: ' + ('bor' if owner() else "yo'q (/start kutilmoqda)"))
     try:
         p = {'timeout': int(timeout), 'allowed_updates': ['message', 'callback_query']}
         if _OFF['v'] is not None:
