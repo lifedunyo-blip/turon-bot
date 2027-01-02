@@ -1,10 +1,4 @@
 [
-"Al Jazeera::https://www.aljazeera.com/?t=1798047103",
-"T::Iroqning Basra shahri yaqinida uchuvchisiz uchuvchisiz havo kemalari neft eksportini to'xtatdi",
-"KIND::war",
-"D::1798057244::Iroqning Basra shahri yaqinida uchuvchisiz uchuvchisiz havo kemalari neft eksportini to'xtatdi",
-"BRK::1798057244",
-"BRKC::1798060852",
 "Bloomberg::TQINIJN3N09A00",
 "Al Jazeera::https://www.aljazeera.com/?t=1798055461",
 "Daryo.uz::https://daryo.uz/2026/12/23/otashkesim-arafasida-rossiya-ukrainani-kun-boyi-bombardimon-qildi-kamida-9-kishi-halok-boldi-foto/",
@@ -2998,5 +2992,11 @@
 "Kommersant::https://www.kommersant.ru/doc/9227863",
 "Anadolu Ajansi::4178949",
 "Burchak::burchak/57356",
-"Gorizont::gorizont_uz/72718"
+"Gorizont::gorizont_uz/72718",
+"France 24 (AFP)::233ad1c0-0602-11f2-82dc-ef3e65babd26",
+"Euronews::https://www.euronews.com/2027/01/01/israeli-strikes-across-gaza-kill-18-palestinians-including-child-as-attacks-continue-on-ne",
+"T::Исроил зарбалари Ғаззада 18 фаластинликни ўлдирди, шу жумладан бола",
+"KIND::war",
+"D::1798862242::Исроил зарбалари Ғаззада 18 фаластинликни ўлдирди, шу жумладан бола",
+"LAST::1798862242"
 ]
