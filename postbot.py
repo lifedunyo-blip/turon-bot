@@ -185,8 +185,11 @@ DESTS = [('tt', 'Турон Telegram'), ('ti', 'Турон Instagram'), ('yt', '
 def _kb(jid, sel, done=(), src=None):
     # 02.01: jo'ylangandan keyin ham menyu qoladi; jo'ylangan joylar '☑️ ... jo'ylandi' bo'lib turadi
     src = src or {}
-    top = [[{'text': '🔊 Овоз: асл (Фаррухсиз)' if src.get('voice') == 'asl' else '🎙 Овоз: Фаррух', 'callback_data': 'v:' + jid}],
-           [{'text': '🤖 Матн: AI қайта ёзсин' if src.get('ai') else '📝 Матн: ўзимники (ўзгармайди)', 'callback_data': 'a:' + jid}]]
+    asl, ai = src.get('voice') == 'asl', bool(src.get('ai'))  # 02.01: har biri alohida tugma, tanlangani ✅
+    top = [[{'text': ('✅ ' if not asl else '') + '🎙 Фаррух овози', 'callback_data': f'v:{jid}:farrux'},
+            {'text': ('✅ ' if asl else '') + '🔊 Асл овоз', 'callback_data': f'v:{jid}:asl'}],
+           [{'text': ('✅ ' if not ai else '') + '📝 Асл матн', 'callback_data': f'a:{jid}:0'},
+            {'text': ('✅ ' if ai else '') + '🤖 AI матни', 'callback_data': f'a:{jid}:1'}]]
     rows = top + [[{'text': f'☑️ {n} — жойланди', 'callback_data': f'd:{jid}:{k}'} if k in done else
              {'text': ('✅ ' if k in sel else '⬜ ') + n, 'callback_data': f't:{jid}:{k}'}] for k, n in DESTS]
     rows.append([{'text': '🚀 Жойла', 'callback_data': 'go:' + jid}, {'text': '❌ Бекор', 'callback_data': 'no:' + jid}])
@@ -312,10 +315,11 @@ def handle_cb(cb):
         say(chat, 'Бу жойга аллақачон жойланган.')
         return
     if act in ('v', 'a'):
+        val = parts[2] if len(parts) > 2 else ''
         if act == 'v':
-            src['voice'] = 'farrux' if src.get('voice') == 'asl' else 'asl'
+            src['voice'] = 'asl' if val == 'asl' else 'farrux'
         else:
-            src['ai'] = not src.get('ai')
+            src['ai'] = val == '1'
         _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
         api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src.get('sel', []), done, src)})
         return
