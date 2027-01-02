@@ -1,9 +1,4 @@
 [
-"KIND::war",
-"D::1798074129::Nvidia чиплари АҚШ кучларига қарши ҳужумда ишлатилган Эрон дронларида топилди",
-"LAST::1798074129",
-"BRKC::1798074371",
-"BRKC::1798075021",
 "BRKC::1798075672",
 "BRKC::1798076322",
 "Al Jazeera::https://www.aljazeera.com/?t=1798067986",
@@ -2998,5 +2993,10 @@
 "T::Исроил Эрон ПВО ва ракета инфратузилмасига зарба беришни бошлади",
 "KIND::war",
 "D::1798867096::Исроил Эрон ПВО ва ракета инфратузилмасига зарба беришни бошлади",
-"BRK::1798867096"
+"BRK::1798867096",
+"Kyiv Independent::6b38864af6a2e6006a3d04eb",
+"France 24 (AFP)::0d0900b8-0637-11f2-b6ea-5d3fb8d717c6",
+"RBK::rssexport.rbc.ru:politics:6b387b79c3fc9a5fdea29709",
+"RIA Novosti::https://ria.ru/20270102/iran-2142902864.html",
+"Vedomosti::https://www.vedomosti.ru/politics/news/2027/01/02/1425551-axios-verhovnii-lider-irana"
 ]
