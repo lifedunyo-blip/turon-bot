@@ -158,16 +158,22 @@ def build(src):
     item = {'id': 'pb', 'title': (lines[0] if lines else '')[:250], 'summary': ' '.join(lines[1:]),
             # havola bo'lmasa: news.google.com belgisi localize'ga sahifani o'qimaslikni bildiradi
             'link': link or 'https://news.google.com/turon-post', 'source': '', 'tag': ''}
-    loc = localize(item)
+    if src.get('ai') or not lines:  # 02.01: 'AI yozsin' tanlansa (yoki matn bo'lmasa) — qayta yoziladi
+        loc = localize(item)
+    else:  # 'O'zimniki': matn o'zgarmaydi, faqat imlo (kirillga o'girish, Йаман->Яман)
+        loc = dict(item)
     loc['source'] = ''
     post = B.format_post(loc)
     cl = B.cyrillize(loc)
     war = bool(B.WAR.search(text) or re.search(r'уруш|ҳужум|ракета|зарба|фронт|қўшин|urush|hujum|raketa|zarba', cl['title'] + ' ' + text, re.I))
     label = 'УРУШ' if war else 'ЯНГИЛИК'
     head = cl.get('hook') or cl['title']
-    tg = VO.news_video(post, head, label, img, video_data=vid)
-    ig = VO.last_video_latin()
-    yt = VO.last_video_plain()
+    if src.get('voice') == 'asl' and vid is not None:  # 02.01: asl ovozi bilan (Farruxsiz)
+        tg = ig = yt = IG.video_vertical(vid, max_s=90)
+    else:
+        tg = VO.news_video(post, head, label, img, video_data=vid)
+        ig = VO.last_video_latin()
+        yt = VO.last_video_plain()
     return {'post': post, 'title': cl['title'], 'question': cl.get('question') or ''}, tg, ig, yt
 
 
@@ -176,9 +182,12 @@ DESTS = [('tt', 'Турон Telegram'), ('ti', 'Турон Instagram'), ('yt', '
          ('mt', 'M Tech Telegram'), ('mi', 'M Tech Instagram')]
 
 
-def _kb(jid, sel, done=()):
+def _kb(jid, sel, done=(), src=None):
     # 02.01: jo'ylangandan keyin ham menyu qoladi; jo'ylangan joylar '☑️ ... jo'ylandi' bo'lib turadi
-    rows = [[{'text': f'☑️ {n} — жойланди', 'callback_data': f'd:{jid}:{k}'} if k in done else
+    src = src or {}
+    top = [[{'text': '🔊 Овоз: асл (Фаррухсиз)' if src.get('voice') == 'asl' else '🎙 Овоз: Фаррух', 'callback_data': 'v:' + jid}],
+           [{'text': '🤖 Матн: AI қайта ёзсин' if src.get('ai') else '📝 Матн: ўзимники (ўзгармайди)', 'callback_data': 'a:' + jid}]]
+    rows = top + [[{'text': f'☑️ {n} — жойланди', 'callback_data': f'd:{jid}:{k}'} if k in done else
              {'text': ('✅ ' if k in sel else '⬜ ') + n, 'callback_data': f't:{jid}:{k}'}] for k, n in DESTS]
     rows.append([{'text': '🚀 Жойла', 'callback_data': 'go:' + jid}, {'text': '❌ Бекор', 'callback_data': 'no:' + jid}])
     return {'inline_keyboard': rows}
@@ -222,7 +231,7 @@ def handle_msg(msg):
     _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
     head = (_clean_lines(src['text']) or [src.get('link') or ''])[0][:120]
     api('sendMessage', {'chat_id': chat, 'text': f'📝 {head}\n\nҚаерга жойлаймиз? Белгилаб, «🚀 Жойла» ни босинг.',
-                        'reply_markup': _kb(jid, [])})
+                        'reply_markup': _kb(jid, [], (), src)})
 
 
 def _publish(chat, jid, src, mid=None):
@@ -275,7 +284,7 @@ def _publish(chat, jid, src, mid=None):
     _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
     if mid:
         try:
-            api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, [], src['done'])})
+            api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, [], src['done'], src)})
         except Exception:
             pass
     say(chat, '\n'.join(res) or 'Ҳеч нарса белгиланмади.')
@@ -302,11 +311,19 @@ def handle_cb(cb):
     if act == 'd':
         say(chat, 'Бу жойга аллақачон жойланган.')
         return
+    if act in ('v', 'a'):
+        if act == 'v':
+            src['voice'] = 'farrux' if src.get('voice') == 'asl' else 'asl'
+        else:
+            src['ai'] = not src.get('ai')
+        _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
+        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src.get('sel', []), done, src)})
+        return
     if act == 't' and len(parts) > 2:
         k = parts[2]
         src['sel'] = [x for x in src.get('sel', []) if x != k] if k in src.get('sel', []) else src.get('sel', []) + [k]
         _put(f'pb_{jid}.json', json.dumps(src, ensure_ascii=False).encode())
-        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src['sel'], done)})
+        api('editMessageReplyMarkup', {'chat_id': chat, 'message_id': mid, 'reply_markup': _kb(jid, src['sel'], done, src)})
         return
     if act == 'no':
         try:
