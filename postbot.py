@@ -135,7 +135,7 @@ def parse(msg):
             src['link'] = link
             text = rest
     src['text'] = text
-    if not _clean_lines(text) and not src['link']:
+    if not _clean_lines(text) and not src['link'] and not (src['video_file'] or src['photo_file'] or src['video_url']):
         raise ValueError('матн топилмади')
     return src
 
@@ -203,6 +203,19 @@ def handle_msg(msg):
         src = parse(msg)
     except Exception as e:
         say(chat, f'❗ {e}')
+        return
+    # 02.01: matnsiz video/rasm kelsa — matnini so'raymiz, keyingi matn shu videoga qo'shiladi
+    media = src.get('video_file') or src.get('photo_file') or src.get('video_url')
+    pend = _get('pb_pending.json')
+    if pend and not media:
+        p = json.loads(pend)
+        _del('pb_pending.json')
+        p['text'] = src['text'] or p.get('text', '')
+        p['link'] = src.get('link') or p.get('link', '')
+        src = p
+    elif media and not _clean_lines(src['text']) and not src['link']:
+        _put('pb_pending.json', json.dumps(src, ensure_ascii=False).encode())
+        say(chat, '🎬 Видеони қабул қилдим. Энди шу видео ҳақида матн ёзинг (1–3 гап) ёки янгиликнинг ҳаволасини ташланг — кейин жойларни танлайсиз.')
         return
     jid = str(int(time.time()))
     src['sel'] = []
