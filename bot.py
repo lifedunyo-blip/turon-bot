@@ -1023,7 +1023,12 @@ def main():
    break
   if time.time() - start > loop * 60:
    break
-  time.sleep(120)
+  try:  # 02.01: kutish vaqtida Turon Post bot tugmalariga darhol javob beradi
+   import postbot
+   postbot.wait(120)
+  except Exception as e:
+   log(f'PostBot: {e}')
+   time.sleep(120)
  if loop:
   _redispatch()
 
