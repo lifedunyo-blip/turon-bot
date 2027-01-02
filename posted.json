@@ -1,12 +1,4 @@
 [
-"BRKC::1798041086",
-"UNIAN (video)::uniannet/210540",
-"Foreign Policy::https://foreignpolicy.com/?p=1249916",
-"T::АҚШ–Хитой муносабатлари 2026 йилда барқарорлашди, Хитой ютди",
-"KIND::pol",
-"D::1798041438::АҚШ–Хитой муносабатлари 2026 йилда барқарорлашди, Хитой ютди",
-"LAST::1798041438",
-"DIGEST::2026-12-23-pm",
 "BRKC::1798041688",
 "BRKC::1798042290",
 "Washington Post::https://www.washingtonpost.com/world/2026/12/23/russian-drones-missiles-hit-ukraine-hours-before-holiday-ceasefire/",
@@ -2998,5 +2990,13 @@
 "KIND::pol",
 "D::1798854897::Axios: Исроил Эрон олий раҳбари Муҷтаба Хаменеийга суиқасд уюштирди",
 "BRK::1798854897",
-"SVC::2027-01-02-kurs"
+"SVC::2027-01-02-kurs",
+"Al Jazeera::https://www.aljazeera.com/?t=1798853204",
+"Kun.uz::https://kun.uz/news/2027/01/02/yangi-yilning-birinchi-kunida-aqsh-va-isroil-eronga-zarba-berdi-67353",
+"Gorizont::gorizont_uz/72709",
+"Burchak::burchak/57354",
+"T::Nour News: Эрон Яқин Шарқдаги АҚШ авиабазаларига ҳужум қилди",
+"KIND::war",
+"D::1798857207::Nour News: Эрон Яқин Шарқдаги АҚШ авиабазаларига ҳужум қилди",
+"LAST::1798857207"
 ]
