@@ -1,13 +1,4 @@
 [
-"TECH::20261223::1798036462",
-"D::1798036462::Украина DJI Mavic ва Matrice дронларини алмаштирадиган янги дрон ишлаб чиқмоқда",
-"LAST::1798036462",
-"BRKC::1798036584",
-"BRKC::1798037292",
-"BRKC::1798037893",
-"BRKC::1798038493",
-"Daryo.uz::https://daryo.uz/2026/12/23/moskvadan-ancha-kuchlimiz-va-putin-buni-biladi-nato-bosh-kotibi-rossiya-alyansga-hujum-qilmasligini-aytdi/",
-"T::НАТО бош котиби Россия альянсга ҳужум қилмаслигини айтди",
 "KIND::war",
 "D::1798038932::НАТО бош котиби Россия альянсга ҳужум қилмаслигини айтди",
 "LAST::1798038932",
@@ -2998,5 +2989,14 @@
 "BRKC::1798854013",
 "Financial Times::374f9b50-d1ec-422e-ad4b-47c06352010b",
 "Al Jazeera::https://www.aljazeera.com/?t=1798844106",
-"Kommersant::https://www.kommersant.ru/doc/9227857"
+"Kommersant::https://www.kommersant.ru/doc/9227857",
+"The Guardian::https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+"France 24 (AFP)::d6e15c48-062b-11f2-9e46-4f4fedfac8cc",
+"Bloomberg::TQZK78KK3NY800",
+"Kommersant::https://www.kommersant.ru/doc/9227855",
+"Al Jazeera::https://www.aljazeera.com/?t=1798840760",
+"T::Yangi yil otashkesim tugaganidan keyin Ukraina bo'ylab raketa ogohlantirishlari e'lon qilindi",
+"KIND::war",
+"D::1798854673::Yangi yil otashkesim tugaganidan keyin Ukraina bo'ylab raketa ogohlantirishlari e'lon qilindi",
+"LAST::1798854673"
 ]
