@@ -9,7 +9,9 @@ import instagram as IG
 import youtube as YT
 from core import log, localize, fetch
 
-TOK = os.environ.get('POSTBOT_TOKEN', '').strip()
+# 02.01: kalit ichiga bo'sh joy/boshqa matn aralashib qolsa ham faqat tokenning o'zini olamiz
+_m = re.search(r'\d{6,}:[A-Za-z0-9_-]{35}', re.sub(r'\s+', '', os.environ.get('POSTBOT_TOKEN', '')))
+TOK = _m.group(0) if _m else ''
 REL = 'ig-media'          # GitHub release: kutayotgan videolar shu yerda saqlanadi
 # bot: @Turon_avtopost_bot (02.01.2027); kalitlar: POSTBOT_TOKEN, MTECH_DISPATCH_TOKEN
 _OFF = {'v': None}
