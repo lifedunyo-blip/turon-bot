@@ -1,6 +1,4 @@
 [
-"Euronews::https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
-"T::Ukraina: O't o'chiruvchilar Rossiya hujumidan so'ng Kiyevdagi XQXK idoralarida yong'inga qarshi kurashmoqda",
 "KIND::war",
 "D::1798101754::Ukraina: O't o'chiruvchilar Rossiya hujumidan so'ng Kiyevdagi XQXK idoralarida yong'inga qarshi kurashmoqda",
 "LAST::1798101754",
@@ -2998,5 +2996,7 @@
 "Kommersant::https://www.kommersant.ru/doc/9228010",
 "BRKC::1798892069",
 "Kommersant::https://www.kommersant.ru/doc/9227952",
-"Financial Times::573a552b-e90b-4888-95d1-1ff81c9b3e56"
+"Financial Times::573a552b-e90b-4888-95d1-1ff81c9b3e56",
+"BRKC::1798892751",
+"Al Jazeera::https://www.aljazeera.com/?t=1798877915"
 ]
