@@ -52,6 +52,7 @@ jobs:
           AISHA_VOICE_ID: "voice_nAjmViMRQm1qQxVuYSdHeuKk"   # Farruh (VoiceLab)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           POSTBOT_TOKEN: ${{ secrets.POSTBOT_TOKEN }}   # 30.12: Turon Post bot
+          MTECH_DISPATCH_TOKEN: ${{ secrets.MTECH_DISPATCH_TOKEN }}   # 02.01: M Tech'ga yuborish (m-technology-bot manual.yml)
         run: python bot.py
 
       - name: Joylanganlar ro'yxatini saqlash
