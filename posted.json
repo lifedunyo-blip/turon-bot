@@ -1,10 +1,4 @@
 [
-"KIND::war",
-"D::1798038932::НАТО бош котиби Россия альянсга ҳужум қилмаслигини айтди",
-"LAST::1798038932",
-"BRKC::1798039174",
-"BRKC::1798039775",
-"Financial Times::e9095e5c-0624-4aa4-88cc-e4b207265b6f",
 "BRKC::1798040484",
 "BRKC::1798041086",
 "UNIAN (video)::uniannet/210540",
@@ -2998,5 +2992,11 @@
 "T::Yangi yil otashkesim tugaganidan keyin Ukraina bo'ylab raketa ogohlantirishlari e'lon qilindi",
 "KIND::war",
 "D::1798854673::Yangi yil otashkesim tugaganidan keyin Ukraina bo'ylab raketa ogohlantirishlari e'lon qilindi",
-"LAST::1798854673"
+"LAST::1798854673",
+"BRKC::1798854795",
+"Kommersant::https://www.kommersant.ru/doc/9227853",
+"T::Axios: Исроил Эрон олий раҳбари Муҷтаба Хаменеийга суиқасд уюштирди",
+"KIND::pol",
+"D::1798854897::Axios: Исроил Эрон олий раҳбари Муҷтаба Хаменеийга суиқасд уюштирди",
+"BRK::1798854897"
 ]
