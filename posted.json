@@ -1,10 +1,4 @@
 [
-"KIND::war",
-"D::1798081734::Finlyandiya F/A-18 Hornet Ikkinchi Jahon Urushidan beri birinchi marta havodan havoga uchish paytida noma'lum kemani urib tushirdi.",
-"LAST::1798081734",
-"BRKC::1798081856",
-"BRKC::1798082503",
-"BRKC::1798083152",
 "BRKC::1798083800",
 "Kun.uz::https://kun.uz/news/2026/12/24/tramp-rossiya-va-ukrainani-48-soatlik-sulhga-kondirganini-aytdi-66193",
 "Kommersant::https://www.kommersant.ru/doc/9207534",
@@ -2998,5 +2992,11 @@
 "TASS::https://tass.ru/mezhdunarodnaya-panorama/28471921",
 "Vedomosti::https://www.vedomosti.ru/politics/news/2027/01/02/1425569-prezident-irana",
 "Anadolu Ajansi (video)::anadoluajansi/54930",
-"UNIAN (video)::uniannet/211385"
+"UNIAN (video)::uniannet/211385",
+"Financial Times::b7d2e8a5-a02a-42ac-a1dd-1584455cd311",
+"Al Jazeera::https://www.aljazeera.com/?t=1798864736",
+"T::Demokratlar Kongressni AQSh-Isroilning Eronga yangi hujumlariga qarshi kurashga va'da berishdi",
+"KIND::war",
+"D::1798872707::Demokratlar Kongressni AQSh-Isroilning Eronga yangi hujumlariga qarshi kurashga va'da berishdi",
+"LAST::1798872707"
 ]
