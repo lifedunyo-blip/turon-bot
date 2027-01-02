@@ -11,7 +11,7 @@ from core import log, localize, fetch
 
 TOK = os.environ.get('POSTBOT_TOKEN', '').strip()
 REL = 'ig-media'          # GitHub release: kutayotgan videolar shu yerda saqlanadi
-# bot: @Turon_avtopost_bot (02.01.2027)
+# bot: @Turon_avtopost_bot (02.01.2027); kalitlar: POSTBOT_TOKEN, MTECH_DISPATCH_TOKEN
 _OFF = {'v': None}
 _OWNER = {'v': None}
 
